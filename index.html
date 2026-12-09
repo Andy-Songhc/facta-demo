@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>facta. 학교용</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+
+/* VOICE 차분한 공공 업무 앱 · IDEA 점검 보고서를 보수 우선순위로 바꾸는 업무 도구 · PICTURE 폰 화면 자체 · COLOUR facta 블루, 남색, 긴급 주황 · TYPE Pretendard */
+:root{color-scheme:light;--blue:#2F6BFF;--blue2:#E9F0FF;--navy:#1F3A5F;--ink:#18263A;--sub:#5B6B82;--gray:#6B7A90;--line:#E6EBF2;--bg:#F4F6FA;--org:#F26B2A;--org2:#FFF0E8;--ok:#0E9F6E;--ok2:#E4F7EF;--title:Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#DDE3EC;font-family:Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{border:none;background:none;cursor:pointer}
+#phone{position:relative;width:100%;max-width:430px;height:100dvh;margin:0 auto;background:var(--bg);overflow:hidden}
+@media(min-width:560px){body{display:flex;align-items:center;justify-content:center}#phone{height:min(900px,96dvh);border-radius:36px;box-shadow:0 30px 80px rgba(24,38,58,.25),0 0 0 10px #fff}}
+#scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#scr.tabbed{bottom:65px}
+.pad{padding:18px 18px 28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 전환 */
+.v-push{animation:push .34s var(--ease)}
+.v-fade{animation:fade .26s var(--ease)}
+@keyframes push{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.stg>*{animation:up .42s var(--ease) both}
+.stg>*:nth-child(2){animation-delay:.05s}.stg>*:nth-child(3){animation-delay:.1s}.stg>*:nth-child(4){animation-delay:.15s}.stg>*:nth-child(5){animation-delay:.2s}.stg>*:nth-child(6){animation-delay:.25s}.stg>*:nth-child(7){animation-delay:.3s}.stg>*:nth-child(n+8){animation-delay:.34s}
+/* 공통 */
+.logo{font-family:var(--title);font-weight:800;letter-spacing:-.6px;color:var(--navy)}
+.logo i{font-style:normal;color:var(--blue)}
+.h1{font-family:var(--title);font-size:24px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
+.cap{font-size:14px;color:var(--sub);margin-top:4px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 1px 2px rgba(24,38,58,.04)}
+.sect{margin-top:22px}
+.sect>.lb{display:flex;align-items:center;font-size:15px;font-weight:800;margin-bottom:10px}
+.sect>.lb a,.sect>.lb button{margin-left:auto;font-size:13px;font-weight:700;color:var(--blue)}
+.row{display:flex;align-items:center;gap:10px}
+.muted{font-size:13px;color:var(--gray)}
+.pill{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}
+.p-긴급{background:var(--org2);color:var(--org)}.p-올해{background:var(--blue2);color:var(--blue)}.p-관찰{background:#EEF1F5;color:var(--sub)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.p-긴급 .dot{animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,107,42,.55)}70%{box-shadow:0 0 0 7px rgba(242,107,42,0)}100%{box-shadow:0 0 0 0 rgba(242,107,42,0)}}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:7px;font-size:12px;font-weight:800;white-space:nowrap}
+.t-ok{background:var(--ok2);color:var(--ok)}.t-gov{background:#EEF1F5;color:var(--sub)}.t-sc{background:var(--bg);color:var(--sub)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:16px;font-size:16px;font-weight:800;width:100%;transition:transform .12s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.b-pri{background:var(--blue);color:#fff}.b-pri:active{background:#1E55E0}
+.b-sec{background:var(--blue2);color:var(--blue)}
+.b-gh{background:#EEF1F5;color:var(--sub)}
+.btn:disabled{background:#E3E7EE;color:#A8B2C1;transform:none}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.chk path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .05s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ic{width:22px;height:22px;flex:none}
+/* 상단 바(푸시 화면) */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;height:56px;padding:0 8px;background:rgba(244,246,250,.92);backdrop-filter:blur(10px)}
+.bar .t{font-weight:800;font-size:17px;flex:1;text-align:center;margin-right:44px}
+.ib{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px}
+.ib:active{background:#E8ECF2}
+/* 하단 탭 */
+#tabs{position:absolute;left:0;right:0;bottom:0;height:65px;background:#fff;border-top:1px solid var(--line);display:none;padding:4px 6px 7px;z-index:20}
+#tabs.on{display:flex}
+#tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:700;color:#9AA5B5;position:relative;border-radius:14px}
+#tabs button.on{color:var(--blue)}
+#tabs button.on .ic{transform:translateY(-1px)}
+#tabs .bd{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--navy);color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;animation:pop .3s var(--ease)}
+@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
+/* 카드 목록 */
+.it{display:block;width:100%;text-align:left;background:#fff;border-radius:18px;padding:16px;margin-bottom:10px;position:relative;overflow:hidden;transition:transform .12s var(--ease)}
+.it:active{transform:scale(.985)}
+.it::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--blue)}
+.it.긴급::before{background:var(--org)}.it.관찰::before{background:#C9D0DA}
+.it .tt{font-size:16.5px;font-weight:800;line-height:1.35;letter-spacing:-.2px}
+.it .mt{font-size:13px;color:var(--sub);margin-top:3px}
+.it .ft{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.it .am{margin-left:auto;font-weight:800;font-size:15px;white-space:nowrap}
+/* 칩 · 세그먼트 */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 15px;border-radius:999px;background:#fff;font-weight:700;font-size:14px;color:var(--sub);border:1px solid var(--line);transition:all .2s var(--ease)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.seg{display:flex;background:#E8ECF2;border-radius:12px;padding:3px;position:relative}
+.seg button{flex:1;height:36px;border-radius:9px;font-size:14px;font-weight:700;color:var(--sub);position:relative;z-index:1;transition:color .2s}
+.seg button.on{color:var(--ink)}
+.seg .thumb{position:absolute;top:3px;bottom:3px;border-radius:9px;background:#fff;box-shadow:0 1px 3px rgba(24,38,58,.12);transition:left .3s var(--ease),width .3s var(--ease)}
+.utabs{display:flex;gap:18px;border-bottom:1px solid var(--line)}
+.utabs button{height:42px;font-size:15px;font-weight:700;color:var(--gray);position:relative}
+.utabs button.on{color:var(--ink)}
+.utabs button.on::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2.5px;border-radius:2px;background:var(--ink)}
+/* 시트 · 모달 · 토스트 */
+#dim{position:absolute;inset:0;background:rgba(14,22,36,.42);opacity:0;pointer-events:none;transition:opacity .28s var(--ease);z-index:40}
+#dim.on{opacity:1;pointer-events:auto}
+#sheet{position:absolute;left:0;right:0;bottom:0;max-height:86%;overflow-y:auto;background:#fff;border-radius:26px 26px 0 0;padding:10px 20px 26px;transform:translateY(105%);transition:transform .38s var(--ease);z-index:41}
+#sheet.on{transform:none}
+#sheet .grab{width:40px;height:5px;border-radius:3px;background:#D6DCE5;margin:0 auto 12px}
+#modal{position:absolute;left:22px;right:22px;top:50%;background:#fff;border-radius:24px;padding:24px 20px 18px;transform:translateY(-44%) scale(.96);opacity:0;pointer-events:none;transition:all .26s var(--ease);z-index:42}
+#modal.on{transform:translateY(-50%) scale(1);opacity:1;pointer-events:auto}
+#toast{position:absolute;left:50%;bottom:90px;transform:translate(-50%,12px);background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:12px 16px;border-radius:14px;opacity:0;transition:all .3s var(--ease);z-index:50;white-space:nowrap;display:flex;align-items:center;gap:8px;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* 스켈레톤 */
+.sk{background:linear-gradient(90deg,#E7EBF1 25%,#F2F4F8 50%,#E7EBF1 75%);background-size:200% 100%;animation:shim 1.1s infinite;border-radius:14px}
+@keyframes shim{to{background-position:-200% 0}}
+/* 코치마크 */
+#coach{position:absolute;inset:0;z-index:45;display:none}
+#coach.on{display:block}
+#coach .hole{position:absolute;border-radius:20px;box-shadow:0 0 0 2000px rgba(14,22,36,.55);transition:all .3s var(--ease)}
+#coach .tip{position:absolute;left:24px;right:24px;background:#fff;border-radius:16px;padding:14px 16px;font-size:14px;font-weight:700;animation:up .35s var(--ease)}
+/* 입력 */
+.fl{display:block;font-size:13px;font-weight:700;color:var(--sub);margin:14px 0 6px}
+.inp{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--line);background:#fff;padding:0 14px;font-size:16px;font-weight:600;outline:none;transition:border .2s}
+.inp:focus{border-color:var(--blue)}
+.tw{position:relative}
+.tw .u{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--gray);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--blue);height:28px}
+.big{font-family:var(--title);font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.won{font-weight:800;white-space:nowrap}
+.acc{border-radius:16px;background:var(--bg);overflow:hidden}
+.acc>button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-weight:800;font-size:15px;text-align:left}
+.acc .ar{transition:transform .3s var(--ease)}
+.acc.on .ar{transform:rotate(180deg)}
+.acc .bd2{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
+.acc.on .bd2{grid-template-rows:1fr}
+.acc .bd2>div{overflow:hidden}
+.acc .in{padding:0 16px 16px;font-size:14px;color:var(--sub);line-height:1.6}
+mark{background:#FFF1A8;color:inherit;border-radius:3px;padding:0 1px}
+.steps{display:flex;align-items:flex-start;margin-top:14px}
+.steps .s{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--gray);position:relative;text-align:center}
+.steps .s::before{content:'';position:absolute;top:11px;right:50%;width:100%;height:3px;background:#E3E7EE;z-index:0}
+.steps .s:first-child::before{display:none}
+.steps .s.d::before,.steps .s.c::before{background:var(--blue);transition:background .4s}
+.steps .n{width:24px;height:24px;border-radius:50%;background:#E3E7EE;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;z-index:1;transition:background .3s}
+.steps .s.d .n{background:var(--blue)}
+.steps .s.c .n{background:#fff;border:3px solid var(--blue)}
+.steps .s.d,.steps .s.c{color:var(--ink)}
+.tl{position:relative;padding-left:22px}
+.tl::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:#E3E7EE}
+.tl>div{position:relative;padding:0 0 16px}
+.tl>div::before{content:'';position:absolute;left:-21px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #C9D0DA}
+.tl>div.hot::before{border-color:var(--org)}
+.tl>div.blue::before{border-color:var(--blue)}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qa button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;background:#fff;border-radius:18px;font-size:12.5px;font-weight:700;color:var(--ink);transition:transform .12s var(--ease)}
+.qa button:active{transform:scale(.95)}
+.qa .q{width:42px;height:42px;border-radius:14px;background:var(--blue2);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.demo{text-align:center;font-size:12px;color:var(--gray);margin-top:26px}
+
+#tabs button{font-size:12px}
+.hint{position:absolute;bottom:64px;left:0;right:0;text-align:center;font-size:14px;font-weight:700;color:var(--blue);animation:fade .6s 1.4s both,breathe 2.4s 2s infinite}
+@keyframes breathe{50%{opacity:.35}}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.kv>div{background:var(--bg);border-radius:14px;padding:12px}
+.kv .k{font-size:12px;color:var(--sub);font-weight:700}
+.kv .v{font-size:18px;font-weight:800;margin-top:2px;letter-spacing:-.3px}
+.dh{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800}
+.dh .more{margin-left:auto;font-size:13px;font-weight:700;color:var(--blue);display:flex;align-items:center}
+.dh .more .ic{width:16px;height:16px}
+.td{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.td:last-child{border-bottom:none}
+.cb{width:24px;height:24px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;transition:all .2s var(--ease);border:2px solid #C9D0DA}
+.cb.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.bldg{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.bldg:last-child{border-bottom:none}
+.bldg .nm{width:52px;height:52px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt button{height:40px;padding:0 14px;border-radius:12px;background:var(--bg);font-weight:700;font-size:14px;color:var(--sub);border:1.5px solid transparent;transition:all .18s var(--ease)}
+.opt button.on{background:var(--blue2);color:var(--blue);border-color:var(--blue)}
+.ph{display:flex;gap:8px;margin-top:2px}
+.ph>*{width:76px;height:76px;border-radius:14px;flex:none;object-fit:cover}
+.ph .add{border:1.5px dashed #C9D0DA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700;color:var(--gray);cursor:pointer}
+.src{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:7px;font-size:12px;font-weight:800}
+.src.민원{background:#F3EDFF;color:#6B46C1}.src.순찰{background:#E6F6F8;color:#127A8A}
+.st-접수{background:#EEF1F5;color:var(--sub)}.st-확인{background:var(--blue2);color:var(--blue)}.st-조치{background:var(--ok2);color:var(--ok)}
+.st-진행{background:var(--blue2);color:var(--blue)}.st-해소{background:var(--ok2);color:var(--ok)}.st-재발{background:var(--org2);color:var(--org)}
+.mi{display:flex;align-items:center;gap:14px;width:100%;padding:14px 6px;text-align:left;border-radius:12px}
+.mi:active{background:var(--bg)}
+.mi .q{width:40px;height:40px;border-radius:12px;background:var(--bg);color:var(--navy);display:flex;align-items:center;justify-content:center;flex:none}
+.rec{background:var(--bg);border-radius:14px;padding:14px;margin-top:10px}
+.rec .r{display:flex;font-size:14px;padding:4px 0}
+.rec .r span:first-child{width:72px;color:var(--gray);font-weight:700;flex:none}
+.p-보통{background:var(--blue2);color:var(--blue)}
+.it.보통::before{background:var(--blue)}
+.st-신규{background:var(--blue2);color:var(--blue)}.st-완료{background:var(--ok2);color:var(--ok)}
+.nodes{display:flex;gap:4px}
+.nodes i{flex:1;height:12px;border-radius:6px;background:#E3E8EF;transition:background .35s var(--ease),transform .35s var(--ease);transform-origin:left;animation:nodein .5s var(--ease) both}
+@keyframes nodein{from{transform:scaleX(.2);opacity:0}to{transform:none;opacity:1}}
+.brow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;margin-top:8px}
+.brow .pill{flex:none}
+.lab{display:inline-block;font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;margin-right:6px}
+.it.nob::before{display:none}
+.rc{background:var(--blue);color:#fff;border:1.5px solid var(--blue);transition:background .18s var(--ease),box-shadow .18s var(--ease),transform .12s var(--ease)}
+@media (hover:hover){.rc:hover{background:#4F86FF;box-shadow:0 0 0 4px rgba(47,107,255,.18)}}
+.rc:active,.rc.on{background:#1C48B8!important;border-color:#1C48B8;box-shadow:0 0 0 4px rgba(28,72,184,.18);transform:scale(.97)}
+
+body{word-break:keep-all;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div id="phone">
+  <div id="scr"></div>
+  <nav id="tabs"></nav>
+  <div id="dim" onclick="closeAll()"></div>
+  <div id="sheet"></div>
+  <div id="modal"></div>
+  <div id="coach"></div>
+  <div id="toast"></div>
+</div>
+<script>
+{
+/* ================= 데이터 (시연용 가상 · 2026 상반기 정기안전점검 검수 완료 기준) ================= */
+const SCHOOL = '가람초등학교';
+const ITEMS = [
+ {id:'G001',st:'긴급',bld:'본관',dir:'북측',fl:'',el:'옥상',def:'누수',cat:'옥상',trade:'건축',plain:'비가 오면 3층 교실 천장으로 물이 들어옵니다.',raw:'옥상 방수층 들뜸 · 3층 교실 천장 누수 흔적',work:'옥상 방수 재시공',grade:'d',worse:true,pw:.75,sp:'교실',sw:1.1,place:'본관 옥상 · 3층 교실 천장',page:12,mid:6400,qty:'옥상 방수 1,180㎡',when:'우기 전 시행 예정'},
+ {id:'G002',st:'보통',bld:'별관',dir:'동측',fl:'2층',el:'계단 난간',def:'고정부 풀림',cat:'계단 · 난간',trade:'건축',plain:'계단 난간이 흔들려 기대면 위험합니다.',raw:'계단 난간 고정 볼트 풀림 · 부식',work:'난간 고정 보강 · 부분 교체',grade:'c',worse:true,pw:.9,sp:'계단실',sw:1,place:'별관 2층 계단실',page:18,mid:450,qty:'난간 24m'},
+ {id:'G003',st:'보통',bld:'본관',dir:'서측',fl:'1층',el:'분전반',def:'과열',cat:'기계 · 전기실',trade:'전기',plain:'분전반이 뜨겁고 탄 냄새가 납니다.',raw:'분전반 차단기 과열 흔적',work:'분전반 차단기 교체',grade:'c',worse:false,pw:.85,sp:'전기실',sw:1,place:'본관 1층 전기실',page:9,mid:1020,qty:'분전반 2면'},
+ {id:'G004',st:'보통',bld:'본관',dir:'남측',fl:'1~2층',el:'냉난방기',def:'성능 저하',cat:'교실 · 실내',trade:'기계',plain:'교실 냉난방이 약해 수업 환경이 나빠졌습니다.',raw:'냉난방기 노후 · 효율 저하',work:'냉난방기 교체',grade:'c',worse:false,pw:.7,sp:'교실',sw:1.1,place:'본관 1~2층 교실',page:22,mid:3150,qty:'실내기 12대'},
+ {id:'G005',st:'보통',bld:'별관',dir:'북측',fl:'1층',el:'급식실 배기팬',def:'성능 저하',cat:'화장실 · 급식실',trade:'기계',plain:'급식실 환기가 잘 되지 않습니다.',raw:'급식실 배기 팬 성능 저하',work:'배기 팬 교체',grade:'c',worse:false,pw:.7,sp:'급식실',sw:1.1,place:'별관 1층 급식실',page:25,mid:820,qty:'배기 팬 3대'},
+ {id:'G006',st:'보통',bld:'체육관',dir:'서측',fl:'',el:'외벽',def:'균열',cat:'외벽',trade:'건축',plain:'외벽에 폭 0.3mm 균열이 생겼습니다.',raw:'외벽 균열 폭 0.3mm',work:'외벽 균열 보수 · 도장',grade:'c',worse:false,pw:.75,sp:'외벽',sw:1,place:'체육관 서측 외벽',page:31,mid:2050,qty:'균열 86m · 도장 410㎡'},
+ {id:'G007',st:'관찰',bld:'별관',dir:'남측',fl:'2층',el:'창호',def:'개폐 불량',cat:'창호',trade:'건축',plain:'창문이 잘 닫히지 않고 틈이 있습니다.',raw:'창호 개폐 불량 · 틈새',work:'창호 부속 교체 · 기밀 보수',grade:'b',worse:false,pw:.6,sp:'교실',sw:1.1,place:'별관 2층 교실',page:27,mid:500,qty:'창호 18개소'},
+ {id:'G008',st:'관찰',bld:'본관',dir:'북측',fl:'2층',el:'복도 바닥재',def:'들뜸',cat:'내부 마감',trade:'건축',plain:'복도 바닥재 일부가 들떠 있습니다.',raw:'바닥재 들뜸',work:'바닥재 부분 교체',grade:'c',worse:false,pw:.4,sp:'복도',sw:1,place:'본관 2층 복도',page:14,mid:560,qty:'바닥재 64㎡'}
+];
+const GR = {a:20,b:40,c:60,d:80,e:100};
+ITEMS.forEach(i => { i.title = [i.bld, i.dir, i.fl, i.el, i.def].filter(Boolean).join(' '); i.score = Math.min(100, Math.round((GR[i.grade] + (i.worse ? 10 : 0)) * i.pw * i.sw)); i.lo = Math.round(i.mid * .95 / 10) * 10; i.hi = Math.round(i.mid * 1.05 / 10) * 10; });
+ITEMS.sort((a, b) => b.score - a.score);
+const BANDS = ['긴급', '보통', '관찰'];
+const BCOL = {긴급:'var(--org)', 보통:'var(--blue)', 관찰:'#C9D0DA'};
+const PARTS = ['옥상', '외벽', '구조체', '계단 · 난간', '창호', '내부 마감', '교실 · 실내', '화장실 · 급식실', '기계 · 전기실', '지하', '외부 시설', '기타'];
+const TRADES = ['건축', '토목', '조경', '기계', '전기', '소방', '통신'];
+const SYMS = ['누수', '결로 · 곰팡이', '균열', '파손', '들뜸 · 박리', '부식 · 녹', '막힘 · 역류', '작동 불량', '소음 · 진동', '악취', '정전 · 누전 의심', '미끄럼 · 걸림 위험', '기타'];
+const BLDGS = [['본관', '지하 1층 · 지상 3층 · 철근콘크리트조', 1994, 6240], ['별관', '지상 2층 · 철근콘크리트조', 2003, 3180], ['체육관', '지상 2층 · 철골조', 2009, 1420]];
+const CSTEP = ['설계서 요청', '설계서 수령', '계약', '착공', '준공'];
+// 추적 관리: 이번(2026 상) 결함 8건 + 과거 완료 2건
+const DONE = [
+ {id:'D1',title:'본관 북측 2층 화장실 급수 배관 누수',cat:'화장실 · 급식실',trade:'기계',log:[['최초','2024 하반기 정기안전점검'],['대응','2025.2 급수 배관 부분 교체'],['완료','2025 상반기 정기안전점검에서 해소 확인']]},
+ {id:'D2',title:'본관 남측 1층 복도 피난구 유도등 점등 불량',cat:'내부 마감',trade:'소방',log:[['최초','2025 하반기 정기안전점검'],['대응','2026.1 유도등 교체'],['완료','2026 상반기 정기안전점검에서 해소 확인']]}
+];
+function trackRows(){
+  const cur = ITEMS.map(i => {
+    const j = S.jobs.find(q => q.id === i.id), log = i.id === 'G001'
+      ? [['최초', '2023 하반기 정기안전점검'], ['대응', '2024.3 부분 보수 (우레탄 방수 320㎡) · 600만 원'], ['재발', '2026 상반기 정기안전점검']]
+      : [['최초', '2026 상반기 정기안전점검']];
+    if (j) log.push(['진행', '보수 · 보강 ' + CSTEP[j.step]]);
+    return {id:i.id, title:i.title, cat:i.cat, trade:i.trade, state:i.id === 'G001' ? '재발' : '신규', log, link:i.id};
+  });
+  return [...cur, ...DONE.map(d => ({...d, state:'완료'}))];
+}
+const REPORTS0 = [
+ {id:'M1',src:'민원',title:'별관 동측 2층 화장실 세면대 막힘',cat:'화장실 · 급식실',sym:'막힘 · 역류',memo:'남자 화장실 세면대 배수가 막혀 물이 고입니다.',date:'12.02',st:'접수'},
+ {id:'M2',src:'순찰',title:'운동장 스탠드 난간 부식',cat:'외부 시설',sym:'부식 · 녹',memo:'스탠드 난간 하부에 녹이 번졌습니다.',date:'11.27',st:'확인 중'},
+ {id:'M3',src:'민원',title:'본관 남측 3층 과학실 천장 누수',cat:'내부 마감',sym:'누수',memo:'천장 텍스에 얼룩이 생겼습니다.',date:'11.20',st:'조치 완료',rel:'G001'}
+];
+const TODO0 = [["'체육관 외벽 균열 보수공사' 기획 및 설계서 요청", false, "go('item-G006')"], ['겨울철 배관 보온 확인', true, ''], ['난방기 가동 전 점검', true, ''], ['시설 민원 현장 확인 · 별관 2층 남자 화장실', false, "tab('report');setTimeout(()=>reportSheet('M1'),350)"], ['하반기 정기안전점검 결과 교직원 공유', false, "go('m-audit')"]];
+const S = {jobs:[{id:'G001', step:1, date:'11.24', req:true}, {id:'G002', step:1, date:'11.18'}], filter:'전체', bld:'전체', cat:'전체', trade:'전체', sort:'score', seg:'plan', q:'', tstate:'전체', rfilter:'전체', back:false,
+  role:'school', reports:REPORTS0.map(r => ({...r})), todo:TODO0.map(t => [...t]), budget:2820, edu:false, quote:{id:'G003', v:''}, form:null};
+const BUD = {plan:5000, spent:[['피난구 유도등 교체', '2026.1', 120], ['급식실 위생 설비 보수', '2026.4', 860], ['체육관 출입문 교체', '2026.7', 740], ['교실 블라인드 교체', '2026.9', 460]]};
+
+/* ================= 유틸 ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const com = n => Math.round(n).toLocaleString('ko-KR');
+const won = m => { m = Math.round(m); const e = Math.floor(m / 10000), r = m % 10000; return e && r ? `${e}억 ${com(r)}만` : e ? `${e}억` : `${com(r)}만`; };
+const rng = (lo, hi) => `${won(lo)}~${won(hi)}`;
+const SUM = a => a.reduce((x, y) => x + y, 0);
+const byId = id => ITEMS.find(i => i.id === id);
+const ICON = {
+ home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+ helmet:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+ cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ hist:'<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 4v4.5H8M12 7.5V12l3 2"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ back:'<path d="m15 18-6-6 6-6"/>', close:'<path d="M18 6 6 18M6 6l12 12"/>', down:'<path d="m6 9 6 6 6-6"/>', right:'<path d="m9 6 6 6-6 6"/>',
+ filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>', sort:'<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+ export:'<path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>', bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>',
+ won:'<path d="M4 6l3 12 5-10 5 10 3-12M3 11h18"/>', check:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+ law:'<path d="M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z"/>', cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', edu:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>', out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+ wallet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/>', doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>'
+};
+const ic = (n, sw = 2) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const pill = st => `<span class="pill p-${st}"><span class="dot"></span>${st}</span>`;
+const CHK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="chk"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+let tt;
+function toast(m, ok){ const t = $('#toast'); t.innerHTML = (ok ? `<span style="color:#5BE3A8">${CHK}</span>` : '') + esc(m); t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+function countUp(root){
+  root.querySelectorAll('[data-cu]').forEach(el => {
+    const to = +el.dataset.cu, t0 = performance.now(), d = 800;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches){ el.textContent = com(to); return; }
+    const step = t => { const p = Math.min(1, (t - t0) / d); el.textContent = com(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+function grow(root){ requestAnimationFrame(() => setTimeout(() => { root.querySelectorAll('[data-w]').forEach(e => e.style.width = e.dataset.w + '%'); root.querySelectorAll('[data-off]').forEach(e => e.style.strokeDashoffset = e.dataset.off); }, 90)); }
+function openSheet(html){ const s = $('#sheet'); s.innerHTML = '<div class="grab"></div>' + html; s.scrollTop = 0; $('#dim').classList.add('on'); s.classList.add('on'); grow(s); }
+function openModal(html){ $('#modal').innerHTML = html; $('#dim').classList.add('on'); $('#modal').classList.add('on'); }
+function closeAll(){ $('#sheet').classList.remove('on'); $('#modal').classList.remove('on'); $('#dim').classList.remove('on'); }
+const head = (t, x) => `<div class="row"><b style="font-size:18px;flex:1">${t}</b>${x || ''}<button class="ib" onclick="closeAll()" aria-label="닫기">${ic('close')}</button></div>`;
+const ring = (pct, size, col, label) => { const r = size / 2 - 6, C = 2 * Math.PI * r; return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="flex:none"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#EEF1F5" stroke-width="7"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C * (1 - pct / 100)}" transform="rotate(-90 ${size / 2} ${size / 2})" style="transition:stroke-dashoffset 1s var(--ease)"/><text x="${size / 2}" y="${size / 2 + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">${label}</text></svg>`; };
+const sub = (t, body, right) => `<div class="bar"><button class="ib" onclick="history.back()" aria-label="뒤로">${ic('back')}</button><span class="t" ${right ? 'style="margin-right:0"' : ''}>${t}</span>${right || ''}</div><div class="pad" style="padding-top:4px">${body}</div>`;
+const nodes = cols => `<div class="nodes">${cols.map((c, k) => `<i style="background:${c};animation-delay:${k * .05}s"></i>`).join('')}</div>`;
+
+/* ================= 진입 ================= */
+let stage = 'splash';
+function splash(){
+  return `<button onclick="stage='login';paint('fade')" style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff">
+   <span class="logo" style="font-size:52px;animation:up .6s var(--ease) both">facta<i>.</i></span>
+   <span style="margin-top:14px;font-size:18px;font-weight:700;color:var(--sub);animation:up .7s .45s var(--ease) both">학교 건물, 이제 근거로 고칩니다</span>
+   <span class="hint">화면을 눌러 시작하세요</span>
+   <span style="position:absolute;bottom:30px;font-size:12px;color:var(--gray)">시연용 목업 · 가상 데이터</span></button>`;
+}
+function login(){
+  return `<div class="pad" style="min-height:100%;display:flex;flex-direction:column;background:#fff">
+   <div class="logo" style="font-size:30px;margin-top:48px">facta<i>.</i></div>
+   <div class="h1" style="margin-top:22px">시설 담당자 로그인</div>
+   <label class="fl" for="uid" style="margin-top:30px">아이디</label><input id="uid" class="inp" value="facta.test" readonly>
+   <label class="fl" for="upw">비밀번호</label><input id="upw" class="inp" type="password" value="facta2028" readonly>
+   <div style="margin-top:auto;padding-top:30px"><button id="lgb" class="btn b-pri" onclick="doLogin()">로그인</button></div></div>`;
+}
+window.doLogin = () => {
+  const b = $('#lgb'); b.innerHTML = '<span class="spin"></span>로그인 중'; b.disabled = true; b.style.background = 'var(--blue)'; b.style.color = '#fff';
+  setTimeout(() => { b.innerHTML = CHK + '로그인했어요'; b.style.background = 'var(--ok)'; }, 650);
+  setTimeout(() => { stage = 'role'; paint('push'); }, 1250);
+};
+function role(){
+  const card = (k, who, desc) => `<button class="rc" onclick="pickRole('${k}',this)" style="width:100%;text-align:left;border-radius:22px;padding:20px;min-height:119px;display:flex;flex-direction:column">
+   <span class="row" style="width:100%"><span style="font-size:20px;font-weight:800">${who}</span><span style="margin-left:auto;opacity:.8">${ic('right')}</span></span>
+   <span style="font-size:14px;margin-top:auto;opacity:.85">${desc}</span></button>`;
+  return `<div class="pad" style="min-height:100%;display:flex;flex-direction:column">
+   <div class="logo" style="font-size:24px;margin-top:30px">facta<i>.</i></div>
+   <div class="h1" style="margin-top:20px">어떤 업무로<br>들어갈까요?</div>
+   <div class="stg" style="margin-top:26px;display:flex;flex-direction:column;gap:12px">${card('school', '학교 · 시설 담당자(주체)', '우리 학교 시설 안전 관리')}${card('admin', '교육지원청 · 시설 담당자(취합)', '관할 학교 시설 안전 현황')}</div></div>`;
+}
+window.pickRole = (k, el) => {
+  if (el) el.classList.add('on');
+  S.role = k; S.seen = false; const h0 = k === 'admin' ? 'ahome' : 'home';
+  setTimeout(() => { stage = 'skel'; paint('fade'); }, 260); setTimeout(() => { stage = 'app'; if (location.hash.slice(1) === h0) paint('fade'); else location.hash = h0; }, 1010);
+};
+function skel(){
+  return `<div class="pad"><div class="sk" style="height:22px;width:40%"></div><div class="sk" style="height:30px;width:70%;margin-top:12px"></div>
+   <div class="sk" style="height:150px;margin-top:20px;border-radius:20px"></div><div class="sk" style="height:190px;margin-top:14px;border-radius:20px"></div><div class="sk" style="height:120px;margin-top:14px;border-radius:20px"></div></div>`;
+}
+
+/* ================= 홈 · 대시보드 ================= */
+const todoNodes = () => { const d = S.todo.filter(t => t[1]).length; return nodes(S.todo.map((t, q) => q < d ? 'var(--blue)' : '#E3E8EF')); };
+window.tog = k => {
+  S.todo[k][1] = !S.todo[k][1]; const on = S.todo[k][1], row = document.querySelector(`[data-td="${k}"]`);
+  row.querySelector('.cb').classList.toggle('on', on); row.querySelector('.cb').innerHTML = on ? CHK : '';
+  const tx = row.querySelector('.tx'); tx.style.color = on ? 'var(--gray)' : ''; tx.style.textDecoration = on ? 'line-through' : '';
+  const d = S.todo.filter(t => t[1]).length; document.querySelectorAll('#tdn .nodes i').forEach((n, q) => n.style.background = q < d ? 'var(--blue)' : '#E3E8EF');
+  $('#tdc').textContent = `${S.todo.filter(t => t[1]).length} / ${S.todo.length}`;
+};
+function home(){
+  const lo = SUM(ITEMS.map(i => i.lo)), hi = SUM(ITEMS.map(i => i.hi)), by = s => ITEMS.filter(i => i.st === s);
+  const rp = S.reports, rOpen = rp.filter(r => r.st !== '조치 완료').length;
+  const jobs = S.jobs, jPct = Math.round(jobs.length / ITEMS.length * 100), done = S.todo.filter(t => t[1]).length;
+  const e = by('긴급')[0], n = by('보통');
+  const brow = (s, inner, act, bg) => `<button class="brow" style="background:${bg}" onclick="${act}">${pill(s)}<span style="font-weight:800;flex:none">${by(s).length}건</span><span style="flex:1;min-width:0">${inner}</span><span style="color:var(--gray)">${ic('right')}</span></button>`;
+  return `<div class="pad">
+   <div class="row"><span class="logo" style="font-size:22px">facta<i>.</i></span><span style="margin-left:auto;margin-right:4px;font-size:13px;font-weight:700;color:var(--sub)">${SCHOOL}</span>
+    <button class="ib" onclick="go('doc-G002');setTimeout(()=>toast('별관 계단 난간 설계서가 도착했습니다'),350)" aria-label="알림" style="position:relative;margin-right:-10px">${ic('bell')}<span style="position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--blue)"></span></button>
+    <button class="ib" onclick="menu()" aria-label="메뉴">${ic('menu')}</button></div>
+   <div class="h1" style="margin-top:6px">우리 학교 시설 안전 현황</div>
+   <div class="stg">
+   <div class="card" style="margin-top:14px;padding-top:12px">
+    <div class="dh"><button class="more" onclick="go('m-audit')">점검 이력 ${ic('right')}</button></div>
+    <div class="kv" style="margin-top:8px"><div><div class="k">안전 등급</div><div class="v">B 양호</div></div><div><div class="k">하반기 점검</div><div class="v" style="color:#B7791F">검수 중</div></div><div><div class="k">다음 점검</div><div class="v" style="color:var(--blue)">D-138</div></div></div>
+   </div>
+   <div class="card" style="margin-top:12px">
+    <div class="dh">시설물 주요 결함<button class="more" onclick="goB('fix')">보수 · 보강 ${ic('right')}</button></div>
+    <div class="row" style="align-items:flex-end;gap:6px;margin-top:10px"><span class="big" data-cu="${ITEMS.length}">0</span><span style="font-size:18px;font-weight:800;margin-bottom:3px">개소</span><span style="margin-left:auto;font-weight:800" class="won">${rng(lo, hi)}</span></div>
+    <div style="margin-top:14px">${nodes(ITEMS.map(i => BCOL[i.st]))}</div>
+    ${brow('긴급', `<b style="display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(e.title)}</b><span class="muted" style="color:#9A3E10">${e.when}</span>`, `go('item-${e.id}')`, 'var(--org2)')}
+    ${brow('보통', `<b style="display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(n[0].title)}</b><span class="muted">외 ${n.length - 1}건</span>`, `S.filter='보통';goB('fix')`, 'var(--blue2)')}
+    ${brow('관찰', '', `S.filter='관찰';goB('fix')`, 'var(--bg)')}
+   </div>
+   <div class="card" style="margin-top:12px">
+    <div class="dh">오늘 할 일<span id="tdc" class="muted" style="margin-left:auto;font-weight:800;color:var(--blue)">${done} / ${S.todo.length}</span></div>
+    <div id="tdn" style="margin-top:12px">${todoNodes()}</div>
+    <div style="margin-top:4px">${S.todo.map((t, k) => `<div class="td" data-td="${k}" style="padding:4px 0"><button class="cb${t[1] ? ' on' : ''}" onclick="tog(${k})" aria-label="완료 표시" style="margin:8px 0">${t[1] ? CHK : ''}</button><button class="tx" style="flex:1;text-align:left;padding:8px 0;font-size:15px;transition:color .2s;${t[1] ? 'color:var(--gray);text-decoration:line-through' : ''}" ${t[2] ? `onclick="${t[2]}"` : `onclick="tog(${k})"`}>${esc(t[0])}</button>${t[2] ? `<span style="color:var(--gray)">${ic('right')}</span>` : ''}</div>`).join('')}</div>
+   </div>
+   <div class="row" style="gap:12px;margin-top:12px;align-items:stretch">
+    <button class="card" style="flex:1;text-align:left;display:flex;flex-direction:column;gap:10px" onclick="S.seg='job';goB('fix')"><div class="dh" style="font-size:14px">보수 · 보강 진행</div>
+     <div class="row" style="gap:10px">${ring(jPct, 56, 'var(--blue)', jobs.length + '건')}<div class="muted" style="line-height:1.5">설계서 · 계약<br>착공 · 준공</div></div></button>
+    <button class="card" style="flex:1;text-align:left" onclick="go('report')"><div class="dh" style="font-size:14px">시설 민원</div>
+     <div class="row" style="align-items:flex-end;gap:4px;margin-top:10px"><span class="big" style="font-size:28px" data-cu="${rp.length}">0</span><span style="font-weight:800;margin-bottom:2px">건</span></div><div class="muted" style="margin-top:2px">미조치 <b style="color:var(--navy)">${rOpen}건</b></div></button>
+   </div>
+   <div class="card" style="margin-top:12px">
+    <div class="dh">시설 현황<span class="muted" style="margin-left:auto;font-weight:700">${BLDGS.length}동 · ${com(SUM(BLDGS.map(b => b[3])))}㎡</span></div>
+    <div style="margin-top:6px">${BLDGS.map(([b, s, y, a]) => `<button class="bldg" style="width:100%;text-align:left" onclick="S.bld='${b}';S.seg='plan';goB('fix')"><span class="nm">${b}</span>
+      <span style="flex:1"><b>${s}</b><div class="muted">${y}년 준공 · ${com(a)}㎡</div></span><span style="color:var(--gray)">${ic('right')}</span></button>`).join('')}</div>
+   </div>
+   <div class="demo">시연용 가상 데이터 · 학교명은 모두 가상입니다</div></div></div>`;
+}
+window.menu = () => {
+  const M = [['switch', 'track', '업무 전환', '학교 ↔ 교육지원청'], ['m-budget', 'wallet', '예산 현황', '집행 · 잔액 · 예산 시뮬레이션'], ['m-law', 'law', '관련 법령', '쉬운 말 요약 · 개정 알림'], ['m-audit', 'check', '점검 이력', '정기안전점검 검수 상태'], ['m-season', 'cal', '시기별 안전 점검', '해빙기 · 우기 · 동절기'], ['m-edu', 'edu', '담당자 특강', '연 2회 · 신청']];
+  openSheet(head('메뉴') + `<div class="card row" style="margin-top:8px;gap:12px;background:var(--bg)"><div style="width:44px;height:44px;border-radius:14px;background:var(--blue2);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800">가람</div><div><b>${SCHOOL}</b><div class="muted">시설 담당자 · facta.test</div></div></div>
+   <div style="margin-top:8px">${M.map(([h, i, t, d]) => `<button class="mi" onclick="closeAll();${h === 'switch' ? 'switchRole()' : `go('${h}')`}"><span class="q">${ic(i)}</span><span style="flex:1"><b>${t}</b><div class="muted">${d}</div></span><span style="color:var(--gray)">${ic('right')}</span></button>`).join('')}
+   <button class="mi" onclick="closeAll();logout()"><span class="q">${ic('out')}</span><b style="flex:1">로그아웃</b></button></div>`);
+};
+window.switchRole = () => { stage = 'role'; S.seen = false; history.replaceState(null, '', location.pathname); paint('fade'); };
+window.logout = () => { stage = 'splash'; S.role = 'school'; history.replaceState(null, '', location.pathname); paint('fade'); };
+
+/* ================= 보수 · 보강 ================= */
+function card(i){
+  const j = S.jobs.find(q => q.id === i.id);
+  return `<button class="it ${i.st}" onclick="go('item-${i.id}')"><div class="tt">${esc(i.title)}</div><div class="mt">${esc(i.cat)} · ${esc(i.trade)}</div>
+   <div class="ft">${pill(i.st)}<span class="tag t-sc">시급도 ${i.score}</span>${j ? `<span class="tag" style="background:var(--blue2);color:var(--blue)">${CSTEP[j.step]}</span>` : ''}<span class="am">${won(i.lo)}~${won(i.hi)}</span></div></button>`;
+}
+function seg(cur, opts, fn){
+  const k = opts.findIndex(o => o[0] === cur);
+  return `<div class="seg"><span class="thumb" style="left:calc(3px + ${k} * (100% - 6px) / ${opts.length});width:calc((100% - 6px) / ${opts.length})"></span>${opts.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" onclick="${fn}='${v}';paint()">${l}</button>`).join('')}</div>`;
+}
+function fix(){
+  const top = S.back ? `<div class="bar"><button class="ib" onclick="history.back()" aria-label="뒤로">${ic('back')}</button><span class="t">보수 · 보강</span></div><div class="pad" style="padding-top:4px">` : `<div class="pad"><div class="h1">보수 · 보강</div>`;
+  return `${top}<div style="margin-top:14px">${seg(S.seg, [['plan', '시설물 결함'], ['job', `보수 · 보강 진행 ${S.jobs.length}`]], 'S.seg')}</div>
+   ${S.seg === 'plan' ? planList() : jobList()}</div>`;
+}
+function planList(){
+  let a = ITEMS.filter(i => (S.filter === '전체' || i.st === S.filter) && (S.bld === '전체' || i.bld === S.bld) && (S.cat === '전체' || i.cat === S.cat) && (S.trade === '전체' || i.trade === S.trade));
+  if (S.sort === 'cost') a = [...a].sort((x, y) => y.mid - x.mid);
+  const fl = [S.bld, S.cat, S.trade].filter(x => x !== '전체');
+  return `<div class="chips" style="margin-top:14px">${['전체', ...BANDS].map(s => `<button class="chip${S.filter === s ? ' on' : ''}" onclick="S.filter='${s}';paint()">${s}${s === '전체' ? '' : ' ' + ITEMS.filter(i => i.st === s).length}</button>`).join('')}</div>
+   <div class="row" style="margin:8px 0 6px;gap:4px"><span class="muted" style="flex:1;padding-left:2px">${S.sort === 'cost' ? '공사비가 큰 순서' : '시급도가 높은 순서'} · ${a.length}건${fl.length ? ' · ' + fl.join(' · ') : ''}</span>
+    <button class="ib" style="background:${fl.length ? 'var(--blue2)' : '#fff'};color:${fl.length ? 'var(--blue)' : 'var(--ink)'}" onclick="filterSheet()" aria-label="필터">${ic('filter')}</button>
+    <button class="ib" style="background:#fff" onclick="S.sort=S.sort==='score'?'cost':'score';paint();toast(S.sort==='cost'?'공사비순으로 정렬했어요':'시급도순으로 정렬했어요')" aria-label="정렬">${ic('sort')}</button></div>
+   <div class="stg">${a.map(card).join('') || '<div class="card" style="text-align:center;color:var(--sub)">조건에 맞는 결함이 없습니다</div>'}</div>`;
+}
+window.filterSheet = () => {
+  const opt = (k, arr) => `<div class="chips" style="flex-wrap:wrap">${['전체', ...arr].map(v => `<button class="chip${S[k] === v ? ' on' : ''}" onclick="S.${k}='${v}';filterSheet()">${v}</button>`).join('')}</div>`;
+  openSheet(head('필터') + `<div class="fl">건물</div>${opt('bld', BLDGS.map(b => b[0]))}<div class="fl">부위</div>${opt('cat', PARTS)}<div class="fl">공종</div>${opt('trade', TRADES)}
+   <div class="row" style="margin-top:22px;gap:8px"><button class="btn b-gh" style="flex:1" onclick="S.bld='전체';S.cat='전체';S.trade='전체';filterSheet()">초기화</button><button class="btn b-pri" style="flex:2" onclick="closeAll();paint()">결과 보기</button></div>`);
+};
+function jobList(){
+  if (!S.jobs.length) return '<div class="card" style="margin-top:14px;text-align:center;color:var(--sub)">진행 중인 보수 · 보강이 없습니다</div>';
+  const last = CSTEP.length - 1;
+  return `<div class="stg" style="margin-top:14px">${S.jobs.map((q, k) => { const i = byId(q.id), fin = q.step === last; return `<div class="card" style="margin-bottom:12px">
+    <div class="row" style="gap:6px">${pill(i.st)}<span class="muted">요청 ${q.date}</span><span style="margin-left:auto;font-weight:800;color:${fin ? 'var(--ok)' : 'var(--blue)'}">${CSTEP[q.step]}</span></div>
+    <button onclick="go('item-${i.id}')" style="display:block;text-align:left;font-size:17px;font-weight:800;margin-top:10px">${esc(i.title)}</button><div class="muted">${won(i.lo)}~${won(i.hi)}${q.req ? ' · <b style="color:var(--blue)">교육지원청 지원 요청 중</b>' : ''}</div>
+    <div class="steps">${CSTEP.map((s, n) => `<div class="s ${n < q.step || fin ? 'd' : n === q.step ? 'c' : ''}"><span class="n">${n < q.step || fin ? '✓' : ''}</span>${s}</div>`).join('')}</div>
+    ${fin ? `<div class="ph" style="margin-top:14px">${['공사 전', '공사 후'].map((t, n) => `<div style="background:${n ? '#DDE9FF' : '#E9EDF3'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:800;color:var(--sub)">${ic('cam')}${t}</div>`).join('')}<div style="background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--sub)">${ic('doc')}준공계</div></div>` : ''}
+    <div class="row" style="gap:8px;margin-top:14px">${!fin ? `<button class="btn b-gh" style="height:46px;font-size:14px;flex:1" onclick="adv(${k})">다음 단계 (시연)</button>` : ''}${q.step >= 1 ? `<button class="btn b-pri" style="height:46px;font-size:14px;flex:1" onclick="go('doc-${i.id}')">설계서 보기</button>` : ''}</div></div>`; }).join('')}</div>`;
+}
+window.adv = k => { const q = S.jobs[k], last = CSTEP.length - 1; if (q.step < last){ q.step++; paint(); toast(q.step === 1 ? '설계서가 도착했어요' : q.step === last ? '준공 · 추적 관리에 기록했어요' : CSTEP[q.step] + ' 단계로 넘어갔어요', q.step === 1 || q.step === last); } };
+
+/* 상세 */
+function item(id){
+  const i = byId(id); if (!i) return fix();
+  const j = S.jobs.find(q => q.id === id);
+  const L = [['재료비', .46], ['노무비', .34], ['경비 · 가설', .08], ['일반 관리비 · 이윤', .12]];
+  const scope = [['보수', i.work], ['위치', i.place], ['수량', i.qty], ['구분', `${i.cat} · ${i.trade}`]].concat(i.when ? [['시기', i.when]] : []);
+  return `<div class="bar"><button class="ib" onclick="history.back()" aria-label="뒤로">${ic('back')}</button><span class="t">결함 상세</span></div>
+  <div class="pad" style="padding-top:4px;padding-bottom:110px">
+   <div class="row" style="gap:6px;flex-wrap:wrap">${pill(i.st)}<span class="tag t-sc">시급도 ${i.score}</span></div>
+   <div class="h1" style="margin-top:10px">${esc(i.title)}</div><div class="cap">2026 상반기 정기안전점검</div>
+   <div class="card" style="margin-top:16px;font-size:15px;line-height:1.6;color:var(--sub)">${esc(i.plain)} 권장 보수는 <b style="color:var(--ink)">${esc(i.work)}</b>입니다.</div>
+   ${j && j.req ? `<div class="card row" style="margin-top:10px;gap:10px;background:var(--blue2)"><span class="tag" style="background:#fff;color:var(--blue)">지원청</span><span style="flex:1;font-size:14px;font-weight:700;color:var(--blue)">학교 잔액 초과 · 교육지원청 지원 요청 중</span></div>` : ''}
+   ${id === 'G001' ? `<button class="card row" onclick="trackSheet('G001')" style="width:100%;margin-top:10px;text-align:left;gap:10px;background:var(--org2)"><span class="tag st-재발">재발</span><span style="flex:1;font-size:14px;font-weight:700;color:#9A3E10">2024.3 부분 보수 후 재발 · 이력 보기</span><span style="color:var(--org)">${ic('right')}</span></button>` : ''}
+   <div class="sect"><div class="lb">공사 범위</div><div class="card" style="padding:6px 16px">${scope.map(([k, v], n) => `<div class="row" style="padding:11px 0;${n < scope.length - 1 ? 'border-bottom:1px solid var(--line);' : ''}font-size:14.5px"><span style="width:52px;color:var(--gray);font-weight:700">${k}</span><span style="flex:1;font-weight:700">${esc(v)}</span></div>`).join('')}</div></div>
+   <div class="acc sect" style="margin-top:12px"><button onclick="acc(this)">시급도란?<span class="ar">${ic('down')}</span></button><div class="bd2"><div><div class="in">
+    <div style="margin-bottom:10px">그대로 두면 다른 결함으로 번질 수 있는 정도입니다. 시급도가 높을수록 먼저 고칠 때 효과가 큽니다.</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--ink);font-weight:700"><span class="tag" style="background:#fff">상태 ${GR[i.grade]}</span>${i.worse ? '<span class="tag" style="background:#fff">악화 +10</span>' : ''}<span>×</span><span class="tag" style="background:#fff">부위 · 공종 ${i.pw}</span><span>×</span><span class="tag" style="background:#fff">${esc(i.sp)} ${i.sw}</span><span>=</span><span class="tag" style="background:var(--navy);color:#fff">${i.score}</span></div>
+    <div style="margin-top:10px">70 이상 긴급, 40~69 보통, 40 미만 관찰.</div></div></div></div></div>
+   <div class="sect"><div class="lb">점검 보고서 원문</div><div class="card"><div class="muted">2026 상반기 정기안전점검 보고서 ${i.page}쪽</div><div style="font-weight:700;margin-top:4px">${esc(i.raw)}</div></div></div>
+   <div class="sect"><div class="lb">공사비 산출</div><div class="card" style="padding:6px 16px">
+    ${L.map(([k, p]) => `<div class="row" style="padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px"><span style="flex:1;color:var(--sub)">${k}</span><span class="won">${won(Math.round(i.lo * p / 10) * 10)}~${won(Math.round(i.hi * p / 10) * 10)}</span></div>`).join('')}
+    <div class="row" style="padding:13px 0;font-weight:800"><span style="flex:1">합계</span><span class="won">${rng(i.lo, i.hi)}</span></div></div>
+    <div class="muted" style="margin-top:8px">facta. 로직 · 일위대가 · 표준품셈 기반 산출</div>
+    <button class="btn b-sec" style="margin-top:12px" onclick="quote('${i.id}')">${ic('won')}받은 견적 확인하기</button></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 18px 18px;background:linear-gradient(180deg,rgba(244,246,250,0),var(--bg) 30%);z-index:6">
+   ${j ? `<button class="btn b-sec" onclick="S.seg='job';go('fix')">보수 · 보강 진행 보기 · ${CSTEP[j.step]}</button>` : i.st === '관찰' ? `<div class="btn b-gh" style="pointer-events:none">다음 정기안전점검 때 다시 확인합니다</div>` : `<button class="btn b-pri" onclick="confirmReq('${i.id}')">서명된 설계서 요청</button>`}</div>`;
+}
+window.confirmReq = id => {
+  const i = byId(id);
+  openModal(`<div style="font-size:19px;font-weight:800">서명된 설계서를 요청할까요?</div>
+   <div style="margin-top:8px;color:var(--sub);font-size:14.5px;line-height:1.6">${esc(i.title)} · ${won(i.lo)}~${won(i.hi)}<br>facta.가 검토하고 서명한 설계서를 보내 드립니다.</div>
+   <div class="row" style="gap:8px;margin-top:20px"><button class="btn b-gh" style="flex:1" onclick="closeAll()">취소</button><button id="rqb" class="btn b-pri" style="flex:1.4" onclick="doReq('${id}')">요청</button></div>`);
+};
+window.doReq = id => {
+  const b = $('#rqb'); b.disabled = true; b.style.background = 'var(--blue)'; b.style.color = '#fff'; b.innerHTML = '<span class="spin"></span>요청 중';
+  setTimeout(() => { b.style.background = 'var(--ok)'; b.innerHTML = CHK + '요청 완료'; }, 700);
+  setTimeout(() => { closeAll(); S.jobs.unshift({id, step:0, date:'오늘'}); S.seg = 'job'; toast('설계서를 요청했어요', true); go('fix'); }, 1300);
+};
+window.quote = id => { if (id) S.quote.id = id; S.quote.v = ''; quoteSheet(); };
+function quoteSheet(){
+  const i = byId(S.quote.id);
+  openSheet(head('견적 확인') + `<div class="cap" style="margin-top:0">업체에서 받은 견적이 적정한지 facta. 산출액과 비교합니다</div>
+   <label class="fl" for="qs">결함</label>
+   <div class="tw"><select id="qs" class="inp" style="appearance:none;padding-right:40px" onchange="S.quote.id=this.value;S.quote.v=document.getElementById('qv').value;quoteSheet()">${ITEMS.map(x => `<option value="${x.id}"${x.id === i.id ? ' selected' : ''}>${esc(x.title)}</option>`).join('')}</select><span class="u">${ic('down')}</span></div>
+   <label class="fl" for="qv">받은 견적 금액</label>
+   <div class="tw"><input id="qv" class="inp" inputmode="numeric" placeholder="예: 1,200" value="${S.quote.v}" oninput="this.value=this.value.replace(/[^0-9]/g,'');S.quote.v=this.value;document.getElementById('qb').disabled=!this.value"><span class="u">만 원</span></div>
+   <div class="muted" style="margin-top:8px">facta. 산출 ${rng(i.lo, i.hi)} · 일위대가 · 표준품셈 기반</div>
+   <button id="qb" class="btn b-pri" style="margin-top:16px" ${S.quote.v ? '' : 'disabled'} onclick="quoteRun()">비교하기</button><div id="qr"></div>`);
+}
+window.quoteRun = () => {
+  const i = byId(S.quote.id), v = +S.quote.v; if (!v) return;
+  const p = Math.round((v / i.hi - 1) * 100);
+  const lvl = v < i.lo * .85 ? ['낮음', 'var(--blue)', 'var(--blue2)', `산출 하한보다 ${Math.round((1 - v / i.lo) * 100)}% 낮습니다. 공사 범위가 빠지지 않았는지 확인하세요.`] : v <= i.hi ? ['적정', 'var(--ok)', 'var(--ok2)', '산출 범위 안에 있습니다.'] : v <= i.hi * 1.15 ? ['다소 높음', '#B7791F', '#FFF6E0', `산출 상한보다 ${p}% 높습니다. 항목별 내역을 요청해 보세요.`] : ['높음', 'var(--org)', 'var(--org2)', `산출 상한보다 ${p}% 높습니다. 재견적이나 비교 견적을 권합니다.`];
+  const max = Math.max(v, i.hi) * 1.15, x = q => Math.min(100, q / max * 100);
+  $('#qr').innerHTML = `<div class="card" style="margin-top:16px;background:${lvl[2]};animation:up .4s var(--ease)">
+   <div class="row"><span class="pill" style="background:#fff;color:${lvl[1]}">${lvl[0]}</span><b style="margin-left:auto">${won(v)} 원</b></div>
+   <div style="position:relative;height:30px;margin-top:16px"><div style="position:absolute;top:11px;left:0;right:0;height:8px;border-radius:4px;background:rgba(255,255,255,.8)"></div>
+    <div style="position:absolute;top:11px;height:8px;border-radius:4px;background:var(--blue);opacity:.35;left:${x(i.lo)}%;width:${x(i.hi) - x(i.lo)}%"></div>
+    <div id="qm" style="position:absolute;top:3px;width:4px;height:24px;border-radius:2px;background:${lvl[1]};left:0;transition:left .8s var(--ease)" data-l="${x(v)}"></div></div>
+   <div style="font-size:12px;color:var(--sub)">facta. 산출 ${won(i.lo)}~${won(i.hi)}</div>
+   <div style="margin-top:10px;font-size:14px;line-height:1.55">${lvl[3]}</div></div>`;
+  requestAnimationFrame(() => setTimeout(() => { const m = $('#qm'); m.style.left = `calc(${m.dataset.l}% - 2px)`; }, 50));
+};
+function doc(id){
+  const i = byId(id);
+  const dl = [['학교', SCHOOL], ['결함', i.title], ['위치', i.place], ['현황', i.raw], ['보수', i.work], ['수량', i.qty]].concat(i.when ? [['시기', i.when]] : []).concat([['공사비', rng(i.lo, i.hi)], ['산출', '일위대가 · 표준품셈 기반'], ['근거', `시급도 ${i.score} · 2026 상반기 정기안전점검 보고서 ${i.page}쪽`]]);
+  const ex = `<button class="ib" onclick="toast('시연용입니다 · 실제 서비스에서는 PDF로 내보냅니다')" aria-label="내보내기">${ic('export')}</button>`;
+  return sub('서명된 설계서', `<div class="card" style="padding:22px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(24,38,58,.08)">
+   <div class="muted" style="text-align:center">facta. 설계서 · 2026-가람-${i.id.slice(1)}</div><div style="text-align:center;font-size:20px;font-weight:800;margin-top:4px">보수 설계서</div>
+   <div style="margin-top:16px">${dl.map(([k, v]) => `<div class="row" style="align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px"><span style="width:58px;flex:none;color:var(--gray);font-weight:700">${k}</span><span style="flex:1">${esc(v)}</span></div>`).join('')}</div>
+   <div style="margin-top:14px;font-size:12.5px;color:var(--sub);line-height:1.6">유의 사항 · 보수 범위는 점검 보고서 ${i.page}쪽 결함에 한정합니다. 현장 여건에 따라 수량이 달라질 수 있습니다.</div>
+   <div class="row" style="gap:10px;margin-top:16px">${[['건축시공기술사', 'facta. 대표'], ['건축사', 'facta. 검수 총괄']].map(([a, b]) => `<div style="flex:1;border:1.5px dashed #D6DCE5;border-radius:12px;padding:12px;text-align:center"><div style="font-weight:800;font-size:13.5px">${a}</div><div class="muted">${b}</div>
+    <div style="margin:8px auto 0;width:50px;height:50px;border-radius:50%;border:2.5px solid var(--org);color:var(--org);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;transform:rotate(-8deg);animation:pop .45s .2s var(--ease) both">서명</div></div>`).join('')}</div>
+   <div class="muted" style="text-align:center;margin-top:12px">facta. 검토 · 서명 완료</div></div>
+   <button class="btn b-sec" style="margin-top:14px" onclick="toast('시연용입니다 · 실제 서비스에서는 PDF로 내보냅니다')">${ic('export')}PDF로 내보내기</button>`, ex);
+}
+
+/* ================= 결함 등록 (시설 민원 · 순찰, 정기안전점검과 분리) ================= */
+const RST = {'접수':'접수', '확인 중':'확인', '조치 완료':'조치'};
+function report(){
+  const L = S.reports.filter(r => S.rfilter === '전체' || r.st === S.rfilter);
+  return `<div class="pad"><div class="h1">시설 민원</div>
+   <div class="kv" style="margin-top:14px">${['접수', '확인 중', '조치 완료'].map(s => `<div style="background:#fff"><div class="k">${s}</div><div class="v">${S.reports.filter(r => r.st === s).length}건</div></div>`).join('')}</div>
+   <div class="chips" style="margin-top:14px">${['전체', '접수', '확인 중', '조치 완료'].map(s => `<button class="chip${S.rfilter === s ? ' on' : ''}" onclick="S.rfilter='${s}';paint()">${s}</button>`).join('')}</div>
+   <div class="stg" style="margin-top:12px">${L.map(r => `<button class="it nob" style="${r.st === '조치 완료' ? 'opacity:.62' : ''}" onclick="reportSheet('${r.id}')"><div class="row" style="gap:6px"><span class="src ${r.src}">${r.src}</span><span class="tag st-${RST[r.st]}">${r.st}</span><span class="muted" style="margin-left:auto">${r.date}</span></div>
+     <div class="tt" style="margin-top:8px">${esc(r.title)}</div><div class="mt">${esc(r.memo || r.cat + ' · ' + r.sym)}</div>${r.photo ? `<img src="${r.photo}" alt="첨부 사진" style="width:64px;height:64px;border-radius:12px;object-fit:cover;margin-top:10px">` : ''}</button>`).join('') || '<div class="card" style="text-align:center;color:var(--sub)">해당 상태의 결함이 없습니다</div>'}</div>
+   <div style="position:sticky;bottom:14px;margin-top:16px;z-index:3"><button class="btn b-pri" style="box-shadow:0 8px 20px rgba(47,107,255,.3)" onclick="newReport()">${ic('plus')}새 결함 등록</button></div></div>`;
+}
+window.newReport = () => { S.form = {src:'민원', bld:'본관', dir:'', fl:'', cat:'', sym:'', memo:'', photo:''}; reportForm(); };
+const fTitle = f => [f.bld, f.dir, f.fl, f.cat, f.sym].filter(Boolean).join(' ');
+function reportForm(){
+  const f = S.form, ok = f.cat && f.sym;
+  const o = (k, arr) => `<div class="opt">${arr.map(v => `<button class="${f[k] === v ? 'on' : ''}" onclick="S.form.${k}=S.form.${k}==='${v}'&&'${k}'!=='src'&&'${k}'!=='bld'?'':'${v}';keepForm()">${v}</button>`).join('')}</div>`;
+  openSheet(head('새 결함 등록') + `
+   <div class="fl">발견 경로</div>${o('src', ['민원', '순찰'])}
+   <div class="fl">건물</div>${o('bld', ['본관', '별관', '체육관', '운동장'])}
+   <div class="fl">향</div>${o('dir', ['동측', '서측', '남측', '북측'])}
+   <div class="fl">층</div>${o('fl', ['지하 1층', '1층', '2층', '3층', '옥상'])}
+   <div class="fl">부위</div>${o('cat', PARTS)}
+   <div class="fl">증상</div>${o('sym', SYMS)}
+   <div class="card" style="margin-top:16px;background:var(--bg);padding:12px 14px"><div class="muted">결함 이름</div><b>${esc(fTitle(f)) || '부위와 증상을 고르면 만들어집니다'}</b></div>
+   <div class="fl">사진</div><div class="ph">${f.photo ? `<img src="${f.photo}" alt="첨부 사진">` : ''}<label class="add">${ic('cam')}추가<input type="file" accept="image/*" style="display:none" onchange="rPhoto(this)"></label></div>
+   <label class="fl" for="rm">내용</label><input id="rm" class="inp" placeholder="예: 세면대 배수가 막혀 물이 고입니다" value="${esc(f.memo)}" oninput="S.form.memo=this.value">
+   <button id="rsb" class="btn b-pri" style="margin-top:18px" ${ok ? '' : 'disabled'} onclick="submitReport()">등록</button>`);
+}
+window.keepForm = () => { const y = $('#sheet').scrollTop; S.form.memo = $('#rm').value; reportForm(); $('#sheet').scrollTop = y; };
+window.rPhoto = inp => { const file = inp.files && inp.files[0]; if (!file) return; S.form.photo = URL.createObjectURL(file); keepForm(); };
+window.submitReport = () => {
+  const b = $('#rsb'); b.disabled = true; b.style.background = 'var(--blue)'; b.style.color = '#fff'; b.innerHTML = '<span class="spin"></span>등록 중';
+  setTimeout(() => { b.style.background = 'var(--ok)'; b.innerHTML = CHK + '등록 완료'; }, 650);
+  setTimeout(() => { const f = S.form; S.reports.unshift({id:'M' + Date.now(), src:f.src, title:fTitle(f), cat:f.cat, sym:f.sym, memo:f.memo, date:'오늘', st:'접수', photo:f.photo}); S.rfilter = '전체'; closeAll(); toast('결함을 등록했어요', true); paint(); }, 1200);
+};
+window.reportSheet = id => {
+  const r = S.reports.find(x => x.id === id), k = ['접수', '확인 중', '조치 완료'].indexOf(r.st);
+  openSheet(head(`${r.src} 결함`) + `<div class="row" style="gap:6px"><span class="src ${r.src}">${r.src}</span><span class="tag st-${RST[r.st]}">${r.st}</span><span class="muted" style="margin-left:auto">등록 ${r.date}</span></div>
+   <div style="font-size:18px;font-weight:800;margin-top:12px">${esc(r.title)}</div><div class="muted" style="margin-top:4px">${esc(r.cat)} · ${esc(r.sym)}</div>
+   ${r.memo ? `<div class="card" style="margin-top:12px;background:var(--bg);font-size:14.5px">${esc(r.memo)}</div>` : ''}
+   ${r.photo ? `<img src="${r.photo}" alt="첨부 사진" style="width:100%;border-radius:16px;margin-top:12px">` : ''}
+   ${r.rel ? `<button class="card row" style="width:100%;margin-top:12px;gap:10px;text-align:left;background:var(--org2)" onclick="closeAll();go('item-${r.rel}')"><span style="flex:1"><span class="muted" style="color:#9A3E10">관련 정기안전점검 결함</span><b style="display:block;color:#9A3E10">${esc(byId(r.rel).title)}</b></span><span style="color:var(--org)">${ic('right')}</span></button>` : ''}
+   <div class="steps" style="margin-top:18px">${['접수', '확인 중', '조치 완료'].map((s, n) => `<div class="s ${n < k || k === 2 ? 'd' : n === k ? 'c' : ''}"><span class="n">${n < k || k === 2 ? '✓' : ''}</span>${s}</div>`).join('')}</div>
+   ${k < 2 ? `<button class="btn b-pri" style="margin-top:18px" onclick="radv('${id}')">${k === 0 ? '현장 확인 시작' : '조치 완료로 변경'}</button>` : '<div class="card" style="margin-top:16px;background:var(--ok2);color:var(--ok);font-weight:800;text-align:center">조치를 마쳤습니다</div>'}`);
+};
+window.radv = id => { const r = S.reports.find(x => x.id === id); r.st = r.st === '접수' ? '확인 중' : '조치 완료'; toast(r.st === '조치 완료' ? '조치 완료로 바꿨어요' : '현장 확인을 시작했어요', r.st === '조치 완료'); paint(); reportSheet(id); };
+
+/* ================= 시설물 결함 추적관리 ================= */
+const TS = ['신규', '재발', '완료'], TCOL = {신규:'var(--blue)', 재발:'var(--org)', 완료:'var(--ok)'};
+const LCOL = {최초:['var(--blue2)', 'var(--blue)'], 대응:['#EEF1F5', 'var(--sub)'], 재발:['var(--org2)', 'var(--org)'], 완료:['var(--ok2)', 'var(--ok)'], 진행:['var(--blue2)', 'var(--blue)']};
+const lab = l => `<span class="lab" style="background:${LCOL[l][0]};color:${LCOL[l][1]}">${l}</span>`;
+function hl(t, q){ if (!q) return esc(t); const i = t.indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(q) + '</mark>' + esc(t.slice(i + q.length)); }
+const hay = t => t.title + ' ' + t.cat + ' ' + t.trade + ' ' + t.log.map(l => l[1]).join(' ');
+function track(){
+  const q = S.q.trim(), all = trackRows();
+  let rows = all.filter(t => S.tstate === '전체' || t.state === S.tstate);
+  if (q) rows = rows.filter(t => hay(t).includes(q));
+  return `<div class="pad"><div class="h1">시설물 결함 추적 관리</div>
+   <div class="kv" style="margin-top:14px">${TS.map(s => `<button style="background:#fff;border-radius:14px;padding:12px;text-align:left" onclick="S.tstate='${s}';paint()"><div class="k">${s}</div><div class="v" style="color:${TCOL[s]}">${all.filter(t => t.state === s).length}건</div></button>`).join('')}</div>
+   <div class="tw" style="margin-top:14px"><span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gray)">${ic('search')}</span>
+    <input id="qi" class="inp" style="padding-left:44px;padding-right:44px" placeholder="연도 · 건물 · 부위 · 결함 검색" value="${esc(S.q)}" oninput="S.q=this.value;sugg()" onkeydown="if(event.key==='Enter'){commitQ(this.value)}" autocomplete="off">
+    ${S.q ? `<button class="ib" style="position:absolute;right:4px;top:4px" onclick="S.q='';paint()" aria-label="지우기">${ic('close')}</button>` : ''}
+    <div id="sg" style="position:absolute;left:0;right:0;top:56px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(24,38,58,.14);z-index:8;overflow:hidden;display:none"></div></div>
+   ${!q ? `<div class="chips" style="margin-top:10px">${['2026', '2024', '누수', '본관', '외벽'].map(r => `<button class="chip" onclick="commitQ('${r}')">${r}</button>`).join('')}</div>` : ''}
+   <div class="utabs" style="margin-top:14px">${['전체', ...TS].map(s => `<button class="${S.tstate === s ? 'on' : ''}" onclick="S.tstate='${s}';paint()">${s}</button>`).join('')}</div>
+   <div class="stg" style="margin-top:12px">${rows.length ? rows.map(t => { const yr = q && /^\d{4}$/.test(q) ? t.log.find(l => l[1].includes(q)) : null, ln = yr || t.log[t.log.length - 1]; return `<button class="it ${t.state === '재발' ? '긴급' : t.state === '완료' ? '관찰' : '보통'}" onclick="trackSheet('${t.id}')">
+     <div class="row" style="gap:6px"><span class="tag st-${t.state}">${t.state}</span><span class="muted" style="margin-left:auto">${esc(t.cat)} · ${esc(t.trade)}</span></div>
+     <div class="tt" style="margin-top:8px">${hl(t.title, q)}</div><div class="mt">${lab(ln[0])}${hl(ln[1], q)}</div></button>`; }).join('')
+    : `<div class="card" style="text-align:center;padding:34px 18px"><div style="color:var(--gray)">${ic('search')}</div><div style="font-weight:800;margin-top:8px">검색 결과가 없습니다</div><div class="muted" style="margin-top:4px">혹시 <button style="color:var(--blue);font-weight:700" onclick="commitQ('누수')">누수</button>를 찾으세요?</div></div>`}</div></div>`;
+}
+window.sugg = () => {
+  const q = S.q.trim(), box = $('#sg'); if (!q){ box.style.display = 'none'; return; }
+  const dict = [...new Set(trackRows().flatMap(r => [r.title, r.cat, ...r.log.map(l => l[1].split(' ').slice(0, 2).join(' '))]))].filter(t => t.includes(q)).slice(0, 5);
+  box.innerHTML = dict.map(t => `<button style="display:flex;width:100%;padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:14.5px" onclick="commitQ('${esc(t)}')">${hl(t, q)}</button>`).join('') || `<div style="padding:13px 16px;color:var(--gray);font-size:14px">일치하는 항목이 없습니다</div>`;
+  box.style.display = 'block';
+};
+window.commitQ = v => { S.q = v.trim(); S.tstate = '전체'; paint(); };
+window.trackSheet = id => {
+  const t = trackRows().find(x => x.id === id);
+  openSheet(head('추적 이력') + `<div class="row" style="gap:6px"><span class="tag st-${t.state}">${t.state}</span><span class="muted">${esc(t.cat)} · ${esc(t.trade)}</span></div>
+   <div style="font-size:18px;font-weight:800;margin-top:10px">${esc(t.title)}</div>
+   <div class="tl" style="margin-top:18px">${t.log.map(([l, m], k) => `<div class="${l === '재발' ? 'hot' : k === t.log.length - 1 ? 'blue' : ''}">${lab(l)}<b style="font-size:14.5px">${esc(m)}</b></div>`).join('')}</div>
+   ${t.state === '재발' ? `<div class="card" style="margin-top:4px;background:var(--org2);font-size:14px;line-height:1.55;font-weight:600">같은 위치에서 다시 발생했습니다. 이번에는 부분 보수가 아닌 전면 재시공을 권장합니다.</div>` : ''}
+   ${t.link ? `<button class="btn b-pri" style="margin-top:14px" onclick="closeAll();go('item-${t.link}')">결함 상세 보기</button>` : ''}`);
+};
+
+/* ================= 메뉴 화면 ================= */
+function budCalc(){ let used = 0; const ok = []; ITEMS.forEach(i => { if (used + i.hi <= S.budget){ used += i.hi; ok.push(i.id); } }); return {ok, used, left:S.budget - used, tot:SUM(ITEMS.map(i => i.hi))}; }
+function mBudget(){
+  const sp = SUM(BUD.spent.map(s => s[2])), left = BUD.plan - sp, c = budCalc();
+  return sub('예산 현황', `<div class="card"><div class="dh">올해 보수 · 보강 예산</div>
+   <div class="row" style="margin-top:12px;gap:16px">${ring(Math.round(sp / BUD.plan * 100), 76, 'var(--blue)', Math.round(sp / BUD.plan * 100) + '%')}
+    <div style="flex:1"><div class="row"><span class="muted" style="flex:1">편성</span><b>${won(BUD.plan)} 원</b></div><div class="row" style="margin-top:4px"><span class="muted" style="flex:1">집행</span><b>${won(sp)} 원</b></div><div class="row" style="margin-top:4px"><span class="muted" style="flex:1">잔액</span><b style="color:var(--blue)">${won(left)} 원</b></div></div></div></div>
+   <div class="sect"><div class="lb">집행 내역</div><div class="card" style="padding:4px 16px">${BUD.spent.map(([t, d, m], n) => `<div class="row" style="padding:12px 0;${n < BUD.spent.length - 1 ? 'border-bottom:1px solid var(--line)' : ''}"><span style="flex:1"><b style="font-size:14.5px">${t}</b><div class="muted">${d}</div></span><span class="won">${won(m)}</span></div>`).join('')}</div></div>
+   <div class="sect"><div class="lb">예산으로 어디까지 할 수 있나요?</div><div class="card">
+    <div id="budTop">${budTop()}</div>
+    <input id="bud" type="range" min="0" max="16000" step="100" value="${S.budget}" oninput="setBud(this.value)" aria-label="예산">
+    <div style="height:12px;border-radius:6px;background:#EEF1F5;overflow:hidden"><div id="bfill" style="height:100%;width:0;background:var(--blue);border-radius:6px;transition:width .7s var(--ease)" data-w="${Math.min(100, c.used / c.tot * 100)}"></div></div>
+    <div id="budRest">${budRest()}</div></div></div>`);
+}
+function budTop(){ const c = budCalc(); return `<div class="row" style="align-items:flex-end"><div><div class="muted">사용할 예산</div><div class="big" style="font-size:28px;margin-top:2px">${won(S.budget)} 원</div></div><div style="margin-left:auto;text-align:right"><div class="muted">시급도 순으로</div><div style="font-size:20px;font-weight:800;color:var(--blue)">${c.ok.length} / ${ITEMS.length}건</div></div></div>`; }
+function budRest(){
+  const c = budCalc();
+  return `<div class="row" style="margin-top:8px;font-size:13px;color:var(--sub)"><span>전체 ${won(c.tot)} · 상한 기준</span><span style="margin-left:auto">남는 금액 <b style="color:var(--ink)">${won(c.left)}</b></span></div>
+   <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">${ITEMS.map(i => `<div class="row" style="font-size:14px;transition:opacity .35s var(--ease);opacity:${c.ok.includes(i.id) || i.st === '긴급' ? 1 : .38}"><span style="width:18px;color:${c.ok.includes(i.id) ? BCOL[i.st] : '#C9D0DA'}">${c.ok.includes(i.id) ? '●' : '○'}</span><span style="flex:1">${esc(i.title)}${i.st === '긴급' && !c.ok.includes(i.id) ? '<span style="display:block;font-size:12px;font-weight:700;color:var(--org)">잔액 초과 · 교육지원청 지원 요청 중</span>' : ''}</span><span class="won">${won(i.hi)}</span></div>`).join('')}</div>`;
+}
+window.setBud = v => { S.budget = +v; $('#budTop').innerHTML = budTop(); $('#budRest').innerHTML = budRest(); const c = budCalc(); $('#bfill').style.width = Math.min(100, c.used / c.tot * 100) + '%'; };
+function mAudit(){
+  const H = [['2026 하반기', '검수 중', ''], ['2026 상반기', '검수 완료', '안전 등급 B · 결함 8개소'], ['2025 하반기', '검수 완료', '안전 등급 B'], ['2025 상반기', '검수 완료', '안전 등급 B'], ['2024 하반기', '검수 완료', '안전 등급 B'], ['2024 상반기', '검수 완료', '안전 등급 B']];
+  return sub('점검 이력', `<div class="card" style="background:#FFF3DC"><b style="color:#F08A00">2026 하반기 정기안전점검 검수 중</b><div style="font-size:14px;color:var(--sub);margin-top:4px">보고서 승인 전 · 현재 결함은 상반기 기준</div></div>
+   <div class="card" style="margin-top:12px"><div class="tl stg">${H.map(([h, s, d], k) => `<div class="${k === 0 ? 'hot' : k === 1 ? 'blue' : ''}"><div class="row"><b>${h} 정기안전점검</b><span class="tag ${s === '검수 중' ? '' : 't-ok'}" style="margin-left:auto;${s === '검수 중' ? 'background:#FFF6E0;color:#B7791F' : ''}">${s}</span></div>${d ? `<div class="muted" style="margin-top:2px">${d}</div>` : ''}</div>`).join('')}</div></div>`);
+}
+function mLaw(){
+  const L = [['교육시설법', '학교 시설은 정해진 주기로 안전 점검을 받고, 결과에 따라 보수 · 보강 계획을 세웁니다. 점검 결과는 교육시설통합정보망에 등록합니다.'], ['시설물안전법', '안전 등급(A~E)과 등급별 조치 기준을 정합니다. D등급은 긴급 보수 · 보강, E등급은 즉시 사용 금지 수준입니다.'], ['지방계약법', '추정 가격 2,000만 원(부가세 포함 2,200만 원) 이하 공사는 1인 견적 수의계약이 가능합니다.']];
+  return sub('관련 법령', `<div class="stg">${L.map(([t, d]) => `<div class="acc" style="margin-bottom:10px;background:#fff"><button onclick="acc(this)">${t}<span class="ar">${ic('down')}</span></button><div class="bd2"><div><div class="in">${d}</div></div></div></div>`).join('')}
+   <div class="card" style="background:var(--blue2)"><b style="color:var(--blue)">개정 알림</b><div style="font-size:14px;color:var(--sub);margin-top:4px;line-height:1.55">관련 법령이 바뀌면 이곳과 담당자 특강에서 쉬운 말로 알려 드립니다.</div></div></div>`);
+}
+function mSeason(){
+  const T = [['2~3월', '해빙기 점검', '동결 융해로 생긴 균열 · 낙하물'], ['3~6월', '상반기 정기안전점검', '점검 업체 수행 → facta. 검수'], ['6월', '우기 대비 점검', '옥상 배수구 · 방수 · 축대'], ['9~12월', '하반기 정기안전점검', '점검 업체 수행 → facta. 검수'], ['11월', '동절기 대비 점검', '배관 동파 · 난방 · 전기 화재']];
+  return sub('시기별 안전 점검', `<div class="card"><div class="tl stg">${T.map(([m, t, d], k) => `<div class="${k === 4 ? 'blue' : ''}"><div class="row"><b>${t}</b><span class="tag t-sc" style="margin-left:auto">${m}</span></div><div class="muted" style="margin-top:2px">${d}</div></div>`).join('')}</div></div>`);
+}
+function mEdu(){
+  return sub('담당자 특강', `<div class="card"><div class="muted">다음 특강</div><div style="font-size:19px;font-weight:800;margin-top:4px">2027년 3월 · 강남서초 관할</div>
+   <div style="margin-top:12px;color:var(--sub);line-height:1.7;font-size:14.5px">· facta. 보수 우선순위 읽는 법<br>· 바뀐 법령과 담당자 할 일<br>· 현장 개선 요청 수렴</div>
+   <button id="edb" class="btn ${S.edu ? 'b-sec' : 'b-pri'}" style="margin-top:18px" ${S.edu ? 'disabled' : ''} onclick="eduGo()">${S.edu ? CHK + '신청 완료' : '신청하기'}</button></div>`);
+}
+window.eduGo = () => { const b = $('#edb'); b.disabled = true; b.innerHTML = '<span class="spin"></span>신청 중'; b.style.background = 'var(--blue)'; b.style.color = '#fff'; setTimeout(() => { S.edu = true; paint(); toast('특강을 신청했어요', true); }, 700); };
+
+const AD = {"W":340,"H":333,"paths":{"강남":"M182.0,37.7L205.4,49.1L204.4,60.9L205.9,63.6L211.8,105.9L222.1,116.2L231.2,118.4L272.5,132.1L284.8,138.6L292.6,144.6L300.2,152.8L307.4,166.9L306.1,170.1L326.0,204.3L330.0,213.2L330.0,218.9L319.1,227.5L317.5,237.7L309.6,233.6L306.9,229.3L294.0,226.5L287.7,234.8L275.8,237.1L271.5,229.6L268.6,223.3L253.4,210.1L244.9,197.2L244.5,189.7L230.7,191.8L221.1,197.2L218.2,191.7L212.7,190.7L210.6,194.3L195.5,197.3L193.4,208.3L182.4,209.8L175.8,208.9L156.1,184.7L147.8,161.2L131.5,164.0L125.9,149.9L101.0,84.0L95.9,62.0L93.1,55.3L81.4,41.3L101.8,20.6L110.7,13.5L121.9,10.0L158.2,28.0L160.3,23.2L165.1,27.9L182.0,37.7Z","서초":"M81.4,41.3L93.1,55.3L95.9,62.0L101.0,84.0L125.9,149.9L131.5,164.0L147.8,161.2L156.1,184.7L175.8,208.9L182.4,209.8L193.4,208.3L195.5,197.3L210.6,194.3L212.7,190.7L218.2,191.7L221.1,197.2L230.7,191.8L244.5,189.7L244.9,197.2L253.4,210.1L268.6,223.3L271.5,229.6L267.7,237.2L268.8,243.5L265.5,244.7L263.2,251.6L259.1,254.0L253.6,264.4L253.6,274.0L244.1,279.1L240.0,287.0L223.0,283.6L216.0,285.3L216.7,290.4L222.5,293.8L221.1,298.7L215.7,301.8L213.6,312.5L215.1,316.1L204.9,318.4L202.5,321.6L192.2,318.5L185.0,318.4L172.1,322.9L166.9,317.9L161.6,316.5L159.1,308.9L144.3,294.7L135.4,292.8L134.4,287.1L140.7,277.0L139.1,272.3L139.8,263.9L136.1,257.6L138.1,249.0L137.3,243.3L133.2,238.9L130.4,229.5L132.9,222.8L125.1,217.3L113.5,237.9L100.9,244.6L91.1,246.8L79.6,246.8L75.0,241.2L68.8,227.5L66.6,226.3L62.4,213.1L50.2,212.8L46.3,214.7L48.5,222.5L47.6,227.5L39.4,229.7L29.1,239.0L26.5,232.5L28.1,218.0L25.1,211.4L19.9,206.1L15.4,197.5L13.2,186.4L16.2,130.5L21.1,120.2L12.3,113.7L10.4,108.9L10.0,85.9L15.3,81.9L26.3,81.4L30.8,84.2L50.2,72.9L63.1,64.3L68.4,59.0L73.0,49.8L81.4,41.3Z"},"lab":{"강남":[195.8,128.0],"서초":[124.7,194.7]},"S":[{"id":"S00","n":"가람초","gu":"서초","xy":[62.2,174.7],"yr":1994,"b":[["본관","B","B",1994,3,6240],["별관","B","B",2003,2,3180],["체육관","B","B",2009,2,1420]],"bud":2820,"d":[["본관 북측 옥상 누수","긴급",74,6080,6720,"옥상","건축","미처리",196,1,0],["별관 동측 2층 계단 난간 고정부 풀림","보통",63,430,470,"계단 · 난간","건축","미처리",196,0,0],["본관 서측 1층 분전반 과열","보통",51,970,1070,"기계 · 전기실","전기","미처리",196,0,0],["본관 남측 1~2층 냉난방기 성능 저하","보통",46,2990,3310,"교실 · 실내","기계","미처리",196,0,0],["별관 북측 1층 급식실 배기팬 성능 저하","보통",46,780,860,"화장실 · 급식실","기계","미처리",196,0,0],["체육관 서측 외벽 균열","보통",45,1950,2150,"외벽","건축","미처리",196,0,0],["별관 남측 2층 창호 개폐 불량","관찰",29,480,520,"창호","건축","미처리",196,0,0],["본관 북측 2층 복도 바닥재 들뜸","관찰",24,530,590,"내부 마감","건축","미처리",196,0,0]]},{"id":"S01","n":"시내초","gu":"강남","xy":[184.2,195.8],"yr":1981,"b":[["본관","B","B",1981,3,1420],["별관","C","C",1981,2,5450],["체육관","B","B",1981,2,2350]],"bud":3960,"d":[["체육관 동측 1층 급식실 배기팬 성능 저하","보통",61,1140,1260,"화장실 · 급식실","기계","미처리",234,0,0],["본관 남측 수변전 설비 노후","보통",57,3130,3460,"기계 · 전기실","전기","준공",234,0,0],["체육관 북측 2층 급식실 배기팬 성능 저하","보통",47,1080,1190,"화장실 · 급식실","기계","미처리",234,0,0],["체육관 서측 지하 주차장 누수","보통",43,1380,1520,"지하","건축","미처리",234,0,0],["체육관 북측 옥상 누수","관찰",33,4420,4890,"옥상","건축","미처리",234,0,0]]},{"id":"S02","n":"빛가람초","gu":"강남","xy":[238.0,132.2],"yr":2003,"b":[["본관","B","B",2003,4,4270],["별관","B","B",2008,4,5790],["체육관","B","B",2003,2,5240]],"bud":2940,"d":[["본관 동측 지하 주차장 누수","긴급",81,1430,1590,"지하","건축","미처리",233,0,0],["본관 북측 3층 보 균열","보통",67,1880,2080,"구조체","건축","미처리",233,0,0],["체육관 남측 1층 기둥 철근 노출","보통",61,4470,4940,"구조체","건축","미처리",233,0,0],["본관 남측 운동장 스탠드 부식","보통",47,640,710,"외부 시설","토목","미처리",233,0,0],["본관 남측 지하 주차장 누수","관찰",31,1460,1610,"지하","건축","미처리",233,0,0],["본관 서측 1층 분전반 과열","관찰",30,820,910,"기계 · 전기실","전기","미처리",233,0,0]]},{"id":"S03","n":"한솔초","gu":"강남","xy":[111.7,35.8],"yr":1978,"b":[["본관","C","C",1978,4,3560],["별관","B","B",1978,4,4190],["체육관","B","B",1983,2,6870]],"bud":4110,"d":[["본관 동측 2층 슬래브 처짐","보통",65,3180,3510,"구조체","건축","미처리",187,0,0],["본관 남측 옥상 방수층 들뜸","보통",62,2020,2230,"옥상","건축","미처리",187,0,0],["본관 남측 3층 슬래브 처짐","보통",59,5300,5850,"구조체","건축","미처리",187,0,0],["본관 남측 옥상 방수층 들뜸","보통",57,2240,2470,"옥상","건축","미처리",187,0,0],["본관 서측 1층 계단 난간 고정부 풀림","보통",50,620,690,"계단 · 난간","건축","미처리",187,0,0],["본관 남측 2층 계단 난간 고정부 풀림","보통",50,690,760,"계단 · 난간","건축","미처리",187,0,0],["체육관 서측 운동장 스탠드 부식","보통",49,1070,1180,"외부 시설","토목","미처리",187,0,0],["본관 서측 4층 스프링클러 배관 부식","관찰",23,1520,1680,"기계 · 전기실","소방","미처리",187,0,0],["체육관 서측 수변전 설비 노후","관찰",18,2010,2220,"기계 · 전기실","전기","미처리",187,0,0]]},{"id":"S04","n":"송이초","gu":"강남","xy":[175.0,99.3],"yr":1985,"b":[["본관","B","B",1985,4,6330],["별관","B","B",1997,3,1490],["체육관","B","B",1985,2,5440]],"bud":3410,"d":[["별관 북측 옥상 방수층 들뜸","보통",61,4030,4460,"옥상","건축","미처리",165,0,0],["별관 남측 외벽 균열","보통",58,760,840,"외벽","건축","미처리",165,0,0],["별관 동측 운동장 스탠드 부식","보통",47,450,500,"외부 시설","토목","설계 중",165,0,0],["별관 남측 외벽 균열","관찰",33,1160,1290,"외벽","건축","미처리",165,0,0],["별관 남측 외벽 마감재 들뜸","관찰",22,2010,2220,"외벽","건축","미처리",165,0,0]]},{"id":"S05","n":"미리내초","gu":"강남","xy":[142.9,85.9],"yr":2004,"b":[["본관","B","B",2004,2,2140],["별관","B","B",2009,4,6970],["체육관","B","A",2016,2,4420],["신관","A","A",2004,4,4300]],"bud":890,"d":[["본관 북측 2층 보 균열","보통",62,2170,2400,"구조체","건축","미처리",183,0,0],["별관 서측 옥상 방수층 들뜸","보통",54,2270,2510,"옥상","건축","미처리",183,0,0],["별관 서측 4층 계단 난간 고정부 풀림","보통",47,310,350,"계단 · 난간","건축","미처리",183,0,0],["본관 서측 운동장 스탠드 부식","보통",44,1420,1560,"외부 시설","토목","미처리",183,0,0],["신관 남측 3층 보 균열","보통",42,3410,3770,"구조체","건축","미처리",183,0,0],["신관 서측 3층 기둥 철근 노출","관찰",35,2370,2610,"구조체","건축","미처리",183,0,0]]},{"id":"S06","n":"아름초","gu":"강남","xy":[198.0,194.5],"yr":1993,"b":[["본관","B","B",1993,4,930],["별관","B","B",2005,5,5110],["체육관","B","B",2005,2,6390]],"bud":4080,"d":[["별관 서측 4층 냉난방기 성능 저하","긴급",75,2210,2440,"교실 · 실내","기계","미처리",225,0,0],["별관 남측 2층 복도 바닥재 들뜸","보통",60,660,730,"내부 마감","건축","미처리",225,0,0],["체육관 북측 외벽 균열","보통",60,2690,2980,"외벽","건축","미처리",225,0,0],["별관 북측 옥상 방수층 들뜸","보통",57,4650,5140,"옥상","건축","미처리",225,0,0],["체육관 남측 1층 복도 바닥재 들뜸","보통",54,580,640,"내부 마감","건축","미처리",225,0,0],["체육관 북측 옥상 방수층 들뜸","보통",45,2380,2630,"옥상","건축","미처리",225,0,0],["본관 서측 2층 화장실 배관 누수","관찰",39,520,570,"화장실 · 급식실","기계","미처리",225,0,0],["별관 동측 1층 분전반 과열","관찰",37,490,540,"기계 · 전기실","전기","미처리",225,0,0],["체육관 남측 1층 슬래브 처짐","관찰",29,2410,2660,"구조체","건축","미처리",225,0,0]]},{"id":"S07","n":"해솔초","gu":"강남","xy":[182.6,174.3],"yr":1993,"b":[["본관","B","B",1993,4,4740],["별관","C","C",1998,2,7010],["체육관","C","C",2005,2,4970]],"bud":2790,"d":[["체육관 동측 2층 기둥 철근 노출","긴급",80,2640,2920,"구조체","건축","준공",217,0,0],["본관 북측 4층 슬래브 처짐","보통",54,7350,8120,"구조체","건축","미처리",217,0,0],["본관 동측 옥상 누수","보통",52,3710,4100,"옥상","건축","미처리",217,0,0],["별관 북측 2층 보 균열","보통",49,2630,2900,"구조체","건축","미처리",217,0,0],["본관 북측 3층 분전반 과열","보통",48,1490,1650,"기계 · 전기실","전기","미처리",217,0,0],["체육관 동측 옥상 누수","관찰",38,1720,1900,"옥상","건축","미처리",217,0,0],["별관 동측 지하 주차장 누수","관찰",19,1780,1970,"지하","건축","미처리",217,0,0],["체육관 서측 2층 창호 개폐 불량","관찰",19,650,720,"창호","건축","미처리",217,0,0]]},{"id":"S08","n":"큰솔초","gu":"강남","xy":[226.3,155.5],"yr":1986,"b":[["본관","B","B",1986,2,3640],["별관","C","C",1991,5,1080],["체육관","C","C",1986,2,1490]],"bud":990,"d":[["본관 남측 2층 교실 천장재 처짐","보통",58,530,580,"내부 마감","건축","미처리",204,0,0],["별관 동측 4층 교실 천장재 처짐","보통",47,900,990,"내부 마감","건축","미처리",204,0,0],["별관 북측 1층 기둥 철근 노출","보통",43,4460,4930,"구조체","건축","계약",204,0,0],["별관 서측 2층 슬래브 처짐","관찰",31,3560,3930,"구조체","건축","미처리",204,0,0],["체육관 동측 운동장 스탠드 부식","관찰",22,590,660,"외부 시설","토목","미처리",204,0,0]]},{"id":"S09","n":"느티초","gu":"강남","xy":[114.1,103.1],"yr":1997,"b":[["본관","C","C",1997,3,4830],["별관","B","B",1997,4,5730],["체육관","B","B",1997,2,7070]],"bud":3550,"d":[["본관 서측 2층 피난 유도등 점등 불량","보통",68,230,260,"교실 · 실내","소방","계약",219,0,0],["체육관 북측 지하 주차장 누수","보통",63,1910,2110,"지하","건축","착공",219,0,0],["본관 북측 지하 주차장 누수","보통",57,3350,3700,"지하","건축","미처리",219,0,0],["본관 남측 외벽 마감재 들뜸","보통",57,1280,1420,"외벽","건축","미처리",219,0,0],["별관 남측 운동장 스탠드 부식","보통",45,1250,1380,"외부 시설","토목","미처리",219,0,0],["체육관 서측 1층 복도 바닥재 들뜸","보통",44,370,410,"내부 마감","건축","미처리",219,0,0],["체육관 북측 옥상 방수층 들뜸","관찰",22,2260,2500,"옥상","건축","미처리",219,0,0]]},{"id":"S10","n":"바다초","gu":"강남","xy":[249.8,142.6],"yr":2012,"b":[["본관","C","C",2012,2,1940],["별관","C","C",2012,3,6930]],"bud":3470,"d":[["별관 서측 3층 창호 개폐 불량","보통",68,1370,1510,"창호","건축","미처리",215,0,0],["본관 서측 1층 분전반 과열","보통",56,1270,1400,"기계 · 전기실","전기","미처리",215,0,0],["별관 남측 1층 분전반 과열","보통",55,1410,1560,"기계 · 전기실","전기","미처리",215,0,0],["본관 북측 2층 냉난방기 성능 저하","보통",55,2770,3060,"교실 · 실내","기계","미처리",215,0,0],["본관 남측 옥상 방수층 들뜸","보통",50,4290,4750,"옥상","건축","미처리",215,0,0],["본관 동측 운동장 스탠드 부식","보통",48,1020,1130,"외부 시설","토목","미처리",215,0,0],["본관 서측 2층 계단 난간 고정부 풀림","관찰",21,540,600,"계단 · 난간","건축","미처리",215,0,0],["본관 남측 1층 화장실 배관 누수","관찰",20,980,1080,"화장실 · 급식실","기계","미처리",215,0,0]]},{"id":"S11","n":"언덕초","gu":"서초","xy":[249.0,261.4],"yr":2007,"b":[["본관","A","A",2007,5,5680],["별관","C","C",2019,4,6550],["체육관","B","B",2019,2,5520]],"bud":2070,"d":[["본관 북측 3층 급식실 배기팬 성능 저하","보통",67,990,1100,"화장실 · 급식실","기계","계약",199,0,0],["별관 남측 4층 교실 천장재 처짐","보통",64,610,680,"내부 마감","건축","미처리",199,0,0],["본관 동측 4층 냉난방기 성능 저하","보통",49,2950,3260,"교실 · 실내","기계","미처리",199,0,0],["별관 북측 3층 냉난방기 성능 저하","관찰",35,1390,1530,"교실 · 실내","기계","미처리",199,0,0],["별관 북측 4층 분전반 과열","관찰",34,770,860,"기계 · 전기실","전기","미처리",199,0,0],["체육관 서측 1층 기둥 철근 노출","관찰",18,1920,2120,"구조체","건축","미처리",199,0,0]]},{"id":"S12","n":"가온초","gu":"서초","xy":[84.0,227.4],"yr":2012,"b":[["본관","C","C",2012,5,2090],["별관","B","B",2017,4,5830],["체육관","C","C",2012,2,6630]],"bud":3560,"d":[["본관 동측 옥상 방수층 들뜸","긴급",84,2770,3060,"옥상","건축","준공",223,0,0],["별관 북측 옥상 방수층 들뜸","보통",65,3870,4270,"옥상","건축","미처리",223,0,0],["체육관 동측 2층 복도 바닥재 들뜸","보통",64,610,670,"내부 마감","건축","미처리",223,0,0],["별관 서측 3층 스프링클러 배관 부식","보통",63,1660,1830,"기계 · 전기실","소방","미처리",223,0,0],["본관 북측 지하 주차장 누수","보통",54,3200,3530,"지하","건축","미처리",223,0,0],["체육관 동측 1층 복도 바닥재 들뜸","보통",42,760,840,"내부 마감","건축","미처리",223,0,0],["별관 북측 2층 스프링클러 배관 부식","보통",42,1300,1440,"기계 · 전기실","소방","착공",223,0,0],["별관 동측 3층 화장실 배관 누수","관찰",34,770,850,"화장실 · 급식실","기계","미처리",223,0,0],["본관 동측 1층 화장실 배관 누수","관찰",21,490,540,"화장실 · 급식실","기계","미처리",223,0,0]]},{"id":"S13","n":"들꽃초","gu":"서초","xy":[226.6,239.6],"yr":1981,"b":[["본관","B","B",1981,4,4560],["별관","B","B",1986,5,1060],["체육관","B","B",1981,2,5740]],"bud":2500,"d":[["본관 서측 3층 피난 유도등 점등 불량","보통",63,90,100,"교실 · 실내","소방","미처리",219,0,0],["본관 동측 4층 복도 바닥재 들뜸","보통",62,760,840,"내부 마감","건축","미처리",219,0,0],["본관 서측 4층 급식실 배기팬 성능 저하","보통",55,1120,1240,"화장실 · 급식실","기계","미처리",219,0,0],["체육관 동측 1층 화장실 배관 누수","보통",54,630,700,"화장실 · 급식실","기계","미처리",219,0,0],["별관 동측 4층 스프링클러 배관 부식","보통",43,1740,1920,"기계 · 전기실","소방","미처리",219,0,0],["체육관 서측 1층 기둥 철근 노출","보통",43,2310,2550,"구조체","건축","미처리",219,0,0],["별관 서측 1층 계단 난간 고정부 풀림","관찰",28,390,430,"계단 · 난간","건축","미처리",219,0,0],["체육관 서측 2층 보 균열","관찰",25,1450,1600,"구조체","건축","미처리",219,0,0]]},{"id":"S14","n":"누리초","gu":"서초","xy":[203.4,230.1],"yr":2007,"b":[["본관","B","B",2007,3,5160],["별관","B","B",2012,3,5550],["체육관","C","C",2007,2,1690]],"bud":2520,"d":[["별관 동측 3층 슬래브 처짐","긴급",78,12460,13770,"구조체","건축","미처리",165,1,0],["본관 북측 2층 분전반 과열","보통",62,1420,1560,"기계 · 전기실","전기","미처리",165,0,0],["별관 서측 3층 기둥 철근 노출","보통",55,1650,1820,"구조체","건축","준공",165,0,0],["본관 남측 외벽 균열","보통",49,2140,2360,"외벽","건축","미처리",165,0,0],["본관 남측 외벽 마감재 들뜸","보통",48,1370,1510,"외벽","건축","미처리",165,0,0],["체육관 서측 수변전 설비 노후","보통",46,4390,4860,"기계 · 전기실","전기","미처리",165,0,0],["체육관 남측 1층 스프링클러 배관 부식","보통",40,1950,2160,"기계 · 전기실","소방","계약",165,0,0],["별관 서측 3층 보 균열","관찰",28,1050,1160,"구조체","건축","미처리",165,0,0]]},{"id":"S15","n":"소담초","gu":"서초","xy":[160.7,251.4],"yr":1997,"b":[["본관","B","B",1997,3,4580],["별관","B","C",2002,4,1370],["체육관","C","C",2002,2,1990],["신관","A","A",2002,2,5000]],"bud":4140,"d":[["별관 서측 2층 보 균열","긴급",83,3250,3590,"구조체","건축","미처리",160,0,0],["신관 북측 외벽 균열","보통",67,1390,1540,"외벽","건축","미처리",160,0,0],["신관 서측 1층 교실 천장재 처짐","보통",66,490,540,"내부 마감","건축","미처리",160,0,0],["신관 북측 2층 계단 난간 고정부 풀림","보통",64,690,770,"계단 · 난간","건축","미처리",160,0,0],["신관 서측 2층 냉난방기 성능 저하","보통",52,2050,2260,"교실 · 실내","기계","미처리",160,0,0],["본관 서측 1층 계단 난간 고정부 풀림","보통",43,470,520,"계단 · 난간","건축","미처리",160,0,0],["신관 서측 지하 주차장 누수","관찰",30,850,940,"지하","건축","미처리",160,0,0],["별관 동측 옥상 방수층 들뜸","관찰",27,1460,1610,"옥상","건축","미처리",160,0,0]]},{"id":"S16","n":"새솔초","gu":"서초","xy":[31.6,161.8],"yr":2008,"b":[["본관","B","B",2008,3,2770],["별관","C","C",2008,2,2160],["체육관","B","B",2013,2,1200]],"bud":1740,"d":[["본관 남측 운동장 스탠드 부식","보통",69,890,980,"외부 시설","토목","미처리",211,0,0],["체육관 북측 1층 화장실 배관 누수","보통",63,1060,1170,"화장실 · 급식실","기계","미처리",211,0,0],["별관 북측 2층 피난 유도등 점등 불량","보통",62,210,240,"교실 · 실내","소방","미처리",211,0,0],["본관 동측 지하 주차장 누수","보통",60,2620,2890,"지하","건축","미처리",211,0,0],["별관 남측 1층 복도 바닥재 들뜸","보통",49,310,340,"내부 마감","건축","미처리",211,0,0],["체육관 남측 2층 화장실 배관 누수","보통",49,550,610,"화장실 · 급식실","기계","미처리",211,0,0],["체육관 북측 지하 주차장 누수","보통",40,1300,1430,"지하","건축","미처리",211,0,0],["체육관 북측 2층 복도 바닥재 들뜸","관찰",32,200,220,"내부 마감","건축","미처리",211,0,0],["본관 북측 3층 피난 유도등 점등 불량","관찰",17,190,210,"교실 · 실내","소방","미처리",211,0,0]]},{"id":"S17","n":"보람초","gu":"서초","xy":[132.0,207.8],"yr":1978,"b":[["본관","B","C",1978,2,6550],["별관","B","B",1978,3,6940],["체육관","C","C",1978,2,2320]],"bud":1590,"d":[["별관 북측 옥상 방수층 들뜸","보통",67,4720,5220,"옥상","건축","미처리",196,0,0],["본관 서측 옥상 누수","보통",66,3930,4350,"옥상","건축","미처리",196,0,0],["별관 동측 2층 냉난방기 성능 저하","보통",58,1770,1960,"교실 · 실내","기계","미처리",196,0,0],["체육관 남측 1층 냉난방기 성능 저하","보통",56,5790,6390,"교실 · 실내","기계","미처리",196,1,1],["본관 동측 2층 스프링클러 배관 부식","보통",56,880,970,"기계 · 전기실","소방","착공",196,0,0],["본관 서측 옥상 누수","보통",50,6140,6780,"옥상","건축","미처리",196,0,0],["체육관 서측 1층 슬래브 처짐","관찰",33,5060,5590,"구조체","건축","미처리",196,0,0],["체육관 동측 2층 보 균열","관찰",24,1650,1820,"구조체","건축","미처리",196,0,0]]},{"id":"S18","n":"바름초","gu":"서초","xy":[70.1,162.7],"yr":2013,"b":[["본관","B","B",2013,2,4750],["별관","B","B",2025,2,1920],["체육관","B","B",2025,2,2900]],"bud":1740,"d":[["별관 서측 옥상 누수","보통",61,3160,3500,"옥상","건축","미처리",185,0,0],["체육관 서측 1층 급식실 배기팬 성능 저하","보통",60,650,720,"화장실 · 급식실","기계","미처리",185,0,0],["체육관 남측 외벽 마감재 들뜸","보통",52,1170,1300,"외벽","건축","미처리",185,0,0],["별관 서측 2층 보 균열","보통",48,3210,3550,"구조체","건축","착공",185,0,0],["체육관 남측 옥상 방수층 들뜸","보통",43,2180,2410,"옥상","건축","미처리",185,0,0],["별관 남측 2층 보 균열","관찰",26,2460,2720,"구조체","건축","미처리",185,0,0]]},{"id":"S19","n":"아라초","gu":"서초","xy":[44.1,217.8],"yr":1989,"b":[["본관","B","B",1989,5,3210],["별관","B","B",1994,4,2100],["체육관","B","A",2001,2,5770]],"bud":2300,"d":[["체육관 남측 옥상 누수","보통",69,5630,6230,"옥상","건축","계약",187,0,0],["본관 동측 2층 피난 유도등 점등 불량","보통",57,270,300,"교실 · 실내","소방","미처리",187,0,0],["체육관 남측 1층 피난 유도등 점등 불량","보통",42,130,150,"교실 · 실내","소방","미처리",187,0,0],["본관 서측 4층 피난 유도등 점등 불량","관찰",23,160,170,"교실 · 실내","소방","미처리",187,0,0],["별관 남측 4층 냉난방기 성능 저하","관찰",18,1160,1290,"교실 · 실내","기계","미처리",187,0,0],["체육관 동측 1층 계단 난간 고정부 풀림","관찰",15,510,560,"계단 · 난간","건축","미처리",187,0,0]]},{"id":"S20","n":"새뜰초","gu":"강남","xy":[259.6,196.8],"yr":1987,"b":[["본관","B","B",1987,3,6840],["별관","B","B",1992,3,6340]],"bud":2330,"d":[["본관 서측 옥상 누수","긴급",84,7100,7840,"옥상","건축","미처리",159,1,0],["본관 북측 외벽 균열","보통",61,1480,1630,"외벽","건축","미처리",159,0,0],["별관 남측 1층 급식실 배기팬 성능 저하","보통",56,550,600,"화장실 · 급식실","기계","미처리",159,0,0],["별관 남측 운동장 스탠드 부식","보통",43,1220,1350,"외부 시설","토목","미처리",159,0,0],["별관 서측 3층 기둥 철근 노출","보통",41,3420,3780,"구조체","건축","미처리",159,0,0],["본관 서측 옥상 방수층 들뜸","관찰",37,1330,1470,"옥상","건축","미처리",159,0,0]]},{"id":"S21","n":"구름초","gu":"강남","xy":[260.0,186.9],"yr":1992,"b":[["본관","B","B",1992,4,5840],["별관","C","C",1997,5,4470],["체육관","B","A",2004,2,1560]],"bud":1290,"d":[["체육관 서측 옥상 누수","보통",59,3180,3520,"옥상","건축","미처리",207,0,0],["별관 서측 2층 창호 개폐 불량","보통",56,1310,1450,"창호","건축","미처리",207,0,0],["체육관 동측 옥상 누수","보통",49,4930,5450,"옥상","건축","미처리",207,0,0],["본관 북측 2층 기둥 철근 노출","보통",48,2290,2530,"구조체","건축","미처리",207,0,0],["본관 서측 4층 스프링클러 배관 부식","관찰",31,1180,1310,"기계 · 전기실","소방","미처리",207,0,0],["체육관 서측 1층 스프링클러 배관 부식","관찰",17,1160,1280,"기계 · 전기실","소방","미처리",207,0,0]]},{"id":"S22","n":"슬기초","gu":"강남","xy":[252.8,170.8],"yr":2000,"b":[["본관","C","C",2000,5,4310],["별관","B","B",2005,2,4610],["체육관","B","B",2012,2,3390]],"bud":4000,"d":[["체육관 동측 옥상 누수","긴급",95,5730,6340,"옥상","건축","준공",187,0,0],["체육관 북측 1층 피난 유도등 점등 불량","보통",60,110,120,"교실 · 실내","소방","미처리",187,0,0],["본관 북측 운동장 스탠드 부식","보통",60,1080,1200,"외부 시설","토목","미처리",187,0,0],["별관 서측 옥상 방수층 들뜸","보통",52,1860,2050,"옥상","건축","미처리",187,0,0],["별관 남측 2층 피난 유도등 점등 불량","보통",50,250,280,"교실 · 실내","소방","미처리",187,0,0],["본관 서측 1층 창호 개폐 불량","보통",42,780,870,"창호","건축","미처리",187,0,0],["체육관 남측 2층 화장실 배관 누수","관찰",31,490,540,"화장실 · 급식실","기계","미처리",187,0,0],["별관 남측 수변전 설비 노후","관찰",28,2620,2900,"기계 · 전기실","전기","미처리",187,0,0]]},{"id":"S23","n":"늘봄초","gu":"강남","xy":[210.7,158.1],"yr":1982,"b":[["본관","A","A",1982,4,6510],["별관","B","B",1987,3,1910],["체육관","B","B",1987,2,3890]],"bud":1030,"d":[["체육관 동측 1층 기둥 철근 노출","긴급",79,3340,3690,"구조체","건축","착공",178,0,0],["본관 동측 4층 보 균열","긴급",72,3660,4040,"구조체","건축","준공",178,0,0],["본관 동측 외벽 균열","보통",67,2420,2670,"외벽","건축","미처리",178,0,0],["별관 북측 1층 보 균열","보통",62,2890,3190,"구조체","건축","미처리",178,0,0],["본관 동측 3층 피난 유도등 점등 불량","보통",58,180,200,"교실 · 실내","소방","미처리",178,0,0],["별관 동측 3층 피난 유도등 점등 불량","보통",49,280,310,"교실 · 실내","소방","미처리",178,0,0],["체육관 동측 2층 슬래브 처짐","보통",49,3980,4400,"구조체","건축","미처리",178,0,0],["체육관 북측 2층 계단 난간 고정부 풀림","보통",48,460,510,"계단 · 난간","건축","미처리",178,0,0],["체육관 서측 2층 계단 난간 고정부 풀림","관찰",38,350,390,"계단 · 난간","건축","미처리",178,0,0],["본관 동측 옥상 방수층 들뜸","관찰",34,2850,3150,"옥상","건축","미처리",178,0,0],["별관 남측 3층 계단 난간 고정부 풀림","관찰",27,420,470,"계단 · 난간","건축","미처리",178,0,0]]},{"id":"S24","n":"햇살초","gu":"강남","xy":[151.0,158.1],"yr":1988,"b":[["본관","B","B",1988,3,2330],["별관","C","C",1988,5,3370],["체육관","B","B",1993,2,3570]],"bud":2450,"d":[["본관 동측 옥상 방수층 들뜸","긴급",71,4370,4830,"옥상","건축","준공",164,0,0],["체육관 북측 지하 주차장 누수","보통",60,1690,1870,"지하","건축","미처리",164,0,0],["체육관 서측 1층 계단 난간 고정부 풀림","보통",54,480,530,"계단 · 난간","건축","미처리",164,0,0],["별관 동측 운동장 스탠드 부식","보통",49,1970,2190,"외부 시설","토목","미처리",164,1,1],["본관 북측 외벽 균열","보통",41,2000,2200,"외벽","건축","미처리",164,0,0],["체육관 서측 옥상 누수","관찰",26,2850,3160,"옥상","건축","미처리",164,0,0],["체육관 남측 지하 주차장 누수","관찰",22,1610,1780,"지하","건축","미처리",164,0,0],["별관 북측 1층 냉난방기 성능 저하","관찰",15,1640,1810,"교실 · 실내","기계","미처리",164,0,0]]},{"id":"S25","n":"단비초","gu":"강남","xy":[242.7,155.1],"yr":2000,"b":[["본관","B","B",2000,4,6430],["별관","C","C",2000,4,3610],["체육관","B","B",2000,2,2740],["신관","B","B",2005,3,5770]],"bud":1360,"d":[["본관 동측 옥상 방수층 들뜸","긴급",85,4340,4800,"옥상","건축","준공",187,0,0],["별관 동측 1층 슬래브 처짐","보통",58,4940,5460,"구조체","건축","미처리",187,0,0],["별관 북측 2층 스프링클러 배관 부식","보통",57,980,1080,"기계 · 전기실","소방","미처리",187,0,0],["체육관 동측 1층 교실 천장재 처짐","보통",53,730,800,"내부 마감","건축","미처리",187,0,0],["체육관 서측 1층 급식실 배기팬 성능 저하","보통",53,500,550,"화장실 · 급식실","기계","미처리",187,0,0],["별관 북측 4층 기둥 철근 노출","보통",46,3990,4410,"구조체","건축","미처리",187,0,0],["신관 남측 옥상 누수","보통",41,5770,6380,"옥상","건축","미처리",187,0,0],["신관 북측 옥상 누수","관찰",28,4100,4530,"옥상","건축","미처리",187,0,0],["본관 동측 1층 화장실 배관 누수","관찰",15,780,860,"화장실 · 급식실","기계","미처리",187,0,0]]},{"id":"S26","n":"별빛초","gu":"강남","xy":[307.0,181.9],"yr":1985,"b":[["본관","B","B",1985,5,1430],["별관","B","B",1997,5,6630],["체육관","B","C",1985,2,4330]],"bud":3080,"d":[["별관 북측 외벽 균열","긴급",75,2550,2820,"외벽","건축","미처리",219,0,0],["체육관 북측 2층 복도 바닥재 들뜸","보통",64,300,340,"내부 마감","건축","미처리",219,0,0],["별관 남측 1층 냉난방기 성능 저하","보통",50,3540,3920,"교실 · 실내","기계","미처리",219,0,0],["별관 서측 3층 교실 천장재 처짐","보통",48,810,900,"내부 마감","건축","미처리",219,0,0],["본관 북측 4층 냉난방기 성능 저하","보통",41,3390,3750,"교실 · 실내","기계","계약",219,0,0],["별관 서측 3층 계단 난간 고정부 풀림","보통",41,390,430,"계단 · 난간","건축","미처리",219,0,0],["별관 남측 2층 보 균열","보통",40,1660,1840,"구조체","건축","미처리",219,0,0],["별관 서측 3층 스프링클러 배관 부식","관찰",37,670,750,"기계 · 전기실","소방","미처리",219,0,0],["별관 남측 2층 스프링클러 배관 부식","관찰",15,760,840,"기계 · 전기실","소방","미처리",219,0,0]]},{"id":"S27","n":"달빛초","gu":"강남","xy":[168.0,89.9],"yr":1975,"b":[["본관","B","B",1975,5,6770],["별관","B","B",1975,3,6250],["체육관","B","B",1980,2,6590]],"bud":1230,"d":[["본관 북측 3층 기둥 철근 노출","보통",65,4210,4650,"구조체","건축","미처리",236,0,0],["체육관 동측 2층 교실 천장재 처짐","보통",65,1130,1250,"내부 마감","건축","계약",236,0,0],["체육관 북측 2층 기둥 철근 노출","보통",58,4140,4570,"구조체","건축","미처리",236,0,0],["별관 서측 3층 계단 난간 고정부 풀림","보통",50,820,910,"계단 · 난간","건축","미처리",236,0,0],["본관 서측 2층 화장실 배관 누수","보통",49,1330,1470,"화장실 · 급식실","기계","미처리",236,0,0],["본관 북측 지하 주차장 누수","보통",48,2180,2410,"지하","건축","미처리",236,0,0],["체육관 남측 1층 기둥 철근 노출","보통",47,2650,2920,"구조체","건축","미처리",236,0,0],["본관 남측 4층 창호 개폐 불량","관찰",17,270,300,"창호","건축","미처리",236,0,0],["체육관 북측 2층 피난 유도등 점등 불량","관찰",16,120,130,"교실 · 실내","소방","미처리",236,0,0]]},{"id":"S28","n":"자람초","gu":"강남","xy":[162.1,51.2],"yr":1975,"b":[["본관","A","A",1975,5,7020],["별관","B","B",1980,4,4150],["체육관","B","C",1987,2,1020]],"bud":4170,"d":[["별관 남측 지하 주차장 누수","긴급",81,2990,3310,"지하","건축","준공",164,0,0],["별관 서측 옥상 누수","긴급",73,7750,8570,"옥상","건축","미처리",164,1,0],["체육관 서측 2층 분전반 과열","보통",64,1130,1250,"기계 · 전기실","전기","미처리",164,0,0],["본관 동측 3층 창호 개폐 불량","보통",61,1120,1230,"창호","건축","미처리",164,0,0],["본관 남측 1층 보 균열","보통",49,1960,2170,"구조체","건축","미처리",164,0,0],["본관 동측 3층 교실 천장재 처짐","보통",44,1090,1210,"내부 마감","건축","미처리",164,0,0],["별관 남측 2층 보 균열","관찰",35,2050,2260,"구조체","건축","미처리",164,0,0],["별관 동측 수변전 설비 노후","관찰",26,1900,2100,"기계 · 전기실","전기","미처리",164,0,0]]},{"id":"S29","n":"두레초","gu":"강남","xy":[113.3,75.4],"yr":1980,"b":[["본관","B","B",1980,3,1730],["별관","A","A",1985,5,5060]],"bud":3340,"d":[["별관 북측 1층 화장실 배관 누수","보통",66,1380,1520,"화장실 · 급식실","기계","미처리",176,0,0],["별관 동측 2층 피난 유도등 점등 불량","보통",65,160,170,"교실 · 실내","소방","설계 중",176,0,0],["별관 동측 1층 계단 난간 고정부 풀림","보통",58,780,870,"계단 · 난간","건축","미처리",176,0,0],["별관 남측 2층 슬래브 처짐","보통",57,5330,5890,"구조체","건축","미처리",176,0,0],["본관 남측 외벽 균열","보통",42,1580,1750,"외벽","건축","미처리",176,0,0],["별관 남측 3층 계단 난간 고정부 풀림","관찰",29,450,490,"계단 · 난간","건축","미처리",176,0,0],["별관 서측 외벽 균열","관찰",26,1760,1950,"외벽","건축","미처리",176,0,0],["본관 서측 옥상 누수","관찰",21,3250,3600,"옥상","건축","미처리",176,0,0]]},{"id":"S30","n":"다솜초","gu":"강남","xy":[275.5,204.1],"yr":1988,"b":[["본관","D","B",1988,2,930],["별관","C","C",1988,5,6040],["체육관","C","C",1988,2,6270],["신관","B","B",1988,3,3350]],"bud":1340,"d":[["본관 남측 2층 보 균열","긴급",88,6710,7420,"구조체","건축","미처리",172,1,0],["본관 북측 1층 냉난방기 성능 저하","보통",69,1890,2090,"교실 · 실내","기계","미처리",172,0,0],["본관 남측 외벽 마감재 들뜸","보통",67,2900,3200,"외벽","건축","미처리",172,0,0],["별관 서측 외벽 마감재 들뜸","보통",51,1220,1350,"외벽","건축","미처리",172,0,0],["별관 북측 4층 피난 유도등 점등 불량","보통",51,310,350,"교실 · 실내","소방","미처리",172,1,1],["체육관 서측 운동장 스탠드 부식","보통",49,680,750,"외부 시설","토목","미처리",172,0,0],["신관 남측 2층 창호 개폐 불량","관찰",15,260,290,"창호","건축","미처리",172,0,0]],"dfix":1},{"id":"S31","n":"한빛초","gu":"서초","xy":[42.7,103.3],"yr":1987,"b":[["본관","B","C",1987,5,4210],["별관","B","B",1992,3,6740],["체육관","B","B",1987,2,1770],["신관","A","A",1999,4,1880]],"bud":3720,"d":[["본관 북측 4층 피난 유도등 점등 불량","보통",68,280,310,"교실 · 실내","소방","미처리",208,0,0],["신관 북측 외벽 균열","보통",58,1960,2160,"외벽","건축","준공",208,0,0],["신관 북측 2층 냉난방기 성능 저하","보통",56,2680,2970,"교실 · 실내","기계","미처리",208,0,0],["본관 남측 3층 분전반 과열","보통",51,970,1080,"기계 · 전기실","전기","미처리",208,0,0],["본관 동측 4층 화장실 배관 누수","보통",46,1120,1230,"화장실 · 급식실","기계","미처리",208,0,0],["신관 동측 3층 화장실 배관 누수","보통",40,2930,3250,"화장실 · 급식실","기계","미처리",208,1,1],["별관 동측 운동장 스탠드 부식","관찰",33,470,520,"외부 시설","토목","미처리",208,0,0]]},{"id":"S32","n":"다온초","gu":"서초","xy":[12.0,109.5],"yr":1989,"b":[["본관","C","C",1989,4,4140],["별관","C","C",1989,2,4380]],"bud":1750,"d":[["본관 남측 옥상 누수","긴급",80,2660,2940,"옥상","건축","준공",181,0,0],["별관 북측 운동장 스탠드 부식","보통",57,420,460,"외부 시설","토목","미처리",181,0,0],["본관 남측 수변전 설비 노후","보통",54,5060,5600,"기계 · 전기실","전기","미처리",181,0,0],["별관 남측 운동장 스탠드 부식","보통",50,1060,1170,"외부 시설","토목","미처리",181,0,0],["본관 북측 외벽 균열","보통",48,2810,3110,"외벽","건축","미처리",181,0,0],["별관 서측 1층 기둥 철근 노출","보통",47,3340,3690,"구조체","건축","미처리",181,0,0],["별관 북측 지하 주차장 누수","보통",43,2910,3220,"지하","건축","준공",181,0,0],["본관 동측 2층 화장실 배관 누수","보통",40,690,760,"화장실 · 급식실","기계","설계 중",181,0,0],["본관 북측 운동장 스탠드 부식","관찰",39,920,1020,"외부 시설","토목","미처리",181,0,0],["본관 동측 2층 보 균열","관찰",39,2750,3040,"구조체","건축","미처리",181,0,0],["별관 서측 1층 냉난방기 성능 저하","관찰",20,1240,1370,"교실 · 실내","기계","미처리",181,0,0]]},{"id":"S33","n":"온새초","gu":"서초","xy":[66.5,86.7],"yr":1982,"b":[["본관","B","B",1982,5,1820],["별관","B","B",1982,4,2150],["체육관","B","B",1994,2,5260]],"bud":1130,"d":[["체육관 서측 1층 스프링클러 배관 부식","긴급",80,880,970,"기계 · 전기실","소방","계약",209,0,0],["별관 북측 2층 피난 유도등 점등 불량","보통",67,200,230,"교실 · 실내","소방","미처리",209,0,0],["본관 서측 1층 복도 바닥재 들뜸","보통",63,660,730,"내부 마감","건축","미처리",209,0,0],["별관 북측 2층 복도 바닥재 들뜸","보통",50,600,660,"내부 마감","건축","미처리",209,0,0],["체육관 남측 수변전 설비 노후","보통",42,2990,3310,"기계 · 전기실","전기","미처리",209,0,0],["별관 남측 3층 보 균열","관찰",32,2620,2890,"구조체","건축","미처리",209,0,0],["체육관 남측 지하 주차장 누수","관찰",28,2330,2570,"지하","건축","미처리",209,0,0],["별관 서측 외벽 균열","관찰",16,980,1080,"외벽","건축","미처리",209,0,0]]},{"id":"S34","n":"나눔초","gu":"서초","xy":[208.1,210.4],"yr":2001,"b":[["본관","B","B",2001,4,4880],["별관","B","B",2006,3,1370],["체육관","B","B",2006,2,4490],["신관","C","C",2013,2,2960]],"bud":3700,"d":[["체육관 남측 1층 스프링클러 배관 부식","긴급",76,2130,2350,"기계 · 전기실","소방","미처리",230,0,0],["본관 동측 지하 주차장 누수","보통",66,3110,3440,"지하","건축","미처리",230,0,0],["별관 서측 1층 스프링클러 배관 부식","보통",64,990,1100,"기계 · 전기실","소방","미처리",230,0,0],["별관 동측 3층 냉난방기 성능 저하","보통",64,1960,2170,"교실 · 실내","기계","미처리",230,0,0],["별관 서측 외벽 마감재 들뜸","보통",50,2240,2480,"외벽","건축","미처리",230,0,0],["체육관 서측 수변전 설비 노후","보통",48,2650,2930,"기계 · 전기실","전기","미처리",230,0,0],["체육관 동측 2층 기둥 철근 노출","관찰",37,1140,1260,"구조체","건축","미처리",230,0,0]]},{"id":"S35","n":"샘터초","gu":"서초","xy":[244.8,237.2],"yr":2001,"b":[["본관","B","C",2001,4,5090],["별관","C","C",2013,4,1570],["체육관","A","A",2001,2,2580],["신관","C","C",2001,3,3140]],"bud":1430,"d":[["본관 서측 외벽 균열","보통",68,1470,1620,"외벽","건축","미처리",219,0,0],["체육관 남측 2층 기둥 철근 노출","보통",65,1520,1670,"구조체","건축","미처리",219,0,0],["본관 북측 4층 스프링클러 배관 부식","보통",56,1310,1450,"기계 · 전기실","소방","미처리",219,0,0],["본관 남측 외벽 마감재 들뜸","보통",51,2680,2970,"외벽","건축","미처리",219,0,0],["신관 서측 2층 복도 바닥재 들뜸","보통",51,690,760,"내부 마감","건축","미처리",219,0,0],["별관 서측 4층 슬래브 처짐","보통",49,4480,4950,"구조체","건축","미처리",219,0,0],["별관 북측 3층 복도 바닥재 들뜸","관찰",23,220,240,"내부 마감","건축","미처리",219,0,0],["신관 북측 옥상 방수층 들뜸","관찰",17,2820,3120,"옥상","건축","미처리",219,0,0]]},{"id":"S36","n":"채움초","gu":"서초","xy":[92.7,238.1],"yr":1990,"b":[["본관","B","B",1990,2,1490],["별관","A","A",2002,4,2330],["체육관","B","B",1995,2,3380]],"bud":2720,"d":[["체육관 동측 수변전 설비 노후","긴급",77,2880,3180,"기계 · 전기실","전기","준공",167,0,0],["체육관 북측 옥상 방수층 들뜸","긴급",74,2060,2280,"옥상","건축","준공",167,0,0],["별관 남측 지하 주차장 누수","보통",69,2040,2260,"지하","건축","미처리",167,0,0],["체육관 동측 1층 분전반 과열","보통",64,1140,1270,"기계 · 전기실","전기","미처리",167,0,0],["체육관 북측 1층 슬래브 처짐","보통",62,7520,8320,"구조체","건축","미처리",167,0,0],["체육관 북측 운동장 스탠드 부식","보통",57,1180,1300,"외부 시설","토목","미처리",167,0,0],["별관 북측 3층 급식실 배기팬 성능 저하","보통",49,950,1040,"화장실 · 급식실","기계","미처리",167,0,0],["별관 서측 옥상 누수","보통",45,3480,3850,"옥상","건축","미처리",167,0,0],["별관 남측 1층 스프링클러 배관 부식","관찰",29,1140,1260,"기계 · 전기실","소방","미처리",167,0,0],["체육관 남측 수변전 설비 노후","관찰",15,3400,3760,"기계 · 전기실","전기","미처리",167,0,0]]},{"id":"S37","n":"해밀초","gu":"서초","xy":[23.4,134.9],"yr":1992,"b":[["본관","A","A",1992,2,3450],["별관","B","B",1992,4,2470],["체육관","B","B",2004,2,1150]],"bud":3750,"d":[["본관 서측 2층 피난 유도등 점등 불량","보통",64,80,90,"교실 · 실내","소방","미처리",191,0,0],["체육관 북측 2층 계단 난간 고정부 풀림","보통",62,830,920,"계단 · 난간","건축","미처리",191,0,0],["본관 동측 외벽 마감재 들뜸","보통",58,2420,2670,"외벽","건축","미처리",191,0,0],["본관 서측 1층 화장실 배관 누수","보통",42,820,920,"화장실 · 급식실","기계","미처리",191,1,1],["체육관 서측 2층 계단 난간 고정부 풀림","관찰",27,350,390,"계단 · 난간","건축","미처리",191,0,0]]},{"id":"S38","n":"하늘초","gu":"서초","xy":[98.5,169.8],"yr":2014,"b":[["본관","B","C",2014,3,4680],["별관","C","C",2019,5,3900],["체육관","B","B",2026,2,4190]],"bud":2170,"d":[["본관 남측 2층 복도 바닥재 들뜸","보통",66,480,530,"내부 마감","건축","미처리",175,0,0],["별관 남측 4층 기둥 철근 노출","보통",52,2330,2580,"구조체","건축","미처리",175,0,0],["체육관 동측 1층 창호 개폐 불량","보통",52,330,360,"창호","건축","미처리",175,0,0],["본관 서측 1층 보 균열","보통",48,2040,2250,"구조체","건축","미처리",175,0,0],["별관 북측 4층 스프링클러 배관 부식","보통",44,890,980,"기계 · 전기실","소방","미처리",175,0,0],["체육관 남측 2층 피난 유도등 점등 불량","관찰",30,160,180,"교실 · 실내","소방","미처리",175,0,0]]},{"id":"S39","n":"동산초","gu":"서초","xy":[117.9,185.6],"yr":2002,"b":[["본관","B","B",2002,2,2610],["별관","A","A",2007,2,3070]],"bud":4100,"d":[["별관 동측 1층 피난 유도등 점등 불량","보통",53,200,220,"교실 · 실내","소방","미처리",235,0,0],["본관 북측 2층 피난 유도등 점등 불량","보통",49,110,120,"교실 · 실내","소방","미처리",235,0,0],["별관 동측 2층 분전반 과열","보통",46,1270,1400,"기계 · 전기실","전기","미처리",235,0,0],["본관 남측 1층 슬래브 처짐","관찰",28,4160,4600,"구조체","건축","미처리",235,0,0],["본관 동측 2층 급식실 배기팬 성능 저하","관찰",28,390,440,"화장실 · 급식실","기계","미처리",235,0,0],["본관 남측 1층 보 균열","관찰",19,1570,1740,"구조체","건축","미처리",235,0,0]]},{"id":"S40","n":"이음초","gu":"강남","xy":[116.9,14.4],"yr":1992,"b":[["본관","D","B",1992,3,4500],["별관","C","C",1992,5,1470],["체육관","A","A",1992,2,2980]],"bud":1960,"d":[["본관 남측 2층 보 균열","긴급",88,5930,6540,"구조체","건축","미처리",236,1,0],["별관 동측 수변전 설비 노후","보통",68,2540,2810,"기계 · 전기실","전기","미처리",236,0,0],["별관 남측 지하 주차장 누수","보통",50,2110,2340,"지하","건축","미처리",236,0,0],["본관 남측 옥상 방수층 들뜸","보통",48,4330,4790,"옥상","건축","미처리",236,0,0],["별관 서측 3층 화장실 배관 누수","보통",45,1380,1530,"화장실 · 급식실","기계","미처리",236,0,0],["본관 남측 2층 피난 유도등 점등 불량","관찰",38,80,90,"교실 · 실내","소방","미처리",236,0,0],["본관 동측 3층 냉난방기 성능 저하","관찰",26,1110,1230,"교실 · 실내","기계","미처리",236,0,0],["체육관 서측 2층 계단 난간 고정부 풀림","관찰",15,570,630,"계단 · 난간","건축","미처리",236,0,0]],"dfix":1},{"id":"S41","n":"버들초","gu":"강남","xy":[133.2,104.0],"yr":1976,"b":[["본관","B","B",1976,2,5130],["별관","B","B",1988,4,3860],["체육관","B","B",1976,2,1030]],"bud":2080,"d":[["본관 서측 운동장 스탠드 부식","보통",64,1070,1180,"외부 시설","토목","준공",184,0,0],["체육관 서측 외벽 마감재 들뜸","보통",61,1230,1360,"외벽","건축","미처리",184,0,0],["별관 북측 옥상 방수층 들뜸","보통",48,3160,3490,"옥상","건축","미처리",184,0,0],["체육관 동측 1층 기둥 철근 노출","보통",48,4180,4620,"구조체","건축","계약",184,0,0],["본관 북측 지하 주차장 누수","보통",47,2780,3080,"지하","건축","미처리",184,0,0],["체육관 남측 2층 보 균열","보통",42,2720,3000,"구조체","건축","미처리",184,0,0],["별관 북측 1층 슬래브 처짐","관찰",36,3150,3480,"구조체","건축","미처리",184,0,0],["체육관 서측 1층 스프링클러 배관 부식","관찰",26,590,650,"기계 · 전기실","소방","미처리",184,0,0]]},{"id":"S42","n":"라온초","gu":"강남","xy":[177.8,45.1],"yr":1999,"b":[["본관","A","A",1999,3,5640],["별관","B","B",2011,5,3550],["체육관","C","C",1999,2,1810],["신관","B","B",2011,5,5020]],"bud":3960,"d":[["본관 남측 수변전 설비 노후","긴급",74,5030,5560,"기계 · 전기실","전기","준공",178,0,0],["본관 북측 수변전 설비 노후","보통",68,3380,3730,"기계 · 전기실","전기","준공",178,0,0],["신관 남측 운동장 스탠드 부식","보통",68,460,510,"외부 시설","토목","미처리",178,0,0],["체육관 동측 2층 슬래브 처짐","보통",54,4260,4710,"구조체","건축","미처리",178,0,0],["본관 동측 2층 복도 바닥재 들뜸","보통",47,510,560,"내부 마감","건축","미처리",178,0,0],["체육관 동측 외벽 균열","관찰",22,1920,2120,"외벽","건축","미처리",178,0,0],["별관 동측 3층 화장실 배관 누수","관찰",17,1060,1170,"화장실 · 급식실","기계","미처리",178,0,0],["신관 남측 지하 주차장 누수","관찰",15,880,970,"지하","건축","미처리",178,0,0]]},{"id":"S43","n":"푸른초","gu":"강남","xy":[284.8,219.4],"yr":1982,"b":[["본관","B","B",1982,4,1920],["별관","B","B",1982,5,1540],["체육관","C","C",1982,2,5980]],"bud":2920,"d":[["본관 동측 1층 보 균열","긴급",80,6760,7470,"구조체","건축","미처리",195,1,0],["본관 북측 옥상 방수층 들뜸","보통",66,4370,4830,"옥상","건축","미처리",195,0,0],["별관 남측 지하 주차장 누수","보통",66,3280,3630,"지하","건축","준공",195,0,0],["체육관 서측 외벽 균열","보통",64,1870,2070,"외벽","건축","미처리",195,0,0],["본관 북측 옥상 방수층 들뜸","보통",64,4480,4960,"옥상","건축","미처리",195,0,0],["본관 북측 3층 슬래브 처짐","보통",48,5150,5690,"구조체","건축","미처리",195,0,0],["본관 남측 4층 창호 개폐 불량","관찰",35,750,830,"창호","건축","미처리",195,0,0],["체육관 남측 1층 계단 난간 고정부 풀림","관찰",31,360,400,"계단 · 난간","건축","미처리",195,0,0]]},{"id":"S44","n":"물빛초","gu":"강남","xy":[309.7,212.2],"yr":1998,"b":[["본관","B","B",1998,3,1310],["별관","B","B",2003,3,2720],["체육관","B","B",1998,2,2560],["신관","C","C",1998,4,5810]],"bud":2850,"d":[["별관 북측 옥상 방수층 들뜸","긴급",86,6220,6880,"옥상","건축","미처리",193,1,0],["체육관 동측 옥상 방수층 들뜸","긴급",74,1720,1900,"옥상","건축","미처리",193,0,0],["별관 남측 2층 슬래브 처짐","보통",68,5280,5830,"구조체","건축","미처리",193,0,0],["신관 북측 3층 피난 유도등 점등 불량","보통",61,550,610,"교실 · 실내","소방","미처리",193,1,1],["체육관 남측 운동장 스탠드 부식","보통",57,2560,2830,"외부 시설","토목","미처리",193,1,1],["체육관 동측 2층 스프링클러 배관 부식","보통",54,1160,1290,"기계 · 전기실","소방","미처리",193,0,0],["본관 동측 수변전 설비 노후","보통",51,3880,4290,"기계 · 전기실","전기","미처리",193,0,0],["별관 서측 1층 기둥 철근 노출","보통",47,1710,1900,"구조체","건축","미처리",193,0,0],["체육관 북측 1층 슬래브 처짐","보통",46,4110,4540,"구조체","건축","미처리",193,0,0],["본관 북측 외벽 균열","관찰",32,1570,1730,"외벽","건축","미처리",193,0,0],["본관 남측 3층 스프링클러 배관 부식","관찰",27,1100,1220,"기계 · 전기실","소방","미처리",193,0,0]]},{"id":"S45","n":"솔빛초","gu":"강남","xy":[159.7,97.1],"yr":1986,"b":[["본관","C","C",1986,4,3860],["별관","B","B",1986,4,5520]],"bud":2770,"d":[["별관 북측 4층 복도 바닥재 들뜸","보통",66,750,830,"내부 마감","건축","설계 중",187,0,0],["본관 서측 1층 교실 천장재 처짐","보통",63,940,1040,"내부 마감","건축","미처리",187,0,0],["본관 동측 외벽 균열","보통",57,1050,1160,"외벽","건축","미처리",187,0,0],["본관 남측 지하 주차장 누수","보통",54,2180,2410,"지하","건축","미처리",187,0,0],["별관 북측 지하 주차장 누수","보통",47,1180,1300,"지하","건축","미처리",187,0,0],["본관 북측 4층 창호 개폐 불량","보통",43,860,940,"창호","건축","미처리",187,1,1],["본관 남측 외벽 마감재 들뜸","보통",42,1920,2120,"외벽","건축","미처리",187,0,0],["본관 북측 옥상 방수층 들뜸","관찰",27,2650,2930,"옥상","건축","미처리",187,0,0],["본관 북측 지하 주차장 누수","관찰",25,1430,1580,"지하","건축","미처리",187,0,0],["본관 서측 옥상 방수층 들뜸","관찰",20,3260,3600,"옥상","건축","미처리",187,0,0]]},{"id":"S46","n":"나래초","gu":"강남","xy":[185.7,82.3],"yr":2012,"b":[["본관","B","B",2012,4,3360],["별관","B","C",2017,2,3630],["체육관","B","B",2017,2,1410]],"bud":3730,"d":[["체육관 동측 수변전 설비 노후","긴급",78,4430,4900,"기계 · 전기실","전기","착공",206,0,0],["별관 서측 외벽 균열","긴급",76,2100,2320,"외벽","건축","계약",206,0,0],["체육관 남측 지하 주차장 누수","긴급",73,1950,2160,"지하","건축","계약",206,0,0],["별관 동측 1층 급식실 배기팬 성능 저하","보통",69,790,880,"화장실 · 급식실","기계","미처리",206,0,0],["체육관 남측 지하 주차장 누수","보통",68,1730,1920,"지하","건축","미처리",206,0,0],["체육관 남측 2층 피난 유도등 점등 불량","보통",67,170,190,"교실 · 실내","소방","미처리",206,0,0],["체육관 서측 옥상 누수","보통",60,3180,3510,"옥상","건축","미처리",206,0,0],["별관 동측 외벽 균열","보통",58,1590,1750,"외벽","건축","미처리",206,0,0],["별관 동측 지하 주차장 누수","보통",57,1510,1670,"지하","건축","계약",206,0,0],["본관 동측 3층 교실 천장재 처짐","관찰",39,400,440,"내부 마감","건축","미처리",206,0,0],["별관 서측 2층 계단 난간 고정부 풀림","관찰",19,300,330,"계단 · 난간","건축","미처리",206,0,0],["본관 동측 2층 창호 개폐 불량","관찰",19,830,920,"창호","건축","미처리",206,0,0]]},{"id":"S47","n":"여울초","gu":"강남","xy":[124.2,26.7],"yr":2007,"b":[["본관","B","B",2007,3,6230],["별관","B","C",2019,5,3890],["체육관","B","B",2012,2,2950]],"bud":2470,"d":[["본관 북측 2층 슬래브 처짐","긴급",81,7210,7970,"구조체","건축","착공",187,0,0],["별관 동측 3층 기둥 철근 노출","긴급",79,3210,3550,"구조체","건축","착공",187,0,0],["본관 동측 3층 피난 유도등 점등 불량","보통",66,120,130,"교실 · 실내","소방","미처리",187,0,0],["별관 동측 옥상 방수층 들뜸","보통",62,4260,4710,"옥상","건축","미처리",187,0,0],["체육관 동측 2층 냉난방기 성능 저하","보통",52,3050,3370,"교실 · 실내","기계","미처리",187,0,0],["별관 북측 옥상 누수","보통",46,4900,5420,"옥상","건축","미처리",187,0,0],["체육관 서측 옥상 누수","보통",45,4110,4550,"옥상","건축","미처리",187,0,0],["체육관 남측 2층 스프링클러 배관 부식","보통",44,1590,1760,"기계 · 전기실","소방","준공",187,0,0],["본관 남측 2층 슬래브 처짐","관찰",23,2540,2810,"구조체","건축","미처리",187,0,0],["별관 북측 옥상 누수","관찰",18,3590,3970,"옥상","건축","미처리",187,0,0]]},{"id":"S48","n":"차오름초","gu":"강남","xy":[193.3,169.8],"yr":1977,"b":[["본관","B","B",1977,3,4200],["별관","C","C",1977,2,3060],["체육관","B","B",1989,2,1310]],"bud":3570,"d":[["별관 남측 1층 보 균열","긴급",76,2470,2730,"구조체","건축","준공",169,0,0],["별관 동측 2층 스프링클러 배관 부식","보통",65,920,1020,"기계 · 전기실","소방","미처리",169,0,0],["본관 서측 2층 급식실 배기팬 성능 저하","보통",65,1290,1430,"화장실 · 급식실","기계","미처리",169,1,1],["체육관 남측 운동장 스탠드 부식","보통",59,1340,1480,"외부 시설","토목","미처리",169,0,0],["별관 북측 옥상 방수층 들뜸","보통",56,1910,2110,"옥상","건축","미처리",169,0,0],["본관 남측 3층 화장실 배관 누수","보통",53,800,880,"화장실 · 급식실","기계","미처리",169,0,0],["체육관 서측 1층 스프링클러 배관 부식","보통",44,890,980,"기계 · 전기실","소방","미처리",169,0,0],["별관 북측 1층 복도 바닥재 들뜸","관찰",33,360,400,"내부 마감","건축","미처리",169,0,0],["별관 남측 1층 복도 바닥재 들뜸","관찰",15,490,540,"내부 마감","건축","미처리",169,0,0]]},{"id":"S49","n":"초롱초","gu":"강남","xy":[188.8,137.1],"yr":1999,"b":[["본관","B","B",1999,2,4640],["별관","B","B",2004,2,7040],["체육관","B","B",1999,2,1880]],"bud":2080,"d":[["본관 북측 수변전 설비 노후","긴급",78,8890,9820,"기계 · 전기실","전기","미처리",210,1,0],["별관 동측 1층 슬래브 처짐","보통",69,4680,5170,"구조체","건축","미처리",210,0,0],["별관 서측 2층 스프링클러 배관 부식","보통",64,860,950,"기계 · 전기실","소방","미처리",210,0,0],["별관 동측 운동장 스탠드 부식","보통",64,970,1070,"외부 시설","토목","미처리",210,0,0],["체육관 북측 2층 냉난방기 성능 저하","보통",46,1780,1970,"교실 · 실내","기계","미처리",210,0,0],["별관 남측 옥상 방수층 들뜸","관찰",39,2830,3130,"옥상","건축","미처리",210,0,0],["본관 남측 2층 피난 유도등 점등 불량","관찰",29,160,180,"교실 · 실내","소방","미처리",210,0,0],["별관 동측 지하 주차장 누수","관찰",20,2100,2320,"지하","건축","미처리",210,0,0]]},{"id":"S50","n":"도담초","gu":"강남","xy":[136.7,48.9],"yr":2008,"b":[["본관","C","C",2008,2,6610],["별관","B","B",2013,5,4820],["체육관","B","B",2020,2,2810]],"bud":3840,"d":[["별관 남측 2층 냉난방기 성능 저하","보통",65,6040,6690,"교실 · 실내","기계","미처리",204,1,1],["별관 서측 1층 급식실 배기팬 성능 저하","보통",59,1030,1130,"화장실 · 급식실","기계","미처리",204,0,0],["본관 서측 2층 스프링클러 배관 부식","보통",46,880,980,"기계 · 전기실","소방","미처리",204,0,0],["본관 동측 2층 화장실 배관 누수","보통",43,390,430,"화장실 · 급식실","기계","미처리",204,0,0],["별관 남측 지하 주차장 누수","보통",41,2800,3100,"지하","건축","미처리",204,0,0],["체육관 북측 옥상 방수층 들뜸","관찰",30,2030,2240,"옥상","건축","미처리",204,0,0],["별관 동측 지하 주차장 누수","관찰",25,1490,1650,"지하","건축","미처리",204,0,0]]},{"id":"S51","n":"한울초","gu":"서초","xy":[185.3,249.6],"yr":2008,"b":[["본관","C","C",2008,4,4310],["별관","C","C",2013,4,3830],["체육관","B","B",2020,2,3500],["신관","B","B",2008,3,5730]],"bud":3850,"d":[["체육관 서측 1층 창호 개폐 불량","보통",65,860,950,"창호","건축","미처리",189,0,0],["별관 동측 운동장 스탠드 부식","보통",60,970,1070,"외부 시설","토목","미처리",189,0,0],["본관 남측 3층 냉난방기 성능 저하","보통",56,1510,1670,"교실 · 실내","기계","계약",189,0,0],["본관 북측 3층 계단 난간 고정부 풀림","보통",52,800,890,"계단 · 난간","건축","미처리",189,0,0],["신관 서측 1층 계단 난간 고정부 풀림","보통",51,510,560,"계단 · 난간","건축","미처리",189,0,0],["별관 북측 외벽 마감재 들뜸","보통",48,1890,2080,"외벽","건축","계약",189,0,0],["별관 동측 3층 냉난방기 성능 저하","보통",46,2330,2580,"교실 · 실내","기계","미처리",189,0,0],["본관 서측 3층 냉난방기 성능 저하","관찰",37,1290,1420,"교실 · 실내","기계","미처리",189,0,0],["체육관 동측 2층 화장실 배관 누수","관찰",20,430,480,"화장실 · 급식실","기계","미처리",189,0,0]]},{"id":"S52","n":"윤슬중","gu":"서초","xy":[203.7,304.0],"yr":2008,"b":[["본관","B","B",2008,2,3450],["별관","B","B",2008,3,1150],["체육관","A","A",2020,2,5400]],"bud":2470,"d":[["본관 북측 1층 교실 천장재 처짐","보통",69,800,890,"내부 마감","건축","미처리",204,0,0],["체육관 서측 1층 계단 난간 고정부 풀림","보통",68,530,590,"계단 · 난간","건축","미처리",204,0,0],["체육관 동측 외벽 마감재 들뜸","보통",67,2780,3070,"외벽","건축","미처리",204,0,0],["별관 서측 3층 보 균열","보통",66,3840,4240,"구조체","건축","미처리",204,0,0],["본관 남측 1층 화장실 배관 누수","보통",56,540,600,"화장실 · 급식실","기계","미처리",204,0,0],["체육관 서측 수변전 설비 노후","관찰",38,2430,2690,"기계 · 전기실","전기","미처리",204,0,0],["별관 동측 2층 보 균열","관찰",37,870,960,"구조체","건축","미처리",204,0,0],["본관 동측 2층 화장실 배관 누수","관찰",24,320,350,"화장실 · 급식실","기계","미처리",204,0,0]]},{"id":"S53","n":"은솔중","gu":"서초","xy":[100.5,179.4],"yr":1989,"b":[["본관","B","B",1989,2,4680],["별관","B","B",1989,5,5750],["체육관","C","C",1989,2,5020]],"bud":1650,"d":[["별관 남측 외벽 균열","긴급",71,2140,2370,"외벽","건축","준공",198,0,0],["별관 서측 외벽 균열","긴급",70,2450,2710,"외벽","건축","준공",198,0,0],["체육관 동측 지하 주차장 누수","보통",69,1540,1700,"지하","건축","미처리",198,0,0],["별관 북측 4층 창호 개폐 불량","보통",64,1390,1530,"창호","건축","미처리",198,0,0],["별관 동측 3층 분전반 과열","보통",52,1420,1560,"기계 · 전기실","전기","미처리",198,0,0],["별관 동측 1층 보 균열","보통",52,3490,3860,"구조체","건축","미처리",198,0,0],["체육관 북측 2층 피난 유도등 점등 불량","관찰",38,100,110,"교실 · 실내","소방","미처리",198,0,0],["체육관 동측 수변전 설비 노후","관찰",24,1690,1870,"기계 · 전기실","전기","미처리",198,0,0]]},{"id":"S54","n":"꽃뫼중","gu":"서초","xy":[27.8,125.0],"yr":1978,"b":[["본관","B","B",1978,5,1010],["별관","B","C",1990,4,4830],["체육관","C","C",1978,2,6510]],"bud":1580,"d":[["체육관 동측 2층 보 균열","긴급",92,3540,3910,"구조체","건축","준공",213,0,0],["체육관 서측 2층 스프링클러 배관 부식","보통",68,1460,1610,"기계 · 전기실","소방","미처리",213,0,0],["별관 북측 운동장 스탠드 부식","보통",68,890,980,"외부 시설","토목","계약",213,0,0],["별관 북측 1층 계단 난간 고정부 풀림","보통",58,470,520,"계단 · 난간","건축","미처리",213,0,0],["체육관 북측 2층 급식실 배기팬 성능 저하","보통",54,770,850,"화장실 · 급식실","기계","설계 중",213,0,0],["별관 동측 3층 창호 개폐 불량","보통",46,1020,1130,"창호","건축","미처리",213,0,0],["체육관 동측 1층 슬래브 처짐","보통",45,3400,3760,"구조체","건축","미처리",213,0,0],["체육관 서측 1층 피난 유도등 점등 불량","보통",43,250,280,"교실 · 실내","소방","미처리",213,0,0],["본관 북측 옥상 누수","관찰",29,2430,2690,"옥상","건축","미처리",213,0,0],["본관 서측 4층 교실 천장재 처짐","관찰",22,540,600,"내부 마감","건축","미처리",213,0,0],["체육관 동측 외벽 마감재 들뜸","관찰",20,1700,1880,"외벽","건축","미처리",213,0,0]]},{"id":"S55","n":"고운중","gu":"서초","xy":[147.9,222.3],"yr":2000,"b":[["본관","B","B",2000,3,4960],["별관","B","B",2000,4,920],["체육관","B","B",2012,2,6840]],"bud":1200,"d":[["체육관 남측 수변전 설비 노후","긴급",76,3200,3540,"기계 · 전기실","전기","착공",206,0,0],["별관 북측 지하 주차장 누수","보통",66,2840,3140,"지하","건축","미처리",206,0,0],["체육관 서측 2층 보 균열","보통",61,1540,1710,"구조체","건축","미처리",206,0,0],["본관 남측 1층 급식실 배기팬 성능 저하","보통",61,1030,1140,"화장실 · 급식실","기계","준공",206,0,0],["본관 남측 옥상 누수","보통",48,5600,6190,"옥상","건축","계약",206,0,0],["본관 남측 1층 피난 유도등 점등 불량","보통",44,130,140,"교실 · 실내","소방","미처리",206,0,0],["체육관 동측 1층 피난 유도등 점등 불량","보통",42,100,110,"교실 · 실내","소방","계약",206,0,0],["본관 동측 2층 창호 개폐 불량","보통",40,730,800,"창호","건축","미처리",206,0,0],["본관 동측 외벽 마감재 들뜸","관찰",28,1520,1680,"외벽","건축","미처리",206,0,0],["체육관 서측 옥상 누수","관찰",27,2780,3080,"옥상","건축","미처리",206,0,0]]},{"id":"S56","n":"너울중","gu":"서초","xy":[175.8,224.6],"yr":1983,"b":[["본관","B","B",1983,2,2660],["별관","B","C",1983,2,5390],["체육관","B","B",1983,2,2100],["신관","A","A",1983,3,6140]],"bud":1450,"d":[["본관 동측 1층 슬래브 처짐","긴급",71,6380,7050,"구조체","건축","착공",202,0,0],["별관 서측 2층 기둥 철근 노출","보통",64,1920,2130,"구조체","건축","미처리",202,0,0],["신관 남측 외벽 균열","보통",62,1480,1630,"외벽","건축","미처리",202,0,0],["신관 남측 3층 기둥 철근 노출","보통",62,1610,1780,"구조체","건축","미처리",202,0,0],["본관 북측 2층 분전반 과열","보통",57,940,1040,"기계 · 전기실","전기","미처리",202,0,0],["별관 남측 2층 보 균열","보통",55,3840,4240,"구조체","건축","미처리",202,0,0],["체육관 북측 외벽 균열","보통",47,2030,2250,"외벽","건축","설계 중",202,0,0],["본관 동측 외벽 마감재 들뜸","관찰",20,1230,1360,"외벽","건축","미처리",202,0,0],["별관 북측 외벽 균열","관찰",18,850,940,"외벽","건축","미처리",202,0,0]]},{"id":"S57","n":"마루중","gu":"서초","xy":[33.5,93.0],"yr":1995,"b":[["본관","C","C",1995,3,5360],["별관","B","B",2000,5,6800],["체육관","B","B",1995,2,6800]],"bud":2880,"d":[["본관 북측 수변전 설비 노후","긴급",90,4260,4710,"기계 · 전기실","전기","준공",208,0,0],["체육관 서측 지하 주차장 누수","긴급",76,2810,3110,"지하","건축","준공",208,0,0],["체육관 북측 외벽 마감재 들뜸","보통",65,2090,2310,"외벽","건축","미처리",208,0,0],["체육관 남측 1층 피난 유도등 점등 불량","보통",45,110,120,"교실 · 실내","소방","미처리",208,0,0],["본관 서측 2층 기둥 철근 노출","보통",44,1700,1880,"구조체","건축","미처리",208,0,0],["본관 남측 3층 기둥 철근 노출","관찰",33,1290,1430,"구조체","건축","미처리",208,0,0],["본관 서측 운동장 스탠드 부식","관찰",31,390,430,"외부 시설","토목","미처리",208,0,0]]},{"id":"S58","n":"맑은중","gu":"서초","xy":[220.5,269.8],"yr":1996,"b":[["본관","C","C",1996,3,6240],["별관","B","B",1996,4,4250],["체육관","B","B",1996,2,2400]],"bud":4120,"d":[["본관 동측 수변전 설비 노후","긴급",79,4140,4580,"기계 · 전기실","전기","준공",167,0,0],["별관 서측 지하 주차장 누수","긴급",77,1220,1350,"지하","건축","준공",167,0,0],["본관 동측 3층 슬래브 처짐","보통",68,3300,3650,"구조체","건축","미처리",167,0,0],["체육관 남측 지하 주차장 누수","보통",67,1480,1640,"지하","건축","미처리",167,0,0],["체육관 남측 2층 슬래브 처짐","보통",65,5590,6180,"구조체","건축","미처리",167,0,0],["본관 남측 1층 교실 천장재 처짐","보통",57,1020,1120,"내부 마감","건축","미처리",167,0,0],["별관 남측 운동장 스탠드 부식","보통",42,690,760,"외부 시설","토목","미처리",167,0,0],["체육관 동측 2층 보 균열","관찰",23,2240,2470,"구조체","건축","미처리",167,0,0],["별관 서측 4층 피난 유도등 점등 불량","관찰",16,160,180,"교실 · 실내","소방","미처리",167,0,0]]},{"id":"S59","n":"새봄중","gu":"서초","xy":[68.3,67.0],"yr":2001,"b":[["본관","B","B",2001,5,4300],["별관","C","C",2006,4,1800],["체육관","B","C",2006,2,2420],["신관","C","C",2006,5,6670]],"bud":3800,"d":[["신관 남측 운동장 스탠드 부식","보통",65,880,970,"외부 시설","토목","계약",217,0,0],["본관 동측 운동장 스탠드 부식","보통",58,1120,1230,"외부 시설","토목","미처리",217,0,0],["체육관 동측 2층 기둥 철근 노출","보통",49,3440,3800,"구조체","건축","미처리",217,0,0],["본관 동측 2층 기둥 철근 노출","보통",48,3620,4000,"구조체","건축","미처리",217,0,0],["체육관 동측 2층 냉난방기 성능 저하","보통",45,2830,3130,"교실 · 실내","기계","미처리",217,0,0],["본관 남측 운동장 스탠드 부식","보통",43,560,620,"외부 시설","토목","미처리",217,0,0],["별관 서측 2층 피난 유도등 점등 불량","관찰",26,190,210,"교실 · 실내","소방","미처리",217,0,0],["신관 북측 3층 화장실 배관 누수","관찰",18,560,620,"화장실 · 급식실","기계","미처리",217,0,0],["본관 서측 3층 슬래브 처짐","관찰",15,2800,3100,"구조체","건축","미처리",217,0,0]]},{"id":"S60","n":"시내중","gu":"강남","xy":[282.3,191.6],"yr":1985,"b":[["본관","C","C",1985,5,2780],["별관","B","B",1985,2,5210]],"bud":1760,"d":[["본관 서측 1층 보 균열","보통",58,3150,3480,"구조체","건축","미처리",188,0,0],["별관 남측 2층 계단 난간 고정부 풀림","보통",55,740,810,"계단 · 난간","건축","미처리",188,0,0],["별관 남측 1층 냉난방기 성능 저하","보통",55,3280,3620,"교실 · 실내","기계","미처리",188,0,0],["본관 남측 외벽 균열","보통",42,1250,1380,"외벽","건축","미처리",188,0,0],["본관 동측 1층 복도 바닥재 들뜸","보통",40,530,590,"내부 마감","건축","미처리",188,0,0],["본관 북측 운동장 스탠드 부식","관찰",37,570,620,"외부 시설","토목","미처리",188,0,0],["별관 서측 2층 스프링클러 배관 부식","관찰",34,920,1020,"기계 · 전기실","소방","미처리",188,0,0],["별관 남측 1층 계단 난간 고정부 풀림","관찰",17,440,480,"계단 · 난간","건축","미처리",188,0,0]]},{"id":"S61","n":"빛가람중","gu":"강남","xy":[288.2,182.8],"yr":1984,"b":[["본관","B","B",1984,4,5530],["별관","A","A",1989,4,1440],["체육관","B","B",1996,2,1010]],"bud":4190,"d":[["체육관 서측 옥상 누수","긴급",70,4640,5130,"옥상","건축","준공",194,0,0],["본관 남측 외벽 균열","보통",68,2510,2770,"외벽","건축","미처리",194,0,0],["체육관 서측 2층 급식실 배기팬 성능 저하","보통",66,780,860,"화장실 · 급식실","기계","착공",194,0,0],["본관 북측 4층 스프링클러 배관 부식","보통",59,1400,1550,"기계 · 전기실","소방","미처리",194,0,0],["본관 서측 옥상 누수","보통",58,5380,5940,"옥상","건축","미처리",194,0,0],["체육관 서측 2층 교실 천장재 처짐","보통",49,920,1020,"내부 마감","건축","미처리",194,0,0],["체육관 동측 2층 기둥 철근 노출","보통",46,4080,4510,"구조체","건축","설계 중",194,0,0],["체육관 동측 1층 창호 개폐 불량","보통",43,620,690,"창호","건축","미처리",194,0,0],["별관 북측 4층 보 균열","관찰",27,1150,1270,"구조체","건축","미처리",194,0,0],["별관 북측 1층 보 균열","관찰",25,2280,2520,"구조체","건축","미처리",194,0,0]]},{"id":"S62","n":"한솔중","gu":"강남","xy":[128.4,13.8],"yr":1978,"b":[["본관","B","B",1978,2,1490],["별관","B","B",1990,2,5530],["체육관","C","C",1978,2,4740]],"bud":3480,"d":[["체육관 남측 지하 주차장 누수","긴급",71,2010,2220,"지하","건축","착공",211,0,0],["체육관 서측 1층 화장실 배관 누수","보통",69,1110,1230,"화장실 · 급식실","기계","미처리",211,0,0],["본관 동측 1층 교실 천장재 처짐","보통",66,610,680,"내부 마감","건축","미처리",211,0,0],["별관 동측 1층 계단 난간 고정부 풀림","보통",56,620,690,"계단 · 난간","건축","미처리",211,0,0],["본관 동측 2층 냉난방기 성능 저하","보통",53,1830,2030,"교실 · 실내","기계","미처리",211,0,0],["체육관 서측 옥상 방수층 들뜸","보통",52,3340,3690,"옥상","건축","미처리",211,0,0],["별관 동측 외벽 마감재 들뜸","보통",43,1080,1200,"외벽","건축","미처리",211,0,0],["체육관 서측 2층 화장실 배관 누수","관찰",27,970,1070,"화장실 · 급식실","기계","미처리",211,0,0],["별관 서측 1층 피난 유도등 점등 불량","관찰",21,150,160,"교실 · 실내","소방","미처리",211,0,0]]},{"id":"S63","n":"송이중","gu":"강남","xy":[113.0,24.3],"yr":1977,"b":[["본관","B","B",1977,2,6870],["별관","B","B",1977,5,1480]],"bud":2730,"d":[["본관 서측 1층 슬래브 처짐","보통",69,3260,3600,"구조체","건축","미처리",199,0,0],["본관 서측 2층 분전반 과열","보통",61,1320,1460,"기계 · 전기실","전기","미처리",199,0,0],["본관 서측 수변전 설비 노후","보통",47,4140,4570,"기계 · 전기실","전기","미처리",199,0,0],["본관 남측 1층 급식실 배기팬 성능 저하","관찰",31,510,560,"화장실 · 급식실","기계","미처리",199,0,0],["본관 남측 2층 기둥 철근 노출","관찰",26,1650,1820,"구조체","건축","미처리",199,0,0]]},{"id":"S64","n":"미리내중","gu":"강남","xy":[220.3,119.9],"yr":2000,"b":[["본관","C","C",2000,3,6240],["별관","C","C",2005,3,4950],["체육관","B","C",2000,2,3280]],"bud":2830,"d":[["별관 서측 1층 화장실 배관 누수","보통",69,840,930,"화장실 · 급식실","기계","미처리",212,0,0],["별관 동측 1층 피난 유도등 점등 불량","보통",62,170,190,"교실 · 실내","소방","미처리",212,0,0],["별관 남측 옥상 방수층 들뜸","보통",47,4170,4610,"옥상","건축","미처리",212,0,0],["별관 남측 3층 분전반 과열","관찰",39,950,1050,"기계 · 전기실","전기","미처리",212,0,0],["체육관 동측 외벽 마감재 들뜸","관찰",31,660,720,"외벽","건축","미처리",212,0,0],["본관 서측 1층 화장실 배관 누수","관찰",26,850,940,"화장실 · 급식실","기계","미처리",212,0,0]]},{"id":"S65","n":"아름중","gu":"강남","xy":[188.1,44.3],"yr":1986,"b":[["본관","C","C",1986,4,2430],["별관","B","B",1998,2,2410],["체육관","B","B",1986,2,4340]],"bud":1380,"d":[["체육관 남측 2층 교실 천장재 처짐","보통",66,710,780,"내부 마감","건축","미처리",173,0,0],["본관 북측 3층 냉난방기 성능 저하","보통",59,2930,3230,"교실 · 실내","기계","미처리",173,0,0],["별관 북측 옥상 방수층 들뜸","보통",57,1570,1740,"옥상","건축","미처리",173,0,0],["체육관 북측 수변전 설비 노후","보통",55,3030,3340,"기계 · 전기실","전기","미처리",173,0,0],["체육관 서측 1층 스프링클러 배관 부식","보통",44,1140,1270,"기계 · 전기실","소방","미처리",173,0,0],["본관 남측 4층 피난 유도등 점등 불량","보통",42,200,220,"교실 · 실내","소방","미처리",173,0,0],["체육관 남측 1층 분전반 과열","보통",42,1230,1360,"기계 · 전기실","전기","미처리",173,0,0],["별관 서측 2층 분전반 과열","관찰",31,860,960,"기계 · 전기실","전기","미처리",173,0,0],["본관 남측 4층 교실 천장재 처짐","관찰",21,320,350,"내부 마감","건축","미처리",173,0,0]]},{"id":"S66","n":"해솔중","gu":"강남","xy":[99.2,58.4],"yr":1994,"b":[["본관","B","B",1994,4,5990],["별관","B","B",1994,5,1280]],"bud":1540,"d":[["본관 동측 옥상 누수","긴급",76,4860,5370,"옥상","건축","미처리",191,1,0],["본관 남측 2층 보 균열","긴급",71,3530,3900,"구조체","건축","계약",191,0,0],["본관 동측 수변전 설비 노후","보통",59,3570,3950,"기계 · 전기실","전기","미처리",191,0,0],["본관 서측 1층 피난 유도등 점등 불량","보통",42,170,190,"교실 · 실내","소방","미처리",191,0,0],["별관 서측 2층 계단 난간 고정부 풀림","보통",42,750,830,"계단 · 난간","건축","미처리",191,0,0],["본관 서측 4층 피난 유도등 점등 불량","보통",41,250,270,"교실 · 실내","소방","미처리",191,1,1],["별관 남측 4층 피난 유도등 점등 불량","보통",41,190,210,"교실 · 실내","소방","미처리",191,0,0],["본관 동측 외벽 균열","관찰",36,760,850,"외벽","건축","미처리",191,0,0],["별관 북측 옥상 누수","관찰",28,2690,2980,"옥상","건축","미처리",191,0,0]]},{"id":"S67","n":"큰솔중","gu":"강남","xy":[206.9,179.6],"yr":1983,"b":[["본관","B","B",1983,4,1580],["별관","B","B",1995,5,6770],["체육관","B","B",1988,2,3090]],"bud":3200,"d":[["본관 북측 3층 스프링클러 배관 부식","긴급",76,1800,1990,"기계 · 전기실","소방","미처리",165,0,0],["체육관 남측 1층 계단 난간 고정부 풀림","보통",68,510,560,"계단 · 난간","건축","설계 중",165,0,0],["별관 동측 외벽 마감재 들뜸","보통",64,1200,1330,"외벽","건축","착공",165,0,0],["체육관 남측 외벽 균열","보통",63,1000,1100,"외벽","건축","설계 중",165,0,0],["본관 남측 3층 스프링클러 배관 부식","보통",54,970,1080,"기계 · 전기실","소방","미처리",165,0,0],["체육관 북측 1층 화장실 배관 누수","보통",47,600,670,"화장실 · 급식실","기계","미처리",165,0,0],["체육관 남측 2층 냉난방기 성능 저하","관찰",37,2640,2920,"교실 · 실내","기계","미처리",165,0,0]]},{"id":"S68","n":"느티중","gu":"강남","xy":[163.1,26.8],"yr":2009,"b":[["본관","C","C",2009,2,4690],["별관","C","C",2009,2,3340]],"bud":3070,"d":[["본관 북측 2층 기둥 철근 노출","긴급",75,2390,2640,"구조체","건축","준공",228,0,0],["본관 동측 지하 주차장 누수","보통",65,1190,1310,"지하","건축","미처리",228,0,0],["본관 동측 1층 분전반 과열","보통",47,630,700,"기계 · 전기실","전기","미처리",228,0,0],["별관 남측 1층 기둥 철근 노출","보통",42,2450,2710,"구조체","건축","미처리",228,0,0],["별관 동측 외벽 균열","관찰",27,630,700,"외벽","건축","미처리",228,0,0]]},{"id":"S69","n":"바다중","gu":"강남","xy":[146.2,140.6],"yr":1997,"b":[["본관","C","C",1997,4,4670],["별관","B","B",2002,4,7080],["체육관","B","B",1997,2,2970]],"bud":4120,"d":[["별관 서측 외벽 균열","보통",69,1900,2090,"외벽","건축","미처리",226,0,0],["체육관 남측 2층 냉난방기 성능 저하","보통",68,6450,7130,"교실 · 실내","기계","미처리",226,1,1],["별관 동측 2층 보 균열","보통",56,1710,1890,"구조체","건축","착공",226,0,0],["별관 서측 3층 급식실 배기팬 성능 저하","보통",52,820,910,"화장실 · 급식실","기계","미처리",226,0,0],["본관 남측 1층 기둥 철근 노출","보통",49,3990,4410,"구조체","건축","미처리",226,0,0],["별관 서측 3층 창호 개폐 불량","보통",41,850,940,"창호","건축","미처리",226,0,0],["본관 남측 수변전 설비 노후","관찰",32,2320,2570,"기계 · 전기실","전기","미처리",226,0,0],["본관 서측 4층 급식실 배기팬 성능 저하","관찰",30,580,640,"화장실 · 급식실","기계","미처리",226,0,0],["별관 서측 운동장 스탠드 부식","관찰",29,900,1000,"외부 시설","토목","미처리",226,0,0]]},{"id":"S70","n":"언덕중","gu":"강남","xy":[167.7,173.2],"yr":1985,"b":[["본관","B","B",1985,4,2140],["별관","B","B",1985,5,3010],["체육관","B","B",1997,2,4060]],"bud":860,"d":[["체육관 서측 옥상 누수","보통",67,3810,4220,"옥상","건축","미처리",159,0,0],["별관 남측 지하 주차장 누수","보통",66,2770,3060,"지하","건축","미처리",159,0,0],["별관 북측 3층 교실 천장재 처짐","보통",65,1000,1100,"내부 마감","건축","미처리",159,0,0],["본관 남측 3층 스프링클러 배관 부식","보통",64,1220,1350,"기계 · 전기실","소방","미처리",159,0,0],["체육관 남측 수변전 설비 노후","보통",61,4490,4960,"기계 · 전기실","전기","미처리",159,0,0],["본관 동측 4층 계단 난간 고정부 풀림","보통",44,350,390,"계단 · 난간","건축","미처리",159,0,0],["본관 북측 4층 슬래브 처짐","보통",43,5440,6020,"구조체","건축","미처리",159,0,0],["체육관 북측 옥상 누수","관찰",38,4090,4520,"옥상","건축","미처리",159,0,0],["별관 서측 4층 보 균열","관찰",29,800,880,"구조체","건축","미처리",159,0,0]]},{"id":"S71","n":"가온중","gu":"서초","xy":[133.0,183.7],"yr":1983,"b":[["본관","C","C",1983,3,6460],["별관","C","C",1995,2,2660],["체육관","C","C",1983,2,6610]],"bud":2480,"d":[["체육관 동측 옥상 방수층 들뜸","긴급",72,3440,3800,"옥상","건축","계약",229,0,0],["체육관 서측 수변전 설비 노후","보통",62,3580,3960,"기계 · 전기실","전기","미처리",229,0,0],["본관 서측 1층 슬래브 처짐","보통",60,6900,7620,"구조체","건축","착공",229,0,0],["체육관 동측 외벽 균열","보통",43,2530,2800,"외벽","건축","미처리",229,0,0],["별관 남측 2층 화장실 배관 누수","보통",43,1030,1140,"화장실 · 급식실","기계","미처리",229,0,0],["체육관 북측 1층 화장실 배관 누수","관찰",27,370,410,"화장실 · 급식실","기계","미처리",229,0,0],["별관 남측 수변전 설비 노후","관찰",26,3170,3500,"기계 · 전기실","전기","미처리",229,0,0],["별관 서측 2층 보 균열","관찰",25,1290,1430,"구조체","건축","미처리",229,0,0]]},{"id":"S72","n":"들꽃중","gu":"서초","xy":[234.4,227.8],"yr":2005,"b":[["본관","B","B",2005,2,2580],["별관","B","B",2017,3,2920],["체육관","C","C",2010,2,4100]],"bud":1760,"d":[["본관 남측 외벽 균열","긴급",78,1160,1280,"외벽","건축","준공",168,0,0],["별관 서측 운동장 스탠드 부식","보통",67,500,550,"외부 시설","토목","미처리",168,0,0],["체육관 동측 1층 창호 개폐 불량","보통",64,420,460,"창호","건축","미처리",168,0,0],["본관 서측 지하 주차장 누수","보통",51,2380,2630,"지하","건축","미처리",168,0,0],["체육관 서측 2층 냉난방기 성능 저하","관찰",37,2410,2660,"교실 · 실내","기계","미처리",168,0,0],["별관 북측 외벽 마감재 들뜸","관찰",33,2230,2460,"외벽","건축","미처리",168,0,0]]},{"id":"S73","n":"누리중","gu":"서초","xy":[243.9,269.9],"yr":2011,"b":[["본관","B","B",2011,2,2530],["별관","B","B",2011,5,6840],["체육관","C","C",2011,2,5620]],"bud":2360,"d":[["본관 서측 2층 계단 난간 고정부 풀림","보통",57,600,670,"계단 · 난간","건축","미처리",185,0,0],["본관 북측 1층 스프링클러 배관 부식","보통",49,1820,2010,"기계 · 전기실","소방","미처리",185,0,0],["체육관 서측 1층 분전반 과열","보통",41,1420,1570,"기계 · 전기실","전기","미처리",185,0,0],["본관 북측 2층 복도 바닥재 들뜸","보통",40,420,470,"내부 마감","건축","준공",185,0,0],["본관 북측 1층 스프링클러 배관 부식","보통",40,1840,2030,"기계 · 전기실","소방","미처리",185,0,0],["본관 남측 1층 교실 천장재 처짐","관찰",35,690,760,"내부 마감","건축","미처리",185,0,0],["본관 동측 운동장 스탠드 부식","관찰",34,710,780,"외부 시설","토목","미처리",185,0,0]]},{"id":"S74","n":"소담중","gu":"서초","xy":[16.4,93.2],"yr":1978,"b":[["본관","B","B",1978,5,5960],["별관","C","C",1978,4,3370],["체육관","B","B",1990,2,2620]],"bud":3120,"d":[["본관 서측 옥상 누수","긴급",87,11310,12500,"옥상","건축","미처리",182,1,0],["본관 북측 3층 보 균열","보통",68,1220,1340,"구조체","건축","미처리",182,0,0],["별관 북측 옥상 누수","보통",64,3770,4170,"옥상","건축","미처리",182,0,0],["별관 북측 3층 창호 개폐 불량","보통",62,830,920,"창호","건축","설계 중",182,0,0],["체육관 남측 1층 교실 천장재 처짐","보통",56,510,560,"내부 마감","건축","미처리",182,0,0],["별관 남측 외벽 균열","보통",54,990,1100,"외벽","건축","미처리",182,0,0],["체육관 동측 수변전 설비 노후","보통",47,3460,3830,"기계 · 전기실","전기","미처리",182,0,0],["체육관 남측 수변전 설비 노후","관찰",32,2910,3220,"기계 · 전기실","전기","미처리",182,0,0],["본관 서측 3층 기둥 철근 노출","관찰",26,2500,2760,"구조체","건축","미처리",182,0,0]]},{"id":"S75","n":"새솔중","gu":"서초","xy":[127.7,158.4],"yr":1979,"b":[["본관","B","A",1979,5,3390],["별관","B","B",1991,4,3360]],"bud":1410,"d":[["본관 북측 2층 복도 바닥재 들뜸","보통",52,370,410,"내부 마감","건축","미처리",205,0,0],["본관 동측 3층 스프링클러 배관 부식","보통",51,1120,1240,"기계 · 전기실","소방","미처리",205,0,0],["본관 남측 옥상 누수","보통",49,4120,4550,"옥상","건축","미처리",205,0,0],["본관 북측 지하 주차장 누수","관찰",35,2200,2440,"지하","건축","미처리",205,0,0],["별관 남측 3층 슬래브 처짐","관찰",29,3740,4140,"구조체","건축","미처리",205,0,0],["별관 북측 수변전 설비 노후","관찰",16,2230,2460,"기계 · 전기실","전기","미처리",205,0,0]]},{"id":"S76","n":"보람고","gu":"서초","xy":[139.5,269.4],"yr":1993,"b":[["본관","C","C",1993,4,1980],["별관","B","B",1993,5,6290],["체육관","C","C",2005,2,2900],["신관","A","A",1993,4,1090]],"bud":2420,"d":[["본관 서측 2층 냉난방기 성능 저하","긴급",88,2810,3110,"교실 · 실내","기계","계약",168,0,0],["별관 서측 수변전 설비 노후","긴급",79,2420,2680,"기계 · 전기실","전기","준공",168,0,0],["본관 남측 3층 스프링클러 배관 부식","긴급",75,860,940,"기계 · 전기실","소방","미처리",168,0,0],["신관 서측 4층 화장실 배관 누수","보통",64,1010,1110,"화장실 · 급식실","기계","미처리",168,0,0],["체육관 서측 외벽 균열","보통",63,1530,1690,"외벽","건축","미처리",168,0,0],["별관 남측 옥상 누수","보통",62,6790,7510,"옥상","건축","미처리",168,0,0],["신관 남측 2층 분전반 과열","보통",58,610,680,"기계 · 전기실","전기","미처리",168,0,0],["신관 남측 2층 기둥 철근 노출","보통",48,3940,4360,"구조체","건축","미처리",168,0,0],["신관 동측 4층 기둥 철근 노출","보통",48,2520,2780,"구조체","건축","미처리",168,0,0],["본관 동측 지하 주차장 누수","보통",47,2810,3110,"지하","건축","미처리",168,0,0],["별관 동측 4층 계단 난간 고정부 풀림","관찰",30,230,260,"계단 · 난간","건축","미처리",168,0,0]]},{"id":"S77","n":"바름고","gu":"서초","xy":[141.3,171.7],"yr":1981,"b":[["본관","B","B",1981,3,6120],["별관","B","B",1993,5,6680],["체육관","A","A",1993,2,5330]],"bud":870,"d":[["별관 북측 1층 냉난방기 성능 저하","긴급",81,1510,1670,"교실 · 실내","기계","착공",219,0,0],["본관 북측 지하 주차장 누수","긴급",75,4190,4640,"지하","건축","미처리",219,1,0],["본관 서측 1층 냉난방기 성능 저하","보통",69,1780,1970,"교실 · 실내","기계","미처리",219,0,0],["별관 남측 1층 스프링클러 배관 부식","보통",60,1570,1740,"기계 · 전기실","소방","미처리",219,0,0],["체육관 서측 2층 기둥 철근 노출","보통",56,1570,1730,"구조체","건축","미처리",219,0,0],["체육관 서측 수변전 설비 노후","보통",52,5420,5990,"기계 · 전기실","전기","미처리",219,0,0],["본관 북측 2층 분전반 과열","관찰",37,790,870,"기계 · 전기실","전기","미처리",219,0,0],["체육관 서측 지하 주차장 누수","관찰",30,1140,1260,"지하","건축","미처리",219,0,0],["체육관 북측 외벽 균열","관찰",24,1880,2070,"외벽","건축","미처리",219,0,0]]},{"id":"S78","n":"아라고","gu":"서초","xy":[77.2,95.9],"yr":1994,"b":[["본관","B","B",1994,3,5170],["별관","B","B",1994,2,6510]],"bud":920,"d":[["별관 남측 2층 보 균열","보통",63,1910,2110,"구조체","건축","미처리",206,0,0],["별관 남측 지하 주차장 누수","보통",56,2820,3120,"지하","건축","미처리",206,0,0],["별관 동측 1층 화장실 배관 누수","보통",53,1200,1330,"화장실 · 급식실","기계","미처리",206,0,0],["본관 서측 2층 냉난방기 성능 저하","보통",43,3210,3550,"교실 · 실내","기계","미처리",206,0,0],["본관 동측 3층 스프링클러 배관 부식","관찰",34,1320,1460,"기계 · 전기실","소방","미처리",206,0,0],["별관 서측 1층 슬래브 처짐","관찰",17,2420,2670,"구조체","건축","미처리",206,0,0]]},{"id":"S79","n":"새뜰고","gu":"서초","xy":[92.1,198.4],"yr":1986,"b":[["본관","B","B",1986,2,2660],["별관","B","B",1998,5,5570],["체육관","C","B",1986,2,6400]],"bud":2430,"d":[["본관 북측 2층 스프링클러 배관 부식","보통",68,1330,1470,"기계 · 전기실","소방","미처리",165,0,0],["체육관 남측 옥상 방수층 들뜸","보통",60,4080,4510,"옥상","건축","미처리",165,0,0],["별관 서측 3층 스프링클러 배관 부식","보통",54,2070,2290,"기계 · 전기실","소방","미처리",165,0,0],["별관 남측 옥상 방수층 들뜸","보통",45,4260,4710,"옥상","건축","미처리",165,0,0],["체육관 북측 2층 창호 개폐 불량","보통",45,570,620,"창호","건축","미처리",165,0,0],["별관 동측 외벽 균열","관찰",19,1900,2100,"외벽","건축","미처리",165,0,0],["체육관 동측 2층 창호 개폐 불량","관찰",18,430,480,"창호","건축","미처리",165,0,0]]},{"id":"S80","n":"구름고","gu":"강남","xy":[185.8,93.7],"yr":2003,"b":[["본관","A","A",2003,5,3190],["별관","B","B",2003,3,2510],["체육관","C","C",2003,2,3660]],"bud":1510,"d":[["별관 서측 외벽 균열","긴급",88,1000,1100,"외벽","건축","미처리",162,0,0],["별관 서측 외벽 균열","긴급",86,2440,2700,"외벽","건축","미처리",162,1,0],["본관 동측 4층 냉난방기 성능 저하","보통",60,3590,3960,"교실 · 실내","기계","미처리",162,0,0],["별관 서측 3층 기둥 철근 노출","보통",59,2290,2540,"구조체","건축","미처리",162,0,0],["체육관 서측 1층 기둥 철근 노출","보통",57,3970,4390,"구조체","건축","미처리",162,0,0],["별관 남측 3층 교실 천장재 처짐","보통",51,590,660,"내부 마감","건축","설계 중",162,0,0],["별관 동측 3층 창호 개폐 불량","보통",47,690,760,"창호","건축","미처리",162,0,0],["본관 남측 3층 창호 개폐 불량","보통",47,490,540,"창호","건축","미처리",162,0,0],["별관 동측 1층 분전반 과열","보통",42,950,1050,"기계 · 전기실","전기","미처리",162,0,0],["별관 서측 1층 계단 난간 고정부 풀림","관찰",31,420,460,"계단 · 난간","건축","미처리",162,0,0],["별관 북측 옥상 방수층 들뜸","관찰",28,1640,1820,"옥상","건축","미처리",162,0,0],["별관 북측 운동장 스탠드 부식","관찰",20,740,820,"외부 시설","토목","미처리",162,0,0]]},{"id":"S81","n":"슬기고","gu":"강남","xy":[267.0,172.9],"yr":2008,"b":[["본관","C","C",2008,3,2350],["별관","B","C",2013,3,5510]],"bud":2690,"d":[["별관 남측 2층 보 균열","긴급",73,3130,3450,"구조체","건축","착공",216,0,0],["별관 북측 2층 교실 천장재 처짐","보통",69,920,1010,"내부 마감","건축","미처리",216,0,0],["별관 북측 1층 급식실 배기팬 성능 저하","보통",66,670,740,"화장실 · 급식실","기계","미처리",216,0,0],["별관 서측 운동장 스탠드 부식","보통",64,720,800,"외부 시설","토목","미처리",216,0,0],["본관 남측 3층 슬래브 처짐","보통",56,4940,5460,"구조체","건축","미처리",216,0,0],["별관 서측 2층 화장실 배관 누수","보통",50,700,780,"화장실 · 급식실","기계","미처리",216,0,0],["별관 서측 외벽 마감재 들뜸","보통",43,2500,2770,"외벽","건축","준공",216,0,0],["본관 동측 3층 분전반 과열","관찰",36,670,740,"기계 · 전기실","전기","미처리",216,0,0],["별관 남측 옥상 누수","관찰",23,4850,5360,"옥상","건축","미처리",216,0,0]]},{"id":"S82","n":"늘봄고","gu":"강남","xy":[177.5,75.3],"yr":1978,"b":[["본관","B","B",1978,4,3770],["별관","B","B",1990,5,3790],["체육관","B","C",1990,2,2380]],"bud":3400,"d":[["체육관 남측 수변전 설비 노후","긴급",77,2590,2860,"기계 · 전기실","전기","준공",158,0,0],["체육관 남측 외벽 균열","보통",63,2070,2290,"외벽","건축","미처리",158,0,0],["별관 북측 2층 화장실 배관 누수","보통",61,410,460,"화장실 · 급식실","기계","미처리",158,0,0],["별관 동측 1층 분전반 과열","보통",51,900,1000,"기계 · 전기실","전기","미처리",158,0,0],["별관 동측 2층 복도 바닥재 들뜸","보통",47,1470,1620,"내부 마감","건축","미처리",158,1,1],["본관 동측 3층 스프링클러 배관 부식","보통",44,1900,2100,"기계 · 전기실","소방","미처리",158,0,0],["본관 남측 1층 급식실 배기팬 성능 저하","관찰",23,490,540,"화장실 · 급식실","기계","미처리",158,0,0]]},{"id":"S83","n":"햇살고","gu":"강남","xy":[178.0,149.1],"yr":1980,"b":[["본관","B","B",1980,2,6920],["별관","C","C",1992,3,1890],["체육관","B","B",1985,2,4470]],"bud":3910,"d":[["체육관 동측 옥상 누수","긴급",71,5700,6300,"옥상","건축","준공",206,0,0],["별관 서측 운동장 스탠드 부식","보통",68,1760,1960,"외부 시설","토목","미처리",206,1,1],["별관 동측 3층 복도 바닥재 들뜸","보통",47,490,540,"내부 마감","건축","미처리",206,0,0],["체육관 서측 1층 기둥 철근 노출","보통",41,1920,2120,"구조체","건축","미처리",206,0,0],["별관 동측 1층 교실 천장재 처짐","관찰",31,610,680,"내부 마감","건축","미처리",206,0,0]]},{"id":"S84","n":"단비고","gu":"강남","xy":[203.0,146.1],"yr":1985,"b":[["본관","B","B",1985,3,7120],["별관","B","B",1997,3,5160],["체육관","B","B",1985,2,6490]],"bud":1910,"d":[["본관 서측 1층 창호 개폐 불량","보통",62,1110,1220,"창호","건축","착공",167,0,0],["체육관 동측 1층 교실 천장재 처짐","보통",61,840,930,"내부 마감","건축","계약",167,0,0],["체육관 서측 1층 기둥 철근 노출","보통",60,2310,2560,"구조체","건축","미처리",167,0,0],["별관 북측 3층 스프링클러 배관 부식","보통",53,1410,1560,"기계 · 전기실","소방","미처리",167,0,0],["본관 동측 3층 계단 난간 고정부 풀림","보통",52,350,390,"계단 · 난간","건축","미처리",167,0,0],["별관 동측 3층 스프링클러 배관 부식","관찰",21,1150,1270,"기계 · 전기실","소방","미처리",167,0,0],["체육관 북측 2층 피난 유도등 점등 불량","관찰",20,90,100,"교실 · 실내","소방","미처리",167,0,0]]},{"id":"S85","n":"별빛고","gu":"강남","xy":[193.0,70.2],"yr":2002,"b":[["본관","C","C",2002,5,2100],["별관","A","A",2014,3,7040],["체육관","A","A",2002,2,4130],["신관","B","B",2002,4,2380]],"bud":3340,"d":[["본관 서측 3층 냉난방기 성능 저하","긴급",71,2230,2460,"교실 · 실내","기계","계약",168,0,0],["별관 북측 3층 창호 개폐 불량","보통",60,820,900,"창호","건축","미처리",168,0,0],["체육관 북측 옥상 방수층 들뜸","보통",57,2230,2460,"옥상","건축","설계 중",168,0,0],["별관 남측 운동장 스탠드 부식","보통",53,1220,1350,"외부 시설","토목","준공",168,0,0],["체육관 북측 2층 보 균열","보통",53,2840,3140,"구조체","건축","미처리",168,0,0],["체육관 동측 2층 스프링클러 배관 부식","관찰",38,540,590,"기계 · 전기실","소방","미처리",168,0,0],["신관 북측 3층 슬래브 처짐","관찰",28,4290,4750,"구조체","건축","미처리",168,0,0]]},{"id":"S86","n":"달빛고","gu":"강남","xy":[151.8,89.1],"yr":2015,"b":[["본관","B","B",2015,3,2920],["별관","B","B",2015,4,4280],["체육관","B","B",2020,2,4950]],"bud":1550,"d":[["별관 남측 1층 스프링클러 배관 부식","긴급",78,1690,1870,"기계 · 전기실","소방","준공",221,0,0],["체육관 서측 옥상 누수","긴급",71,5360,5920,"옥상","건축","계약",221,0,0],["체육관 남측 1층 창호 개폐 불량","보통",69,560,620,"창호","건축","미처리",221,0,0],["본관 서측 2층 보 균열","보통",54,1820,2010,"구조체","건축","미처리",221,0,0],["체육관 서측 외벽 마감재 들뜸","보통",50,2620,2890,"외벽","건축","미처리",221,0,0],["본관 동측 옥상 방수층 들뜸","보통",44,2650,2930,"옥상","건축","미처리",221,0,0],["본관 북측 옥상 방수층 들뜸","보통",43,4190,4630,"옥상","건축","미처리",221,0,0],["본관 남측 외벽 균열","관찰",38,1610,1780,"외벽","건축","미처리",221,0,0],["별관 서측 2층 슬래브 처짐","관찰",18,4520,5000,"구조체","건축","미처리",221,0,0]]},{"id":"S87","n":"자람고","gu":"강남","xy":[145.7,22.3],"yr":2007,"b":[["본관","B","B",2007,2,6870],["별관","C","C",2007,5,1980],["체육관","A","A",2012,2,6620]],"bud":2840,"d":[["별관 서측 2층 냉난방기 성능 저하","긴급",79,3050,3370,"교실 · 실내","기계","착공",221,0,0],["별관 서측 3층 피난 유도등 점등 불량","보통",69,220,250,"교실 · 실내","소방","미처리",221,0,0],["본관 남측 1층 피난 유도등 점등 불량","보통",65,140,160,"교실 · 실내","소방","미처리",221,0,0],["별관 서측 3층 복도 바닥재 들뜸","보통",61,710,790,"내부 마감","건축","미처리",221,0,0],["체육관 서측 외벽 마감재 들뜸","보통",57,2660,2940,"외벽","건축","미처리",221,0,0],["본관 동측 옥상 방수층 들뜸","보통",45,3810,4210,"옥상","건축","미처리",221,0,0],["별관 북측 옥상 누수","보통",43,3330,3680,"옥상","건축","미처리",221,0,0],["별관 동측 1층 복도 바닥재 들뜸","보통",43,570,630,"내부 마감","건축","미처리",221,0,0],["별관 남측 운동장 스탠드 부식","관찰",30,760,840,"외부 시설","토목","미처리",221,0,0],["체육관 동측 외벽 균열","관찰",25,1850,2050,"외벽","건축","미처리",221,0,0]]},{"id":"S88","n":"두레고","gu":"강남","xy":[201.2,93.4],"yr":2011,"b":[["본관","B","B",2011,2,2880],["별관","B","B",2016,3,6950],["체육관","C","C",2011,2,7050],["신관","A","A",2011,3,6620]],"bud":2870,"d":[["체육관 동측 1층 기둥 철근 노출","긴급",82,1500,1650,"구조체","건축","미처리",173,0,0],["본관 남측 옥상 누수","보통",64,4990,5510,"옥상","건축","미처리",173,0,0],["체육관 북측 옥상 누수","보통",50,5880,6500,"옥상","건축","미처리",173,0,0],["신관 동측 1층 기둥 철근 노출","보통",44,4550,5030,"구조체","건축","미처리",173,0,0],["체육관 동측 지하 주차장 누수","관찰",37,900,990,"지하","건축","미처리",173,0,0],["체육관 서측 외벽 마감재 들뜸","관찰",37,910,1010,"외벽","건축","미처리",173,0,0],["신관 북측 2층 보 균열","관찰",18,2070,2290,"구조체","건축","미처리",173,0,0]]},{"id":"S89","n":"다솜고","gu":"강남","xy":[94.5,46.3],"yr":2010,"b":[["본관","B","B",2010,5,5160],["별관","B","B",2010,3,2690],["체육관","B","B",2010,2,2270]],"bud":1650,"d":[["별관 남측 2층 냉난방기 성능 저하","보통",57,3730,4130,"교실 · 실내","기계","미처리",200,0,0],["본관 북측 2층 냉난방기 성능 저하","보통",52,2380,2630,"교실 · 실내","기계","미처리",200,0,0],["본관 서측 4층 복도 바닥재 들뜸","보통",52,1560,1720,"내부 마감","건축","미처리",200,1,1],["별관 동측 3층 창호 개폐 불량","관찰",34,340,380,"창호","건축","미처리",200,0,0],["체육관 서측 운동장 스탠드 부식","관찰",27,910,1000,"외부 시설","토목","미처리",200,0,0]]},{"id":"S90","n":"한빛고","gu":"강남","xy":[123.3,138.3],"yr":2005,"b":[["본관","B","B",2005,2,5480],["별관","B","B",2017,2,4680],["체육관","B","B",2010,2,2820]],"bud":3640,"d":[["본관 북측 2층 슬래브 처짐","긴급",80,3550,3920,"구조체","건축","준공",217,0,0],["별관 동측 외벽 균열","긴급",70,900,990,"외벽","건축","착공",217,0,0],["체육관 남측 1층 기둥 철근 노출","보통",69,2800,3090,"구조체","건축","미처리",217,0,0],["별관 서측 수변전 설비 노후","보통",67,5490,6070,"기계 · 전기실","전기","미처리",217,0,0],["체육관 북측 1층 스프링클러 배관 부식","보통",64,1080,1190,"기계 · 전기실","소방","미처리",217,0,0],["별관 서측 수변전 설비 노후","보통",61,5220,5780,"기계 · 전기실","전기","미처리",217,0,0],["별관 남측 옥상 방수층 들뜸","보통",54,2860,3160,"옥상","건축","미처리",217,0,0],["체육관 남측 2층 보 균열","보통",52,3050,3370,"구조체","건축","미처리",217,0,0],["별관 북측 외벽 마감재 들뜸","보통",44,2760,3050,"외벽","건축","미처리",217,0,0],["체육관 동측 2층 냉난방기 성능 저하","관찰",19,2220,2450,"교실 · 실내","기계","미처리",217,0,0],["본관 서측 외벽 마감재 들뜸","관찰",16,1040,1150,"외벽","건축","미처리",217,0,0]]},{"id":"S91","n":"다온고","gu":"서초","xy":[152.9,296.1],"yr":1978,"b":[["본관","B","B",1978,4,6890],["별관","B","B",1978,2,6710],["체육관","B","A",1978,2,4980]],"bud":3350,"d":[["본관 서측 옥상 누수","긴급",78,8830,9760,"옥상","건축","미처리",202,1,0],["별관 서측 지하 주차장 누수","보통",64,1360,1500,"지하","건축","미처리",202,0,0],["본관 북측 수변전 설비 노후","보통",56,4890,5400,"기계 · 전기실","전기","미처리",202,0,0],["본관 남측 3층 냉난방기 성능 저하","보통",48,2160,2390,"교실 · 실내","기계","미처리",202,0,0],["별관 남측 2층 급식실 배기팬 성능 저하","보통",46,520,570,"화장실 · 급식실","기계","준공",202,0,0],["체육관 서측 지하 주차장 누수","보통",43,3130,3460,"지하","건축","미처리",202,0,0],["별관 북측 2층 보 균열","보통",41,1990,2190,"구조체","건축","미처리",202,0,0],["본관 동측 3층 스프링클러 배관 부식","관찰",37,1310,1450,"기계 · 전기실","소방","미처리",202,0,0],["체육관 서측 1층 냉난방기 성능 저하","관찰",33,2260,2490,"교실 · 실내","기계","미처리",202,0,0],["별관 남측 지하 주차장 누수","관찰",25,1790,1980,"지하","건축","미처리",202,0,0]]},{"id":"S92","n":"온새고","gu":"서초","xy":[217.1,282.4],"yr":2003,"b":[["본관","C","B",2003,3,3450],["별관","B","B",2003,3,5070],["체육관","B","B",2003,2,1180]],"bud":1120,"d":[["본관 서측 운동장 스탠드 부식","보통",62,1180,1310,"외부 시설","토목","미처리",215,0,0],["체육관 남측 2층 슬래브 처짐","보통",56,6540,7230,"구조체","건축","준공",215,0,0],["본관 남측 운동장 스탠드 부식","보통",53,1160,1280,"외부 시설","토목","설계 중",215,0,0],["체육관 북측 1층 분전반 과열","보통",53,630,700,"기계 · 전기실","전기","미처리",215,0,0],["별관 서측 3층 보 균열","보통",44,2910,3220,"구조체","건축","미처리",215,0,0],["별관 서측 지하 주차장 누수","보통",43,1410,1560,"지하","건축","미처리",215,0,0],["체육관 동측 1층 슬래브 처짐","관찰",33,4410,4870,"구조체","건축","미처리",215,0,0],["본관 북측 수변전 설비 노후","관찰",17,2950,3260,"기계 · 전기실","전기","미처리",215,0,0]]},{"id":"S93","n":"나눔고","gu":"서초","xy":[196.6,289.9],"yr":2001,"b":[["본관","B","B",2001,4,1600],["별관","B","B",2013,3,2410],["체육관","B","B",2001,2,1000]],"bud":2810,"d":[["본관 남측 2층 급식실 배기팬 성능 저하","보통",68,580,640,"화장실 · 급식실","기계","미처리",204,0,0],["본관 동측 2층 분전반 과열","보통",52,1480,1630,"기계 · 전기실","전기","미처리",204,0,0],["체육관 서측 2층 피난 유도등 점등 불량","보통",49,220,240,"교실 · 실내","소방","미처리",204,0,0],["체육관 서측 2층 기둥 철근 노출","보통",45,2700,2990,"구조체","건축","미처리",204,0,0],["본관 북측 4층 창호 개폐 불량","관찰",37,240,270,"창호","건축","미처리",204,0,0],["별관 동측 1층 기둥 철근 노출","관찰",35,3070,3390,"구조체","건축","미처리",204,0,0]]},{"id":"S94","n":"샘터고","gu":"서초","xy":[81.5,174.7],"yr":2002,"b":[["본관","B","B",2002,2,3380],["별관","C","C",2002,2,4840],["체육관","C","C",2007,2,6760]],"bud":1320,"d":[["별관 동측 외벽 균열","긴급",80,2490,2750,"외벽","건축","계약",167,0,0],["별관 동측 수변전 설비 노후","긴급",77,4560,5040,"기계 · 전기실","전기","준공",167,0,0],["본관 서측 2층 냉난방기 성능 저하","긴급",75,2590,2870,"교실 · 실내","기계","준공",167,0,0],["체육관 동측 1층 교실 천장재 처짐","보통",66,1120,1240,"내부 마감","건축","착공",167,0,0],["본관 동측 옥상 방수층 들뜸","보통",64,1850,2050,"옥상","건축","미처리",167,0,0],["본관 북측 2층 창호 개폐 불량","보통",54,1520,1700,"창호","건축","미처리",167,1,1],["별관 남측 1층 교실 천장재 처짐","보통",47,530,580,"내부 마감","건축","미처리",167,0,0],["본관 서측 1층 복도 바닥재 들뜸","보통",46,670,740,"내부 마감","건축","미처리",167,0,0],["별관 남측 1층 피난 유도등 점등 불량","관찰",32,110,120,"교실 · 실내","소방","미처리",167,0,0],["본관 서측 1층 창호 개폐 불량","관찰",19,320,360,"창호","건축","미처리",167,0,0]]}]};
+/* ================= 교육지원청 (관리자) ================= */
+const OFFICE = '강남 · 서초 교육지원청';
+const AS = AD.S;
+// d: [title, band, score, lo, hi, cat, trade, state, days, 지원요청, 편의개선]
+AS.forEach(s => {
+  s.open = s.d.filter(d => d[1] === '긴급' && d[7] === '미처리');
+  const un = s.d.filter(d => d[7] === '미처리'); s.max = Math.max(...(un.length ? un : s.d).map(d => d[2]));
+  s.dg = s.b.some(b => b[1] === 'D');
+  s.col = s.open.length ? '긴급' : s.d.some(d => d[1] === '보통' && d[7] === '미처리') ? '보통' : '관찰';
+  s.d.forEach((d, k) => { d.sid = s.id; d.k = k; d.req = !!d[9]; d.doc = s.id === 'S00' || (d[9] && d[1] === '긴급' && (k + s.id.charCodeAt(2)) % 3 !== 0); });
+  s.need = s.d.filter(d => d.req); s.self = s.open.filter(d => !d.req);
+});
+const sById = id => AS.find(s => s.id === id);
+const ALLD = AS.flatMap(s => s.d);
+const URG = ALLD.filter(d => d[1] === '긴급'), OPEN = URG.filter(d => d[7] === '미처리');
+const NEED = ALLD.filter(d => d.req).sort((a, b) => b[2] - a[2] || b[8] - a[8]);
+const SELF = AS.flatMap(s => s.self);
+const NEEDSUM = SUM(NEED.map(d => d[4]));
+const BLDN = SUM(AS.map(s => s.b.length)), DN = AS.reduce((n, s) => n + s.b.filter(b => b[1] === 'D').length, 0);
+const GI = {A:0, B:1, C:2, D:3, E:4};
+const TALL = AS.flatMap(s => s.b.filter(b => b[1] !== b[2]).map(b => ({s, b, df:GI[b[1]] - GI[b[2]]})));
+const TREND = TALL.filter(t => Math.abs(t.df) >= 2);
+const JST = ['설계 중', '계약', '착공', '준공'];
+const JOBS = ALLD.filter(d => JST.includes(d[7]));
+const POOL = 100000, PLAN = 1000000;
+const A = {q:'', f:'전체', sort:'score', jf:'전체', fixed:false, tf:'전체', why:new Map(), view:'def'};
+let CUT = null;
+const REC = (() => { let used = 0, stop = false; const ok = new Set(); for (const d of NEED){ if (!stop && used + d[4] <= POOL){ used += d[4]; ok.add(d); CUT = d; } else { stop = true; if (used + d[4] <= POOL){ used += d[4]; ok.add(d); d.fil = true; } } } return ok; })();
+A.sel = new Set(REC);
+const sch = d => sById(d.sid);
+const aCard = (k, v, sub, col, act) => `<button class="card" style="text-align:left;padding:14px" onclick="${act}"><div class="muted" style="font-weight:700">${k}</div><div style="font-size:26px;font-weight:800;margin-top:4px;letter-spacing:-.5px;color:${col || 'var(--ink)'}">${v}</div><div class="muted" style="margin-top:2px">${sub}</div></button>`;
+function alloc(){ const ok = A.sel, used = SUM([...ok].map(d => d[4])); return {ok, used, left:POOL - used, def:NEED.filter(d => !ok.has(d))}; }
+function map(h){
+  const pins = AS.map(s => `<g onclick="pinSheet('${s.id}')" style="cursor:pointer"><circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="11" fill="transparent"/>${s.dg ? `<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="8" fill="none" stroke="var(--navy)" stroke-width="1.6"/>` : ''}<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${s.col === '긴급' ? 5 : 4}" fill="${BCOL[s.col]}" stroke="#fff" stroke-width="1.2"/></g>`).join('');
+  return `<svg viewBox="0 0 ${AD.W} ${AD.H}" style="width:100%;height:${h || 'auto'};display:block" role="img" aria-label="관할 학교 지도">
+   ${Object.entries(AD.paths).map(([g, p]) => `<path d="${p}" fill="#EEF2F7" stroke="#fff" stroke-width="2"/>`).join('')}
+   ${pins}<g font-size="14.5" font-weight="800" fill="#5E6B7E" stroke="#fff" stroke-width="3.5" paint-order="stroke" text-anchor="middle" style="pointer-events:none"><text x="${AD.lab.서초[0] - 30}" y="${AD.lab.서초[1] + 40}">서초구</text><text x="${AD.lab.강남[0] + 22}" y="${AD.lab.강남[1] - 46}">강남구</text></g></svg>`;
+}
+window.pinSheet = id => {
+  const s = sById(id);
+  openSheet(head(esc(s.n)) + `<div class="muted">${s.gu}구 · ${s.b.length}동 · ${s.yr}년 준공</div>
+   <div class="kv" style="margin-top:12px"><div><div class="k">미처리 긴급</div><div class="v" style="color:${s.open.length ? 'var(--org)' : 'var(--ink)'}">${s.open.length}건</div></div><div><div class="k">최고 시급도</div><div class="v">${s.max}</div></div><div><div class="k">최저 등급</div><div class="v" ${s.dg ? 'style="color:var(--org)"' : ''}>${s.b.map(b => b[1]).sort().pop()}</div></div></div>
+   ${s.open[0] ? `<div class="card" style="margin-top:12px;background:var(--org2)"><span class="muted" style="color:#9A3E10">가장 급한 결함</span><b style="display:block;color:#9A3E10">${esc(s.open[0][0])}</b></div>` : ''}
+   <button class="btn b-pri" style="margin-top:14px" onclick="closeAll();go('asch-${s.id}')">학교 상세</button>`);
+};
+
+/* 홈 */
+function ahome(){
+  const al = alloc(), pdone = URG.filter(d => d[7] !== '미처리').length;
+  const top = OPEN.slice().sort((a, b) => b[8] - a[8] || b[2] - a[2]).slice(0, 4);
+  const sorted = [...URG].sort((a, b) => b[2] - a[2]), top20 = sorted.slice(0, Math.floor(sorted.length * .2)), pct = (a, b) => Math.floor(a / b * 100);
+  const spent = PLAN - POOL;
+  const perf = [['예산 집행률', Math.round(spent / PLAN * 100), `편성 ${won(PLAN)} · 집행 ${won(spent)}`], ['긴급 결함 처리율', pct(pdone, URG.length), `${URG.length}건 중 ${pdone}건 조치`], ['시급도 상위 20% 처리율', pct(top20.filter(d => d[7] !== '미처리').length, top20.length), `${top20.length}건 중 ${top20.filter(d => d[7] !== '미처리').length}건 조치`]];
+  const defSum = SUM(al.def.map(d => d[4]));
+  return `<div class="pad">
+   <div class="row"><span class="logo" style="font-size:22px">facta<i>.</i></span><span style="margin-left:auto;margin-right:4px;font-size:13px;font-weight:700;color:var(--sub)">${OFFICE}</span>
+    <button class="ib" onclick="anoti()" aria-label="알림" style="position:relative;margin-right:-10px">${ic('bell')}<span style="position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--blue)"></span></button>
+    <button class="ib" onclick="amenu()" aria-label="메뉴">${ic('menu')}</button></div>
+   <div class="h1" style="margin-top:6px">관할 시설 안전 현황</div>
+   <div class="stg">
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+    ${aCard('관할', `<span data-cu="${AS.length}">0</span>교`, `시설물 ${BLDN}동`, '', "A.f='전체';A.view='fac';goB('asch')")}
+    ${aCard('긴급 결함', `미처리 <span data-cu="${OPEN.length}">0</span>건`, `올해 조치 ${URG.length - OPEN.length}건 별도`, 'var(--org)', "A.f='긴급 결함';A.view='def';goB('asch')")}
+    ${aCard('D · E등급 시설물', `<span data-cu="${DN}">0</span>동`, `D ${DN}동 · E 0동`, '', "A.f='D등급';A.view='fac';goB('asch')")}
+    ${aCard('지원청 잔여 예산', won(POOL), `요청 ${won(NEEDSUM)}`, 'var(--blue)', "goB('abud')")}
+   </div>
+   <div class="card" style="margin-top:12px;padding:14px 12px">
+    <div class="dh" style="padding:0 4px">관할 지도</div>
+    <div style="margin-top:8px">${map()}</div>
+    <div class="row" style="gap:12px;justify-content:center;font-size:12.5px;font-weight:700;color:var(--sub)">${BANDS.map(b => `<span class="row" style="gap:5px"><i style="width:9px;height:9px;border-radius:50%;background:${BCOL[b]}"></i>${b === '관찰' ? '양호' : b}</span>`).join('')}<span class="row" style="gap:5px"><i style="width:11px;height:11px;border-radius:50%;border:1.6px solid var(--navy)"></i>D등급</span></div>
+   </div>
+   <div class="card" style="margin-top:12px">
+    <div class="dh">올해 성과</div>
+    ${perf.map(([k, v, s]) => { const c = v >= 70 ? 'var(--ok)' : v >= 50 ? 'var(--blue)' : 'var(--org)'; return `<div style="margin-top:14px"><div class="row"><span style="flex:1;font-weight:700;font-size:14.5px">${k}</span><b style="color:${c}">${v}%</b></div><div style="height:8px;border-radius:4px;background:#EEF1F5;overflow:hidden;margin-top:6px"><div style="height:100%;width:0;background:${c};border-radius:4px;transition:width .8s var(--ease)" data-w="${v}"></div></div><div class="muted" style="margin-top:4px">${s}</div></div>`; }).join('')}
+   </div>
+   <div class="card" style="margin-top:12px">
+    <div class="dh">보수 · 보강 예산<button class="more" onclick="goB('abud')">예산 집행 ${ic('right')}</button></div>
+    <div class="muted" style="margin-top:4px">학교 지원 요청 ${NEED.length}건 · <b style="color:var(--ink)">${won(NEEDSUM)}</b> 중 잔여 ${won(POOL)} 배분</div>
+    <div style="display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:12px;gap:2px;background:#EEF1F5"><div style="height:100%;width:0;background:var(--blue);transition:width .8s var(--ease)" data-w="${al.used / NEEDSUM * 100}"></div><div style="flex:1;background:repeating-linear-gradient(135deg,#FCE3D6 0 6px,#FFF1EA 6px 12px)"></div></div>
+    <div class="row" style="margin-top:10px;align-items:flex-start">
+     <div><div class="row" style="gap:6px;font-size:13px;font-weight:700;color:var(--sub)"><i style="width:9px;height:9px;border-radius:3px;background:var(--blue)"></i>올해 처리 ${A.fixed ? '확정' : '추천'}</div><div style="font-size:20px;font-weight:800;margin-top:2px">${al.ok.size}건</div><div class="muted">${won(al.used)}</div></div>
+     <div style="margin-left:auto;text-align:right"><div class="row" style="gap:6px;font-size:13px;font-weight:700;color:var(--sub);justify-content:flex-end"><i style="width:9px;height:9px;border-radius:3px;background:#FCE3D6"></i>2027 이연 결함</div><div style="font-size:20px;font-weight:800;margin-top:2px;color:var(--org)">${al.def.length}건</div><div class="muted">${won(defSum)}</div></div></div>
+   </div>
+   <div class="card" style="margin-top:12px">
+    <div class="dh">진행 중 공사<button class="more" onclick="goB('ajob')">전체 ${ic('right')}</button></div>
+    <div class="kv" style="grid-template-columns:repeat(4,1fr)">${JST.map(t => `<button style="background:var(--bg);border-radius:14px;padding:10px 8px;text-align:left;${t === '준공' ? 'opacity:.55' : ''}" onclick="A.jf='${t}';goB('ajob')"><div class="k" style="font-size:11.5px">${t === '준공' ? '올해 준공' : t}</div><div class="v">${JOBS.filter(d => d[7] === t).length}</div></button>`).join('')}</div>
+   </div>
+   <div class="card" style="margin-top:12px">
+    <div class="dh">조치 지연 긴급 결함<button class="more" onclick="A.f='긴급 결함';A.view='def';goB('asch')">전체 ${ic('right')}</button></div>
+    <div style="margin-top:6px">${top.map(d => `<button class="bldg" style="width:100%;text-align:left" onclick="defSheet('${d.sid}',${d.k})"><span style="flex:1"><b style="font-size:14.5px">${esc(d[0])}</b><div class="muted">${esc(sch(d).n)} · 시급도 ${d[2]}</div></span><span style="font-weight:800;color:var(--org);white-space:nowrap">${d[8]}일</span></button>`).join('')}</div>
+    <div class="muted" style="margin-top:6px">2026 상반기 정기안전점검 후 경과일</div>
+   </div>
+   <button class="card row" style="width:100%;margin-top:12px;text-align:left;gap:12px" onclick="go('am-collect')"><span style="flex:1"><b>2026 하반기 보고서 취합</b><div class="muted">88 / 95교 접수 · 검수 중</div></span><span style="color:var(--gray)">${ic('right')}</span></button>
+   <button class="card row" style="width:100%;margin-top:12px;text-align:left;gap:12px" onclick="go('am-trend')"><span class="q" style="width:44px;height:44px;border-radius:14px;background:var(--blue2);color:var(--blue);display:flex;align-items:center;justify-content:center">${ic('track')}</span>
+    <span style="flex:1"><b>시설물별 안전등급 변화 추이</b></span><span style="color:var(--gray)">${ic('right')}</span></button>
+   <div class="demo">시연용 가상 데이터 · 학교명은 모두 가상입니다</div></div></div>`;
+}
+window.anoti = () => {
+  const g = sById('S00'), gd = g.d[0], tr = TREND[0], dn = JOBS.find(d => d[7] === '준공' && d[1] === '긴급');
+  const N = [
+   ['방금', '예산 신청', `${g.n} · ${gd[0]}`, '서명된 설계서와 함께 긴급 보수 · 보강 예산을 신청했습니다', "closeAll();A.f='전체';goB('abud')", true],
+   ['2시간 전', '안전등급 변화', `${tr.s.n} ${tr.b[0]} ${tr.b[2]} → ${tr.b[1]}`, '반기 내 2단계 변화로 현장 실사 대상입니다', "closeAll();go('am-trend')", true],
+   ['오늘', '예산 집행', '올해 보수 · 보강 예산 집행 마감 D-24', `잔여 ${won(POOL)} · 학교 지원 요청 ${NEED.length}건 검토가 필요합니다`, "closeAll();goB('abud')", true],
+   ['어제', '준공 보고', `${sch(dn).n} · ${dn[0]}`, '준공 사진과 서류가 등록되었습니다', `closeAll();defSheet('${dn.sid}',${dn.k})`, false],
+   ['12.04', '보고서 제출', '2026 하반기 정기안전점검 보고서 3교 추가 접수', '88 / 95교 접수 · facta. 검수 중', "closeAll();go('am-collect')", false]];
+  openSheet(head('알림') + N.map(([t, c, h, d, act, nw]) => `<button class="mi" style="align-items:flex-start" onclick="${act}"><span style="width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none;background:${nw ? 'var(--blue)' : 'transparent'}"></span><span style="flex:1"><span class="row" style="gap:6px"><span class="tag t-sc" style="height:22px">${c}</span><span class="muted" style="margin-left:auto">${t}</span></span><b style="display:block;margin-top:6px;font-size:14.5px">${esc(h)}</b><div class="muted" style="margin-top:2px">${esc(d)}</div></span></button>`).join(''));
+};
+window.amenu = () => {
+  const M = [['switch', 'track', '업무 전환', '교육지원청 ↔ 학교'], ['am-trend', 'track', '시설물별 안전등급 변화 추이', '반기 내 2단계 변화 · 현장 실사'], ['am-collect', 'doc', '보고서 취합 현황', '정기안전점검 보고서 접수 · 검수'], ['am-law', 'law', '관련 법령', '쉬운 말 요약 · 개정 알림'], ['am-edu', 'edu', '담당자 특강 운영', '관할 학교 신청 현황']];
+  openSheet(head('메뉴') + `<div class="card row" style="margin-top:8px;gap:12px;background:var(--bg)"><div style="width:44px;height:44px;border-radius:14px;background:var(--blue2);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">지원청</div><div><b>${OFFICE}</b><div class="muted">시설 담당 · facta.test</div></div></div>
+   <div style="margin-top:8px">${M.map(([h, i, t, d]) => `<button class="mi" onclick="closeAll();${h === 'switch' ? 'switchRole()' : `go('${h}')`}"><span class="q">${ic(i)}</span><span style="flex:1"><b>${t}</b><div class="muted">${d}</div></span><span style="color:var(--gray)">${ic('right')}</span></button>`).join('')}
+   <div class="mi" style="opacity:.5"><span class="q">${ic('home')}</span><span style="flex:1"><b>서울 전체 보기</b><div class="muted">다음 단계 공개</div></span></div>
+   <button class="mi" onclick="closeAll();logout()"><span class="q">${ic('out')}</span><b style="flex:1">로그아웃</b></button></div>`);
+};
+window.defSheet = (sid, k) => {
+  const s = sById(sid), d = s.d[k];
+  openSheet(head('결함 상세') + `<div class="row" style="gap:6px">${pill(d[1])}<span class="tag t-sc">시급도 ${d[2]}</span>${d.req ? '<span class="tag" style="background:var(--blue2);color:var(--blue)">지원 요청</span>' : ''}${d.doc ? '<span class="tag" style="background:var(--blue2);color:var(--blue)">서명된 설계서</span>' : ''}</div>
+   <div style="font-size:18px;font-weight:800;margin-top:10px">${esc(d[0])}</div><div class="muted" style="margin-top:2px">${esc(s.n)} · ${esc(d[5])} · ${esc(d[6])}</div>
+   <div class="card" style="margin-top:14px;padding:6px 16px">${[['공사비', `${won(d[3])}~${won(d[4])}`], ['상태', d[7]], ['경과', `2026 상반기 점검 후 ${d[8]}일`], ['학교 잔액', won(s.bud)]].map(([a, b], n) => `<div class="row" style="padding:11px 0;${n < 3 ? 'border-bottom:1px solid var(--line);' : ''}font-size:14.5px"><span style="width:70px;color:var(--gray);font-weight:700">${a}</span><span style="flex:1;font-weight:700">${b}</span></div>`).join('')}</div>
+   ${s.id === 'S00' && k === 0 ? '<div class="card" style="margin-top:10px;background:var(--org2);font-size:14px;font-weight:600;color:#9A3E10">2024.3 부분 보수 후 재발한 결함입니다</div>' : ''}
+   <button class="btn b-pri" style="margin-top:14px" onclick="closeAll();go('asch-${s.id}')">${esc(s.n)} 상세</button>`);
+};
+
+/* 학교 */
+function aschool(){
+  const q = A.q.trim(), fac = A.view === 'fac';
+  let L = AS.filter(s => A.f === '전체' || (A.f === '긴급 결함' && s.open.length) || (A.f === 'D등급' && s.dg) || s.gu === A.f.slice(0, 2));
+  if (q) L = L.filter(s => s.n.includes(q));
+  const worst = s => Math.max(...s.b.map(b => GI[b[1]]));
+  L = [...L].sort(fac ? (a, b) => worst(b) - worst(a) || a.yr - b.yr : A.sort === 'need' ? (a, b) => SUM(b.need.map(d => d[4])) - SUM(a.need.map(d => d[4])) : (a, b) => b.open.length - a.open.length || b.max - a.max);
+  const gc = g => g === 'D' || g === 'E' ? 'background:var(--org);color:#fff' : g === 'C' ? 'background:#FFF6E0;color:#B7791F' : g === 'A' ? 'background:var(--ok2);color:var(--ok)' : 'background:#EEF1F5;color:var(--ink)';
+  const facRow = s => `<button class="card" style="width:100%;text-align:left;margin-bottom:10px;padding:14px 16px" onclick="go('asch-${s.id}')">
+     <div class="row"><b style="font-size:16px;flex:1">${hl(s.n, q)}</b><span class="muted">${s.gu}구 · ${s.yr}년 준공</span></div>
+     <div class="muted" style="margin-top:2px">시설물 ${s.b.length}동 · ${com(SUM(s.b.map(b => b[5])))}㎡</div>
+     <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">${s.b.map(b => `<span class="tag" style="${gc(b[1])};height:26px">${b[0]} ${b[1]}</span>`).join('')}</div></button>`;
+  const defRow = s => { const nd = SUM(s.need.map(d => d[4])); return `<button class="it ${s.col}" onclick="go('asch-${s.id}')"><div class="row"><span class="tt" style="flex:1">${hl(s.n, q)}</span><span class="muted">${s.gu}구 · ${s.b.length}동</span></div>
+     <div class="ft">${s.open.length ? `<span class="pill p-긴급"><span class="dot"></span>긴급 ${s.open.length}</span>` : pill(s.col)}<span class="tag t-sc">최고 시급도 ${s.max}</span>${s.dg ? '<span class="tag" style="background:var(--navy);color:#fff">D등급</span>' : ''}${nd ? `<span class="am">지원 ${won(nd)}</span>` : ''}</div></button>`; };
+  const title = fac ? '관할 학교 시설 현황' : '관할 학교 결함 현황';
+  return `${S.back ? `<div class="bar"><button class="ib" onclick="history.back()" aria-label="뒤로">${ic('back')}</button><span class="t">${title}</span></div><div class="pad" style="padding-top:4px">` : `<div class="pad"><div class="h1">관할 학교</div>`}
+   <div style="margin-top:${S.back ? 4 : 14}px">${seg(A.view, [['fac', '시설 현황'], ['def', '결함 현황']], 'A.view')}</div>
+   <div class="tw" style="margin-top:12px"><span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gray)">${ic('search')}</span>
+    <input class="inp" style="padding-left:44px" placeholder="학교 이름 검색" value="${esc(A.q)}" oninput="A.q=this.value;clearTimeout(window._aq);window._aq=setTimeout(()=>{paint();const i=document.querySelector('#scr input');i.focus();i.setSelectionRange(99,99)},250)" autocomplete="off"></div>
+   <div class="chips" style="margin-top:12px">${['전체', 'D등급', '긴급 결함', '강남구', '서초구'].map(f => `<button class="chip${A.f === f ? ' on' : ''}" onclick="A.f='${f}';paint()">${f}</button>`).join('')}</div>
+   <div class="row" style="margin:8px 0 6px;min-height:44px"><span class="muted" style="flex:1;padding-left:2px">${fac ? `안전등급 낮은 순 · 오래된 순 · ${L.length}교 · ${SUM(L.map(s => s.b.length))}동` : `${A.sort === 'need' ? '지원 필요 금액순' : '미처리 긴급 · 시급도순'} · ${L.length}교`}</span>${fac ? '' : `<button class="ib" style="background:#fff" onclick="A.sort=A.sort==='need'?'score':'need';paint()" aria-label="정렬">${ic('sort')}</button>`}</div>
+   <div class="stg">${L.map(fac ? facRow : defRow).join('') || '<div class="card" style="text-align:center;color:var(--sub)">검색 결과가 없습니다</div>'}</div></div>`;
+}
+function aschDetail(id){
+  const s = sById(id); if (!s) return aschool();
+  const nd = SUM(s.need.map(d => d[4]));
+  return sub(esc(s.n), `<div class="muted">${s.gu}구 · ${s.yr}년 준공 · 건물 ${s.b.length}동</div>
+   <div class="kv"><div style="background:#fff"><div class="k">미처리 긴급</div><div class="v" style="color:${s.open.length ? 'var(--org)' : 'var(--ink)'}">${s.open.length}건</div></div><div style="background:#fff"><div class="k">학교 잔액</div><div class="v">${won(s.bud)}</div></div><div style="background:#fff"><div class="k">지원 필요</div><div class="v" style="color:var(--blue)">${nd ? won(nd) : '없음'}</div></div></div>
+   <div class="sect"><div class="lb">건물 안전등급</div><div class="card" style="padding:4px 16px">${s.b.map(([n, g, p, y, f, a], k) => { const jump = Math.abs(GI[g] - GI[p]) >= 2; return `<div class="row" style="padding:12px 0;${k < s.b.length - 1 ? 'border-bottom:1px solid var(--line);' : ''}gap:12px"><span class="nm" style="width:46px;height:46px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">${n}</span>
+     <span style="flex:1"><b style="font-size:14.5px">지상 ${f}층 · ${com(a)}㎡</b><div class="muted">${y}년 준공</div></span><span style="text-align:right"><span style="font-size:20px;font-weight:800;color:${g === 'D' ? 'var(--org)' : 'var(--ink)'}">${g}</span><div class="muted" style="${jump ? 'color:var(--blue);font-weight:800' : ''}">직전 ${p}${jump ? ' · 검토' : ''}</div></span></div>`; }).join('')}</div></div>
+   <div class="sect"><div class="lb">결함 ${s.d.length}개소 · 시급도순</div><div class="stg">${s.d.map((d, k) => `<button class="it ${d[1]}" onclick="defSheet('${s.id}',${k})"><div class="tt" style="font-size:15.5px">${esc(d[0])}</div><div class="mt">${esc(d[5])} · ${esc(d[6])}</div>
+     <div class="ft">${pill(d[1])}<span class="tag t-sc">시급도 ${d[2]}</span>${d[7] !== '미처리' ? `<span class="tag" style="background:var(--blue2);color:var(--blue)">${d[7]}</span>` : ''}<span class="am">${won(d[3])}~${won(d[4])}</span></div></button>`).join('')}</div></div>`);
+}
+
+/* 예산 집행 */
+const adjusted = () => NEED.filter(d => A.sel.has(d) !== REC.has(d));
+function abud(){
+  const al = alloc(), over = al.used > POOL, adj = adjusted(), step = A.fixed ? 3 : adj.length ? 2 : 1;
+  const nu = NEED.filter(d => d[1] === '긴급'), nb = NEED.filter(d => d[1] !== '긴급');
+  const lastRec = NEED.indexOf(CUT);
+  return `${S.back ? `<div class="bar"><button class="ib" onclick="history.back()" aria-label="뒤로">${ic('back')}</button><span class="t">예산 집행</span></div><div class="pad" style="padding-top:4px">` : '<div class="pad"><div class="h1">예산 집행</div>'}
+   <div class="card" style="margin-top:${S.back ? 4 : 14}px">
+    <div class="dh">올해 보수 · 보강 예산</div>
+    <div style="display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:12px;gap:2px"><div style="flex:${PLAN - POOL};background:#9DB6E8"></div><div style="flex:${POOL};background:var(--blue)"></div></div>
+    <div class="row" style="margin-top:10px;font-size:13.5px"><span class="muted" style="flex:1">편성 <b style="color:var(--ink)">${won(PLAN)}</b> · 집행 <b style="color:var(--ink)">${won(PLAN - POOL)}</b></span><span style="font-weight:800;color:var(--blue)">잔여 ${won(POOL)}</span></div>
+   </div>
+   <div class="card" style="margin-top:12px">
+    <div class="dh">학교 지원 요청<span class="tag" style="margin-left:auto;background:var(--org2);color:var(--org)">잔여보다 ${won(NEEDSUM - POOL)} 많음</span></div>
+    <div class="row" style="align-items:flex-end;gap:6px;margin-top:8px"><span class="big" style="font-size:28px">${NEED.length}건</span><span style="font-size:18px;font-weight:800;margin-bottom:3px;margin-left:4px">${won(NEEDSUM)}</span></div>
+    <div class="row" style="gap:8px;margin-top:12px">
+     <div style="flex:1;padding:10px 12px;border-radius:12px;background:var(--org2)"><div style="font-size:12.5px;font-weight:700;color:#9A3E10">긴급</div><b>${nu.length}건 · ${won(SUM(nu.map(d => d[4])))}</b></div>
+     <div style="flex:1;padding:10px 12px;border-radius:12px;background:var(--blue2)"><div style="font-size:12.5px;font-weight:700;color:var(--blue)">보통 · 편의 개선</div><b>${nb.length}건 · ${won(SUM(nb.map(d => d[4])))}</b></div></div>
+    <div class="muted" style="margin-top:8px">학교 기배분 예산으로 처리하는 긴급 ${SELF.length}건은 제외 · 상한 기준</div>
+   </div>
+   <div class="row" style="margin-top:16px;gap:6px">${['facta. 추천', '담당자 조정', '확정 · 근거 기록'].map((t, k) => `<div style="flex:1;text-align:center;padding:9px 4px;border-radius:12px;font-size:12.5px;font-weight:800;background:${k + 1 === step ? 'var(--navy)' : k + 1 < step ? 'var(--blue2)' : '#fff'};color:${k + 1 === step ? '#fff' : k + 1 < step ? 'var(--blue)' : 'var(--gray)'}">${k + 1 < step ? '✓ ' : (k + 1) + ' '}${t}</div>`).join('')}</div>
+   <div class="row" style="margin:16px 2px 8px"><b style="flex:1">요청 목록 · 시급도순</b>${adj.length ? `<button style="font-size:13px;font-weight:800;color:var(--blue)" onclick="A.sel=new Set(REC);A.why.clear();A.fixed=false;paint();toast('추천안으로 되돌렸어요')">추천안으로 되돌리기</button>` : '<span class="muted">체크 = 배분</span>'}</div>
+   <div>${NEED.map((d, k) => reqRow(d) + (k === lastRec ? `<div class="row" style="gap:8px;margin:4px 2px 12px;color:var(--blue);font-size:12.5px;font-weight:800"><span style="flex:1;height:0;border-top:2px dashed #B9CCF5"></span>시급도 순 배분선 · 아래는 남은 금액에 맞춘 추천<span style="flex:1;height:0;border-top:2px dashed #B9CCF5"></span></div>` : '')).join('')}</div>
+  </div>
+  <div style="position:sticky;bottom:0;padding:10px 14px 12px;background:#fff;border-top:1px solid var(--line);z-index:6;box-shadow:0 -8px 20px rgba(24,38,58,.06)">
+   <div class="row" style="font-size:13.5px"><span style="flex:1">배분 <b>${won(al.used)}</b> / ${won(POOL)} · ${al.ok.size}건</span><b style="color:${over ? 'var(--org)' : 'var(--blue)'}">${over ? `${won(al.used - POOL)} 초과` : (POOL - al.used ? `미배분 ${won(POOL - al.used)}` : '전액 배분')}</b></div>
+   <div style="height:6px;border-radius:3px;background:#EEF1F5;overflow:hidden;margin-top:6px"><div style="height:100%;width:${Math.min(100, al.used / POOL * 100)}%;background:${over ? 'var(--org)' : 'var(--blue)'};transition:width .4s var(--ease)"></div></div>
+   <button class="btn b-pri" style="margin-top:10px;height:48px" ${over ? 'disabled' : ''} onclick="fixAlloc()">${over ? '잔여 예산 초과 · 다른 건을 빼 주세요' : A.fixed ? CHK + '확정됨 · 배분 근거 보기' : adj.length ? `배분안 확정 · 조정 ${adj.length}건` : '추천안으로 확정'}</button></div>`;
+}
+function reqRow(d){
+  const s = sch(d), on = A.sel.has(d), r = A.why.get(d), adj = on !== REC.has(d), g = s.id === 'S00';
+  return `<div class="card row" style="gap:12px;margin-bottom:8px;padding:14px;align-items:flex-start;${g ? 'box-shadow:0 0 0 2px var(--blue) inset;' : ''}${on ? '' : 'background:#F8F9FB;'}">
+   <button class="cb${on ? ' on' : ''}" style="margin-top:2px;flex:none" onclick="togReq('${d.sid}',${d.k})" aria-label="배분 선택">${on ? CHK : ''}</button>
+   <button style="flex:1;text-align:left;min-width:0" onclick="defSheet('${d.sid}',${d.k})">
+    <div class="row" style="gap:6px;flex-wrap:wrap"><b style="font-size:13px;color:var(--sub)">${esc(s.n)}</b>${g ? '<span class="tag" style="background:var(--blue);color:#fff;height:22px">새 요청</span>' : ''}${pill(d[1])}${d[10] ? '<span class="tag" style="background:#EEF1F5;color:var(--sub);height:22px">편의 개선</span>' : ''}${d.fil ? '<span class="tag" style="background:var(--blue2);color:var(--blue);height:22px">남은 금액 추천</span>' : ''}${d.doc ? '<span class="tag" style="background:var(--blue2);color:var(--blue);height:22px">설계서</span>' : ''}</div>
+    <div style="font-size:15px;font-weight:800;margin-top:6px;${on ? '' : 'color:var(--sub)'}">${esc(d[0])}</div>
+    <div class="row" style="margin-top:6px;gap:8px;font-size:13px"><span class="muted">시급도 ${d[2]} · ${d[8]}일 경과</span><b style="margin-left:auto">${won(d[4])}</b></div>
+    ${adj ? `<div style="margin-top:8px;font-size:12.5px;font-weight:700;color:#9A6A10;background:#FFF3DC;border-radius:8px;padding:6px 9px">${on ? '추가' : '제외'} · ${esc(r || '')}</div>` : ''}</button></div>`;
+}
+const WHY = {addU:['재발 결함 · 추가 피해 우려', '방학 중 공사 일정에 맞춤', '민원 · 학부모 요구 반영', '기타'], add:['편의시설 개선이 더 시급', '방학 중 공사 일정에 맞춤', '민원 · 학부모 요구 반영', '기타'], del:['학교 자체 예산으로 처리', '공사 시기 조정 (2027 방학)', '현장 확인 후 결정', '기타']};
+window.togReq = (sid, k) => {
+  const d = sById(sid).d[k], to = !A.sel.has(d);
+  if (to === REC.has(d)){ to ? A.sel.add(d) : A.sel.delete(d); A.why.delete(d); A.fixed = false; paint(); return; }
+  openSheet(head(to ? '추천안에 없는 건을 배분합니다' : '추천 건을 배분에서 뺍니다') + `<div class="muted" style="margin-top:-2px">${esc(sById(sid).n)} · ${esc(d[0])}</div>
+   <div class="fl">조정 사유 <span style="color:var(--gray);font-weight:600">· 배분 근거에 기록됩니다</span></div>
+   <div style="display:flex;flex-direction:column;gap:8px">${WHY[to ? (d[1] === '긴급' ? 'addU' : 'add') : 'del'].map(w => `<button class="btn b-gh" style="justify-content:flex-start;padding:0 16px;height:50px" onclick="setWhy('${sid}',${k},${to},'${w}')">${w}</button>`).join('')}</div>`);
+};
+window.setWhy = (sid, k, to, w) => { const d = sById(sid).d[k]; to ? A.sel.add(d) : A.sel.delete(d); A.why.set(d, w); A.fixed = false; closeAll(); paint(); toast(`조정했어요 · ${w}`); };
+window.fixAlloc = () => {
+  if (A.fixed){ go('adoc'); return; }
+  const al = alloc(), adj = adjusted();
+  if (al.used > POOL){ toast('잔여 예산을 넘었습니다 · 다른 건을 빼서 맞춰 주세요'); return; }
+  openModal(`<div style="font-size:19px;font-weight:800">배분안을 확정할까요?</div>
+   <div style="margin-top:8px;color:var(--sub);font-size:14.5px;line-height:1.6">${al.ok.size}건 · ${won(al.used)} 배분${adj.length ? ` · 추천안 대비 조정 ${adj.length}건` : ''}<br>올해 예산은 모두 배분하고, 결함 ${al.def.length}건(${won(SUM(al.def.map(d => d[4])))})은 2027년으로 이연합니다.</div>
+   <div class="row" style="gap:8px;margin-top:20px"><button class="btn b-gh" style="flex:1" onclick="closeAll()">취소</button><button id="afb" class="btn b-pri" style="flex:1.4" onclick="doFix()">확정</button></div>`);
+};
+window.doFix = () => {
+  const b = $('#afb'); b.disabled = true; b.style.background = 'var(--blue)'; b.style.color = '#fff'; b.innerHTML = '<span class="spin"></span>확정 중';
+  setTimeout(() => { b.style.background = 'var(--ok)'; b.innerHTML = CHK + '확정 완료'; }, 700);
+  setTimeout(() => { closeAll(); A.fixed = true; toast('배분안을 확정했어요 · 학교별로 통보합니다', true); go('adoc'); }, 1300);
+};
+function adoc(){
+  const al = alloc(), ok = NEED.filter(d => al.ok.has(d)), adj = adjusted(), bySch = {};
+  ok.forEach(d => { (bySch[d.sid] = bySch[d.sid] || []).push(d); });
+  const ex = `<button class="ib" onclick="toast('시연용입니다 · 실제 서비스에서는 PDF로 내보냅니다')" aria-label="내보내기">${ic('export')}</button>`;
+  const row = (k, v) => `<div class="row" style="align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px"><span style="width:64px;flex:none;color:var(--gray);font-weight:700">${k}</span><span style="flex:1">${v}</span></div>`;
+  return sub('배분 근거', `<div class="card" style="padding:22px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(24,38,58,.08)">
+   <div class="muted" style="text-align:center">${OFFICE} · 2026-12</div><div style="text-align:center;font-size:20px;font-weight:800;margin-top:4px">보수 · 보강 예산 배분 근거</div>
+   <div style="margin-top:16px">${row('대상', `학교 지원 요청 ${NEED.length}건 · ${won(NEEDSUM)}`) + row('재원', `지원청 잔여 예산 ${won(POOL)}`) + row('기준', 'facta. 추천: 시급도 순 · 동점 시 경과일 순 · 남은 금액은 다음 순위 중 가능한 건으로 · 상한 금액') + row('배분', `${ok.length}건 · ${Object.keys(bySch).length}교 · ${won(al.used)}`) + row('조정', adj.length ? `추천안 대비 ${adj.length}건 · 사유 아래 기록` : '없음 · 추천안 그대로') + row('이연 결함', `${al.def.length}건 · ${won(SUM(al.def.map(d => d[4])))} → 2027 보수 · 보강 계획`)}</div>
+   ${adj.length ? `<div style="font-weight:800;margin-top:16px">조정 내역</div>${adj.map(d => `<div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px"><b style="color:${A.sel.has(d) ? 'var(--blue)' : 'var(--org)'}">${A.sel.has(d) ? '추가' : '제외'}</b> · ${esc(sch(d).n)} ${esc(d[0])}<div class="muted">${esc(A.why.get(d) || '')} · ${won(d[4])}</div></div>`).join('')}` : ''}
+   <div style="font-weight:800;margin-top:16px">학교별 배분</div>
+   <div style="margin-top:6px">${Object.entries(bySch).map(([sid, L]) => `<div class="row" style="padding:7px 0;font-size:14px;border-bottom:1px solid var(--line)"><span style="flex:1">${esc(sById(sid).n)} <span class="muted">${L.length}건 · 시급도 ${L[0][2]}</span></span><b>${won(SUM(L.map(d => d[4])))}</b></div>`).join('')}</div></div>
+   <button class="btn b-sec" style="margin-top:14px" onclick="toast('시연용입니다 · 실제 서비스에서는 PDF로 내보냅니다')">${ic('export')}PDF로 내보내기</button>`, ex);
+}
+
+/* 공사 진행 */
+function ajob(){
+  const L = JOBS.filter(d => A.jf === '전체' || d[7] === A.jf).sort((a, b) => b[2] - a[2]);
+  return `${S.back ? `<div class="bar"><button class="ib" onclick="history.back()" aria-label="뒤로">${ic('back')}</button><span class="t">공사 관리</span></div><div class="pad" style="padding-top:4px">` : '<div class="pad"><div class="h1">공사 관리</div>'}
+   <div class="kv" style="grid-template-columns:repeat(4,1fr);margin-top:${S.back ? 4 : 14}px">${JST.map(t => `<button style="background:${A.jf === t ? 'var(--blue2)' : '#fff'};border-radius:14px;padding:10px 8px;text-align:left" onclick="A.jf=A.jf==='${t}'?'전체':'${t}';paint()"><div class="k" style="font-size:11.5px">${t}</div><div class="v" ${A.jf === t ? 'style="color:var(--blue)"' : ''}>${JOBS.filter(d => d[7] === t).length}</div></button>`).join('')}</div>
+   <div class="muted" style="margin:12px 2px 8px">${A.jf === '전체' ? '전체' : A.jf} · ${L.length}건 · 시급도순</div>
+   <div class="stg">${L.map(d => `<button class="it ${d[1]}" onclick="defSheet('${d.sid}',${d.k})"><div class="row"><b style="font-size:13px;color:var(--sub);flex:1">${esc(sch(d).n)}</b><span style="font-size:13px;font-weight:800;color:${d[7] === '준공' ? 'var(--ok)' : 'var(--blue)'}">${d[7]}</span></div>
+     <div class="tt" style="font-size:15.5px;margin-top:6px">${esc(d[0])}</div><div class="ft" style="margin-top:8px">${pill(d[1])}<span class="tag t-sc">시급도 ${d[2]}</span><span class="am">${won(d[4])}</span></div></button>`).join('')}</div></div>`;
+}
+
+/* 메뉴 화면 */
+function amTrend(){
+  const two = TALL.filter(t => Math.abs(t.df) >= 2), dn = TALL.filter(t => t.df === 1), up = TALL.filter(t => t.df === -1);
+  const F = A.tf, show = k => F === '전체' || F === k;
+  const HL = ['24 상', '24 하', '25 상', '25 하', '26 상'];
+  const series = b => [b[2], b[2], b[2], b[2], b[1]];
+  const gcol = g => g === 'D' || g === 'E' ? 'var(--org)' : g === 'C' ? '#B7791F' : g === 'A' ? 'var(--ok)' : 'var(--ink)';
+  const tile = (k, n, c, bg) => `<button style="flex:1;text-align:left;padding:12px;border-radius:14px;background:${F === k ? bg : '#fff'};box-shadow:${F === k ? `0 0 0 2px ${c} inset` : 'none'}" onclick="A.tf=A.tf==='${k}'?'전체':'${k}';paint()"><div style="font-size:12.5px;font-weight:700;color:var(--sub)">${k}</div><div style="font-size:22px;font-weight:800;color:${c};margin-top:2px">${n}동</div></button>`;
+  const line = ({s, b, df}) => `<button class="row" style="width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line);gap:10px" onclick="go('asch-${s.id}')"><span style="flex:1"><b style="font-size:14.5px">${esc(s.n)} ${b[0]}</b><div class="muted">${s.gu}구 · ${b[3]}년 준공</div></span>
+    <span style="font-size:17px;font-weight:800"><span style="color:var(--gray)">${b[2]}</span><span style="font-size:13px;color:var(--gray);margin:0 5px">→</span><span style="color:${gcol(b[1])}">${b[1]}</span></span><span class="tag" style="width:44px;justify-content:center;${df > 0 ? 'background:#FFF6E0;color:#B7791F' : 'background:var(--ok2);color:var(--ok)'}">${df > 0 ? '하락' : '상승'}</span></button>`;
+  return sub('시설물별 안전등급 변화 추이', `<div class="muted" style="margin-top:-4px">2026 상반기 정기안전점검 · 직전 반기 대비</div>
+   <div class="row" style="gap:8px;margin-top:12px">${tile('하락(2단계 이상)', two.length, 'var(--org)', 'var(--org2)')}${tile('하락(1단계)', dn.length, '#B7791F', '#FFF6E0')}${tile('상승', up.length, 'var(--ok)', 'var(--ok2)')}</div>
+   ${show('하락(2단계 이상)') ? `<div class="sect"><div class="lb" style="color:var(--org)">하락(2단계 이상) · 현장 실사 대상</div>
+    ${two.map(({s, b}, k) => `<button class="card" style="width:100%;text-align:left;margin-bottom:10px;box-shadow:0 0 0 2px var(--org) inset;background:#FFFBF8" onclick="go('asch-${s.id}')">
+     <div class="row"><b style="font-size:16px;flex:1">${esc(s.n)} ${b[0]}</b><span class="tag ${k === 0 ? 't-ok' : ''}" style="${k === 0 ? '' : 'background:#FFF3DC;color:#F08A00'}">${k === 0 ? '실사 완료' : '실사 예정'}</span></div>
+     <div class="muted">${s.gu}구 · ${b[3]}년 준공 · 지상 ${b[4]}층</div>
+     <div class="row" style="margin-top:14px;gap:4px">${series(b).map((g, n) => `<div style="flex:1;text-align:center"><div style="height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;${n === 4 ? 'background:var(--org);color:#fff' : `background:#fff;color:${gcol(g)};border:1px solid var(--line)`}">${g}</div><div style="font-size:11px;color:var(--gray);margin-top:4px">${HL[n]}</div></div>`).join('')}</div>
+     ${k === 0 ? '<div style="margin-top:12px;font-size:13.5px;font-weight:600;color:var(--sub)">실사 결과 D등급 유지 · 긴급 보수 · 보강 지원 요청 접수</div>' : ''}</button>`).join('')}</div>` : ''}
+   ${show('하락(1단계)') ? `<div class="sect"><div class="lb">하락(1단계) ${dn.length}동</div><div class="card" style="padding:0 16px">${dn.map(line).join('')}</div></div>` : ''}
+   ${show('상승') ? `<div class="sect"><div class="lb">상승 ${up.length}동</div><div class="card" style="padding:0 16px">${up.map(line).join('')}</div></div>` : ''}`);
+}
+function amCollect(){
+  const miss = AS.slice(-7);
+  return sub('보고서 취합 현황', `<div class="card row" style="gap:16px">${ring(Math.round(88 / 95 * 100), 70, 'var(--blue)', '88')}<div><b>2026 하반기 정기안전점검</b><div class="muted" style="margin-top:2px">95교 중 88교 접수 · facta. 검수 중</div></div></div>
+   <div class="sect"><div class="lb">미접수 7교</div><div class="card" style="padding:4px 16px">${miss.map((s, k) => `<div class="row" style="padding:12px 0;${k < 6 ? 'border-bottom:1px solid var(--line)' : ''}"><b style="flex:1">${esc(s.n)}</b><span class="muted">${s.gu}구</span><button class="tag" style="margin-left:10px;background:var(--blue2);color:var(--blue);height:30px;padding:0 10px" onclick="toast('${esc(s.n)}에 제출 요청을 보냈어요', true)">요청</button></div>`).join('')}</div></div>`);
+}
+function amEdu(){
+  return sub('담당자 특강 운영', `<div class="card"><div class="muted">다음 특강</div><div style="font-size:19px;font-weight:800;margin-top:4px">2027년 3월 · 관할 시설 담당자</div>
+   <div class="row" style="margin-top:14px;gap:14px">${ring(Math.round(61 / 95 * 100), 64, 'var(--blue)', '61')}<div><b>95교 중 61교 신청</b><div class="muted" style="margin-top:2px">facta. 우선순위 읽는 법 · 바뀐 법령 · 현장 요청</div></div></div>
+   <button class="btn b-sec" style="margin-top:16px" onclick="toast('미신청 34교에 안내를 보냈어요', true)">미신청 학교에 안내 보내기</button></div>`);
+}
+const ATABS = [['ahome', 'home', '홈'], ['asch', 'school', '학교'], ['abud', 'wallet', '예산 집행'], ['ajob', 'helmet', '공사 관리']];
+ICON.school = '<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M10 21v-5h4v5M9 11h.01M15 11h.01"/>';
+ICON.track = '<path d="M3 12h4l3-8 4 16 3-8h4"/>';
+function aview(h, r, id){
+  if (r === 'asch' && id) return aschDetail(id);
+  return h === 'abud' ? abud() : h === 'asch' ? aschool() : h === 'ajob' ? ajob() : h === 'adoc' ? adoc() : h === 'am-trend' ? amTrend() : h === 'am-collect' ? amCollect() : h === 'am-law' ? mLaw() : h === 'am-edu' ? amEdu() : ahome();
+}
+
+/* ================= 라우터 ================= */
+const TABS = [['home', 'home', '홈'], ['fix', 'helmet', '보수 · 보강'], ['report', 'cam', '시설 민원'], ['track', 'hist', '추적 관리']];
+window.go = h => { if (location.hash.slice(1) === h) paint(); else location.hash = h; };
+window.goB = h => { S.back = true; go(h); };
+window.tab = h => { S.back = false; if (h === 'fix'){ S.filter = '전체'; S.bld = '전체'; } go(h); };
+let lastDeep = false;
+function paint(mode){
+  if (mode === undefined) mode = 'none'; if (mode === 'nav') mode = '';
+  const scr = $('#scr'), tabs = $('#tabs'), y = scr.scrollTop;
+  if (stage !== 'app'){
+    tabs.classList.remove('on'); scr.classList.remove('tabbed');
+    const v = stage === 'splash' ? splash() : stage === 'login' ? login() : stage === 'role' ? role() : skel();
+    scr.innerHTML = `<div class="v-${mode || 'fade'}" style="height:100%">${v}</div>`; return;
+  }
+  const h = location.hash.slice(1) || 'home', k = h.indexOf('-'), r = k < 0 ? h : h.slice(0, k), id = k < 0 ? '' : h.slice(k + 1);
+  if (r === 'home' || r === 'ahome') S.back = false;
+  const adm = S.role === 'admin';
+  const deep = adm ? (r === 'asch' && !!id) || h === 'adoc' || r === 'am' : r === 'item' || r === 'doc' || r === 'm';
+  const V = {home, fix, report, track};
+  const view = adm ? aview(h, r, id) : r === 'item' ? item(id) : r === 'doc' ? doc(id) : h === 'm-budget' ? mBudget() : h === 'm-audit' ? mAudit() : h === 'm-law' ? mLaw() : h === 'm-season' ? mSeason() : h === 'm-edu' ? mEdu() : (V[r] || home)();
+  const cur = adm ? (r === 'asch' ? 'asch' : h === 'adoc' ? 'abud' : ['abud', 'ajob'].includes(h) ? h : 'ahome') : r === 'item' || r === 'doc' ? 'fix' : r === 'm' ? 'home' : (V[r] ? r : 'home');
+  let anim = mode === 'none' ? 'none' : mode || (deep && !lastDeep ? 'push' : 'fade');
+  const calm = anim === 'none' || S.seen; S.seen = true;
+  lastDeep = deep;
+  scr.innerHTML = `<div class="v-${anim}" style="min-height:100%">${view}</div>`;
+  if (calm) scr.querySelectorAll('.stg, .nodes i').forEach(e => { e.classList.remove('stg'); e.style.animation = 'none'; });
+  tabs.innerHTML = (adm ? ATABS : TABS).map(([t, i, l]) => `<button class="${cur === t ? 'on' : ''}" onclick="tab('${t}')" aria-label="${l}">${ic(i, cur === t ? 2.4 : 2)}${l}${t === 'report' && S.reports.filter(q => q.st === '접수').length ? `<span class="bd">${S.reports.filter(q => q.st === '접수').length}</span>` : ''}</button>`).join('');
+  tabs.classList.toggle('on', !deep); scr.classList.toggle('tabbed', !deep);
+  if (anim === 'none') scr.scrollTop = y;
+  if (!calm){ countUp(scr); grow(scr); } else { scr.querySelectorAll('[data-cu]').forEach(e => e.textContent = com(+e.dataset.cu)); scr.querySelectorAll('[data-w]').forEach(e => { e.style.transition = 'none'; e.style.width = e.dataset.w + '%'; }); scr.querySelectorAll('[data-off]').forEach(e => { e.style.transition = 'none'; e.style.strokeDashoffset = e.dataset.off; }); }
+}
+window.paint = paint;
+window.addEventListener('hashchange', () => { closeAll(); paint('nav'); $('#scr').scrollTop = 0; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+Object.assign(window, {acc: b => b.parentElement.classList.toggle('on'), closeAll, toast, S, $, A});
+Object.defineProperty(window, 'stage', {get: () => stage, set: v => { stage = v; }, configurable:true});
+paint('fade');
+}
+
+</script>
+</body>
+</html>
